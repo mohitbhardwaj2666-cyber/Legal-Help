@@ -51,7 +51,7 @@ export function Footer() {
                 <li><Link to="/case-studies" className="hover:text-amber-300 text-slate-300 transition-colors">Case Studies</Link></li>
                 <li><Link to="/blog" className="hover:text-amber-300 text-slate-300 transition-colors">Legal Insights</Link></li>
                 <li><Link to="/dashboard" className="hover:text-amber-300 text-slate-300 transition-colors">Client Portal</Link></li>
-                <li><Link to="/booking" className="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Book Consultation (₹3,500)</Link></li>
+                <li><Link to="/dashboard" className="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Client Portal</Link></li>
               </ul>
             </div>
 

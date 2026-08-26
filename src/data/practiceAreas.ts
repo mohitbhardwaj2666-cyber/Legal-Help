@@ -427,7 +427,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     iconName: 'HelpCircle',
     statutoryReference: 'Civil, Criminal, Constitutional & Regulatory Laws of India',
     details: [
-      'Detailed 45-minute confidential strategy session with senior advocates',
+      'Consultation concerning the stated area of practice',
       'Comprehensive Written Legal Opinions evaluating legal merits, risks, timelines, and costs',
       'Drafting and issuing formal Legal Notices and structured replies to counter notices',
       'Pre-litigation dispute mediation, structured settlement drafting, and risk mitigation roadmap'

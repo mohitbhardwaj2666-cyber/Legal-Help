@@ -140,7 +140,7 @@ export function CaseStudiesView() {
           </p>
           <div className="pt-2">
             <Link
-              to="/booking"
+              to="/dashboard"
               className="inline-flex items-center space-x-1.5 bg-white text-slate-900 hover:bg-slate-100 px-6 py-3 rounded-lg text-xs font-bold transition-colors shadow-xs"
             >
               <Calendar size={15} />

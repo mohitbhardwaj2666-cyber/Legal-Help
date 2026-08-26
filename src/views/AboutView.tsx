@@ -35,7 +35,7 @@ export function AboutView() {
 
               <div className="pt-8 border-t border-slate-800 text-xs text-slate-400 space-y-2">
                 <p className="italic text-slate-300 font-serif">
-                  "Justice requires uncompromising preparation, rapid procedural agility, and an absolute commitment to client outcome."
+                  "Practice information is provided for general reference."
                 </p>
                 <div className="pt-2 text-[11px] text-slate-400">
                   <span>Admitted to Bar • Delhi NCR & UP Jurisdiction</span>
@@ -87,7 +87,7 @@ export function AboutView() {
                   className="bg-slate-950 hover:bg-slate-900 text-white hover:text-amber-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center space-x-1.5 shadow-xs border border-slate-800"
                 >
                   <Calendar size={14} className="text-amber-400" />
-                  <span>Book Consultation</span>
+                  <span>Client Portal</span>
                 </Link>
                 <a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="text-xs text-slate-600 hover:text-slate-950 font-medium">
                   adv.mohit.bhardwaj1@gmail.com
@@ -166,7 +166,7 @@ export function AboutView() {
                   className="bg-slate-950 hover:bg-slate-900 text-white hover:text-amber-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center space-x-1.5 shadow-xs border border-slate-800"
                 >
                   <Calendar size={14} className="text-amber-400" />
-                  <span>Book Consultation</span>
+                  <span>Client Portal</span>
                 </Link>
                 <a href="mailto:akanksha.my21@gmail.com" className="text-xs text-slate-600 hover:text-slate-950 font-medium">
                   akanksha.my21@gmail.com
@@ -218,10 +218,10 @@ export function AboutView() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
-              to="/booking"
+              to="/dashboard"
               className="bg-white text-slate-950 hover:bg-amber-50 hover:text-slate-900 px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors shadow-xl border border-amber-100"
             >
-              Book Consultation (₹3,500)
+              Client Portal
             </Link>
             <Link
               to="/contact"

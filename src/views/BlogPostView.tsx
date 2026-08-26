@@ -95,7 +95,7 @@ export function BlogPostView() {
             </p>
             <div className="pt-1">
               <Link
-                to="/booking"
+                to="/dashboard"
                 className="inline-flex items-center space-x-1.5 px-5 py-2.5 bg-white text-slate-900 text-xs font-semibold rounded-lg hover:bg-slate-100 transition-colors shadow-xs"
               >
                 <span>Book Legal Consultation (₹3,500)</span>

@@ -87,7 +87,7 @@ export function MatterSearchBar({
                   </div>
                   <h4 className="font-bold text-slate-950 text-base mt-1.5 font-display">General Legal Advisory</h4>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    No specific category directly matched <span className="font-semibold text-slate-900">"{searchTerm}"</span>. Our senior advocates provide comprehensive cross-statute evaluations under General Advisory.
+                    No specific category directly matched <span className="font-semibold text-slate-900">"{searchTerm}"</span>. The practice list provides general information about relevant statutes and procedures.
                   </p>
                   <button
                     type="button"

@@ -114,7 +114,7 @@ export function Navbar({ user }: NavbarProps) {
                 </button>
 
                 <Link
-                  to="/booking"
+                  to="/dashboard"
                   className="bg-slate-950 hover:bg-slate-900 text-white hover:text-amber-300 px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all shadow-xs hover:shadow-md flex items-center space-x-2 border border-slate-800"
                 >
                   <Calendar size={14} className="text-amber-400" />
@@ -176,7 +176,7 @@ export function Navbar({ user }: NavbarProps) {
 
             <div className="pt-3">
               <Link
-                to="/booking"
+                to="/dashboard"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full bg-slate-950 text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2 shadow-md border border-slate-800"
               >

@@ -52,6 +52,7 @@ function AppContent() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [disclaimerAccepted, setDisclaimerAccepted] = useState(() => localStorage.getItem('bci-entry-disclaimer-accepted') === 'true');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -87,6 +88,19 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-slate-200">
+      {!disclaimerAccepted && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4" role="dialog" aria-modal="true" aria-labelledby="entry-disclaimer-title">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+            <div className="mb-5 flex items-center gap-3"><Scale className="text-amber-700" size={28} /><h1 id="entry-disclaimer-title" className="text-xl font-bold text-slate-950">Website Disclaimer</h1></div>
+            <p className="text-sm leading-6 text-slate-700">The information on this website is provided at your request for general informational purposes. It is not an advertisement, solicitation, invitation, inducement, or legal advice, and use of this website does not create an advocate–client relationship.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-700">You are visiting voluntarily and should obtain independent legal advice before acting on any information. The chambers does not make any representation about the outcome of a matter through this website.</p>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button type="button" onClick={() => { window.location.href = 'https://www.google.com'; }} className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700">Exit</button>
+              <button type="button" onClick={() => { localStorage.setItem('bci-entry-disclaimer-accepted', 'true'); setDisclaimerAccepted(true); }} className="rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white">I Agree / Enter</button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="hidden border-b border-slate-800/90 bg-[#070b12] px-4 py-2 text-[11px] tracking-wide text-slate-300 md:flex md:items-center md:justify-between">
         <div className="flex items-center space-x-4">
           <span className="flex items-center font-medium"><span className="mr-2 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />Advocates practicing at Delhi High Court, District Courts & RERA</span>
@@ -144,7 +158,7 @@ function AppContent() {
                   <span>{t('lang.label')}</span>
                 </button>
                 <Link
-                  to="/booking"
+                  to="/dashboard"
                   className="flex items-center rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-slate-800"
                 >
                   <Calendar size={16} className="mr-2" />
@@ -193,7 +207,7 @@ function AppContent() {
               </Link>
               <div className="pt-4 px-4">
                 <Link
-                  to="/booking"
+                  to="/dashboard"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center rounded-md bg-slate-950 px-4 py-3 text-base font-medium text-white"
                 >
@@ -251,7 +265,7 @@ function AppContent() {
               <p className="mt-5 text-sm leading-6 text-slate-300">Strategic counsel and courtroom advocacy before Delhi High Court, District Courts, UP RERA, CAT, NCLT, and specialized tribunals.</p>
             
             </div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Chambers</h3><ul className="mt-5 space-y-3 text-sm"><li><Link to="/" className="hover:text-amber-300">Home Overview</Link></li><li><Link to="/about" className="hover:text-amber-300">Advocate Profiles</Link></li><li><Link to="/services" className="hover:text-amber-300">Practice Areas (15)</Link></li><li><Link to="/case-studies" className="hover:text-amber-300">Case Studies</Link></li><li><Link to="/blog" className="hover:text-amber-300">Legal Insights</Link></li><li><Link to="/dashboard" className="hover:text-amber-300">Client Portal</Link></li><li><Link to="/booking" className="font-semibold text-amber-300 hover:text-amber-200">Book Consultation (₹3,500)</Link></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Chambers</h3><ul className="mt-5 space-y-3 text-sm"><li><Link to="/" className="hover:text-amber-300">Home Overview</Link></li><li><Link to="/about" className="hover:text-amber-300">Advocate Profiles</Link></li><li><Link to="/services" className="hover:text-amber-300">Practice Areas (15)</Link></li><li><Link to="/case-studies" className="hover:text-amber-300">Case Studies</Link></li><li><Link to="/blog" className="hover:text-amber-300">Legal Insights</Link></li><li><Link to="/dashboard" className="hover:text-amber-300">Client Portal</Link></li><li><Link to="/dashboard" className="font-semibold text-amber-300 hover:text-amber-200">Book Consultation (₹3,500)</Link></li></ul></div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Core Practices</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="font-semibold text-amber-300 hover:text-amber-200">View all 15 Practice Areas →</Link></li></ul></div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Chambers</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><a href="https://maps.google.com/?q=LE%2FA+603%2C+Luxuria+Estate%2C+Sector+6%2C+Aditya+World+City%2C+Ghaziabad+201002" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300">LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</a></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><a href="tel:+918527200481" className="font-semibold hover:text-amber-300">+91 8527200481</a></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="hover:text-amber-300">adv.mohit.bhardwaj1@gmail.com</a><br /><a href="mailto:akanksha.my21@gmail.com" className="hover:text-amber-300">akanksha.my21@gmail.com</a></span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
           </div>
@@ -439,7 +453,8 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
               <div className="prose prose-slate prose-lg">
                 <p className="text-slate-600 mb-6 leading-relaxed">
-                  Advocate Mohit Bhardwaj practices before the Delhi High Court and District Courts. This page provides factual information about his listed professional focus and academic background.
+                  Advocate Mohit Bhardwaj practices before the Delhi High Court and District Courts. The verified professional particulars are listed below.
+<br /><strong>Qualifications:</strong> BA LLB, Chaudhary Charan Singh University; CS Executive (Pursuing), Institute of Company Secretaries of India (ICSI).<br /><strong>Enrolment:</strong> D/16379/2025, 15 September 2025, Bar Council of Delhi (original and current roll).<br /><strong>Bar associations:</strong> New Delhi Bar Association (Patiala House Court) – 13805; Delhi High Court Bar Association – 57064/2026.
                 </p>
                 <p className="text-slate-600 mb-6 leading-relaxed">
                   Professional focus includes civil litigation, real-estate and RERA proceedings, and consumer disputes before the listed courts and forums.
@@ -479,7 +494,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
       <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
       <div className="prose prose-slate prose-lg">
         <p className="text-slate-600 mb-6 leading-relaxed">
-          Professional focus includes matrimonial, family, domestic-violence, custody, and maintenance proceedings.
+          Advocate Akanksha Singh practices in matrimonial and family matters. Verified particulars: BA LLB, Chaudhary Charan Singh University; enrolment D/16811/2025 dated 18 September 2025 with the Bar Council of Delhi (original and current roll); New Delhi Bar Association (Patiala House Court) – 13806.
         </p>
         <p className="text-slate-600 mb-6 leading-relaxed">
           The listed practice areas are provided for general information and should be considered with the facts and applicable law of each matter.
@@ -1688,7 +1703,7 @@ function BlogPostView() {
 
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">
             <p className="text-slate-600 mb-4">For information about this topic, contact the chambers.</p>
-            <Link to="/booking" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
+            <Link to="/dashboard" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
               Book a Consultation <ChevronRight size={18} className="ml-2" />
             </Link>
           </div>
@@ -2096,7 +2111,7 @@ function CaseStudiesView() {
                     </div>
                     <div className="mt-6 ml-0 md:ml-16">
                       <Link
-                        to="/booking"
+                        to="/dashboard"
                         className="inline-flex items-center text-sm font-medium text-slate-900 hover:text-blue-700 transition-colors border-b-2 border-transparent hover:border-blue-700 pb-0.5"
                       >
                         View the relevant area of practice <ChevronRight size={16} className="ml-1" />
@@ -2113,7 +2128,7 @@ function CaseStudiesView() {
           <h2 className="text-2xl font-bold text-slate-900 mb-4">Legal Matter Information</h2>
           <p className="text-slate-600 mb-8 max-w-lg mx-auto">Review the listed areas of practice and contact the chambers using the details provided for factual enquiries.</p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <Link to="/booking" className="bg-slate-900 text-white px-8 py-4 rounded font-semibold text-lg transition-colors flex items-center justify-center shadow-lg hover:bg-slate-800">
+            <Link to="/dashboard" className="bg-slate-900 text-white px-8 py-4 rounded font-semibold text-lg transition-colors flex items-center justify-center shadow-lg hover:bg-slate-800">
               View Appointment Information <Calendar size={20} className="ml-2" />
             </Link>
           </div>

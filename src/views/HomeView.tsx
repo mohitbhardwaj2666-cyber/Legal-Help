@@ -84,7 +84,7 @@ export function HomeView() {
               {/* Call to Actions */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Link
-                  to="/booking"
+                  to="/dashboard"
                   className="bg-white text-slate-950 hover:bg-amber-50 hover:text-slate-900 px-7 py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all shadow-xl flex items-center justify-center space-x-2 border border-amber-100"
                 >
                   <Calendar size={16} className="text-amber-700" />
@@ -347,7 +347,7 @@ export function HomeView() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
-              to="/booking"
+              to="/dashboard"
               className="w-full sm:w-auto bg-white text-slate-950 hover:bg-amber-50 hover:text-slate-900 px-8 py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all shadow-xl flex items-center justify-center space-x-2 border border-amber-100"
             >
               <Calendar size={16} className="text-amber-700" />

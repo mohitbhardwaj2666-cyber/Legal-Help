@@ -122,7 +122,7 @@ export function DashboardView({ user, onSignOut, onSignIn }: DashboardViewProps)
               <div>
                 <h3 className="font-bold text-slate-900 text-base">No active consultations found</h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-                  You have not scheduled any sessions yet. Book a 45-minute confidential strategy session with our senior advocates.
+                  You have not scheduled any sessions yet.
                 </p>
               </div>
               <Link

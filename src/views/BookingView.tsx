@@ -98,6 +98,17 @@ export function BookingView({ user }: BookingViewProps) {
   const currentServiceObj = useMemo(() => {
     return PRACTICE_AREAS.find(p => p.id === selectedServiceId) || GENERAL_ADVISORY_SERVICE;
   }, [selectedServiceId]);
+  if (!user) {
+    return (
+      <div className="flex flex-grow items-center justify-center bg-slate-50 px-4 py-20">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-bold text-slate-950">Client account required</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">Consultation scheduling and payment are available only after you create or access a client account.</p>
+          <Link to="/dashboard" className="mt-6 inline-flex rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white">Create an account or sign in</Link>
+        </div>
+      </div>
+    );
+  }
 
   const handleProceedToPayment = (e: React.FormEvent) => {
     e.preventDefault();

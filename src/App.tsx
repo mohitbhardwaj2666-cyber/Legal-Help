@@ -299,7 +299,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Strategic Counsel.<br />
-              <span className="font-normal italic text-amber-200/90">Decisive Courtroom Results.</span>
+              <span className="font-normal italic text-amber-200/90">Civil and Criminal Litigation.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.
@@ -411,7 +411,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 text-amber-400"><Scale size={25} /></div>
           <h2 className="font-display mt-6 text-4xl font-bold tracking-tight sm:text-5xl">Schedule a Confidential Legal Consultation</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">Gain immediate strategic clarity. Speak directly with senior advocates, review key agreements and evidence, and establish your definitive legal roadmap.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">Information about the chambers, areas of practice, and the consultation process is available on request.</p>
           <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs text-slate-200"><Clock size={16} className="text-amber-400" /><span>45-Minute In-Depth Session (Video Call or In-Chamber) · ₹3,500</span></div>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><button onClick={() => navigateTo('booking')} className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-slate-950 shadow-lg transition-colors hover:bg-amber-100"><Calendar size={16} className="mr-2 text-amber-700" />Book Appointment Now</button><button onClick={() => navigateTo('contact')} className="rounded-xl border border-slate-700 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-amber-400 hover:text-amber-300">Submit Case Inquiry</button></div>
         </div>
@@ -431,7 +431,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                 <Scale size={64} className="mb-6 opacity-50" />
                 <p className="text-sm font-medium tracking-widest uppercase mb-2">Advocate</p>
                 <h2 className="text-3xl font-bold text-white">Mohit Bhardwaj</h2>
-                <p className="mt-4 italic">"Justice delayed is justice denied. We strive for timely and effective resolutions."</p>
+                <p className="mt-4 italic">"Professional information and areas of practice."</p>
               </div>
             </div>
             <div className="md:w-3/5 p-8 md:p-12 lg:p-16">
@@ -442,7 +442,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                   Advocate Mohit Bhardwaj practices before the Delhi High Court and District Courts. This page provides factual information about his listed professional focus and academic background.
                 </p>
                 <p className="text-slate-600 mb-6 leading-relaxed">
-                  My firm operates on the principles of transparency, strategic litigation, and empathetic counseling in sensitive matters such as family disputes. I believe that every client deserves dedicated attention, constant communication, and an advocate who is deeply invested in their case.
+                  Professional focus includes civil litigation, real-estate and RERA proceedings, and consumer disputes before the listed courts and forums.
                 </p>
                 <h3 className="text-xl font-semibold text-slate-900 mt-8 mb-4 flex items-center">
                   <Award size={20} className="mr-2 text-blue-700" /> Professional Focus
@@ -471,7 +471,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
         <Scale size={64} className="mb-6 opacity-50" />
         <p className="text-sm font-medium tracking-widest uppercase mb-2">Advocate</p>
         <h2 className="text-3xl font-bold text-white">Akanksha Singh</h2>
-        <p className="mt-4 italic">"Every family deserves dignity, even in the hardest moments of separation."</p>
+        <p className="mt-4 italic">"Professional information and areas of practice."</p>
       </div>
     </div>
     <div className="md:w-3/5 p-8 md:p-12 lg:p-16">
@@ -479,10 +479,10 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
       <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
       <div className="prose prose-slate prose-lg">
         <p className="text-slate-600 mb-6 leading-relaxed">
-          As a compassionate yet firm advocate in civil and matrimonial law, I bring sensitivity, patience, and strategic clarity to cases that touch the most personal parts of a client's life. My practice is built on the understanding that family law is never just about legal outcomes — it's about people rebuilding their lives with dignity.
+          Professional focus includes matrimonial, family, domestic-violence, custody, and maintenance proceedings.
         </p>
         <p className="text-slate-600 mb-6 leading-relaxed">
-          My approach combines empathetic counseling with assertive courtroom representation. Whether guiding a client through the emotional weight of a divorce, protecting someone from domestic violence, or negotiating custody and maintenance, I ensure every client feels heard, protected, and genuinely represented — not just processed as a case file.
+          The listed practice areas are provided for general information and should be considered with the facts and applicable law of each matter.
         </p>
         <h3 className="text-xl font-semibold text-slate-900 mt-8 mb-4 flex items-center">
           <Award size={20} className="mr-2 text-blue-700" /> Professional Focus
@@ -1572,7 +1572,7 @@ function BlogView() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Legal Insights & Analysis</h1>
-          <p className="text-lg text-slate-600 max-w-2xl">Expert articles on RERA, Matrimonial Law, Consumer Protection, and Commercial Litigation to help you understand your rights and obligations.</p>
+          <p className="text-lg text-slate-600 max-w-2xl">Articles providing general information on RERA, matrimonial law, consumer protection, and commercial litigation.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1687,7 +1687,7 @@ function BlogPostView() {
           </div>
 
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">
-            <p className="text-slate-600 mb-4">Need legal assistance with this topic?</p>
+            <p className="text-slate-600 mb-4">For information about this topic, contact the chambers.</p>
             <Link to="/booking" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
               Book a Consultation <ChevronRight size={18} className="ml-2" />
             </Link>
@@ -1986,7 +1986,7 @@ const CASE_STUDIES = [
     id: 1,
     category: 'RERA',
     title: 'Delayed possession proceedings for homebuyers',
-    challenge: 'A group of 12 homebuyers had been waiting over 4 years for possession of their apartments. The builder had repeatedly delayed handover citing regulatory approvals, while continuing to demand installment payments. Individual complaints had yielded no results.',
+    challenge: 'The matter concerned delayed possession claims and correspondence regarding handover and instalment demands.',
     approach: 'Filed a consolidated complaint before the UP RERA Authority on behalf of all 12 buyers. Presented detailed evidence of construction delays, financial statements showing fund diversion, and correspondence demonstrating the builder\'s bad faith. Sought both possession and compensation for the delay period.',
     resolution: 'The matter concerned possession, compensation, interest, and execution remedies under the applicable RERA provisions.',
     icon: Landmark,

@@ -139,12 +139,6 @@ function AppContent() {
               ))}
               <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
                 <Link
-                  to="/case-studies"
-                  className="text-sm font-semibold text-slate-700 hover:text-amber-700 transition-colors"
-                >
-                  {t('nav.caseStudies')}
-                </Link>
-                <Link
                   to="/dashboard"
                   className="text-sm font-semibold text-slate-700 hover:text-amber-700 transition-colors"
                 >
@@ -198,13 +192,6 @@ function AppContent() {
                   {page === 'dashboard' ? t('nav.portal') : t(`nav.${page}`)}
                 </Link>
               ))}
-              <Link
-                to="/case-studies"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800"
-              >
-                {t('nav.caseStudies')}
-              </Link>
               <div className="pt-4 px-4">
                 <Link
                   to="/dashboard"
@@ -253,7 +240,6 @@ function AppContent() {
           <Route path="/dashboard" element={<DashboardView user={user} />} />
           <Route path="/terms" element={<TermsView />} />
           <Route path="/privacy" element={<PrivacyView />} />
-          <Route path="/case-studies" element={<CaseStudiesView />} />
         </Routes>
       </main>
 
@@ -262,10 +248,10 @@ function AppContent() {
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             <div>
               <Link to="/" className="inline-flex items-center gap-3 text-white"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-amber-400"><Scale size={23} /></span><span><span className="font-display block text-lg font-bold">BHARDWAJ & SINGH ASSOCIATES</span><span className="block text-[10px] font-bold tracking-wider text-amber-400">ADVOCATES & LEGAL CONSULTANTS</span></span></Link>
-              <p className="mt-5 text-sm leading-6 text-slate-300">Strategic counsel and courtroom advocacy before Delhi High Court, District Courts, UP RERA, CAT, NCLT, and specialized tribunals.</p>
+              <p className="mt-5 text-sm leading-6 text-slate-300">Advocates appearing before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other listed forums.</p>
             
             </div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Chambers</h3><ul className="mt-5 space-y-3 text-sm"><li><Link to="/" className="hover:text-amber-300">Home Overview</Link></li><li><Link to="/about" className="hover:text-amber-300">Advocate Profiles</Link></li><li><Link to="/services" className="hover:text-amber-300">Practice Areas (15)</Link></li><li><Link to="/case-studies" className="hover:text-amber-300">Case Studies</Link></li><li><Link to="/blog" className="hover:text-amber-300">Legal Insights</Link></li><li><Link to="/dashboard" className="hover:text-amber-300">Client Portal</Link></li><li><Link to="/dashboard" className="font-semibold text-amber-300 hover:text-amber-200">Book Consultation (₹3,500)</Link></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Chambers</h3><ul className="mt-5 space-y-3 text-sm"><li><Link to="/" className="hover:text-amber-300">Home Overview</Link></li><li><Link to="/about" className="hover:text-amber-300">Advocate Profiles</Link></li><li><Link to="/services" className="hover:text-amber-300">Practice Areas (15)</Link></li><li><Link to="/blog" className="hover:text-amber-300">Legal Insights</Link></li><li><Link to="/dashboard" className="hover:text-amber-300">Client Portal</Link></li><li><Link to="/dashboard" className="font-semibold text-amber-300 hover:text-amber-200">Client account</Link></li></ul></div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Core Practices</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="font-semibold text-amber-300 hover:text-amber-200">View all 15 Practice Areas →</Link></li></ul></div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Chambers</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><a href="https://maps.google.com/?q=LE%2FA+603%2C+Luxuria+Estate%2C+Sector+6%2C+Aditya+World+City%2C+Ghaziabad+201002" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300">LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</a></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><a href="tel:+918527200481" className="font-semibold hover:text-amber-300">+91 8527200481</a></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="hover:text-amber-300">adv.mohit.bhardwaj1@gmail.com</a><br /><a href="mailto:akanksha.my21@gmail.com" className="hover:text-amber-300">akanksha.my21@gmail.com</a></span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
           </div>
@@ -424,10 +410,10 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
       <section className="border-t border-slate-800 bg-slate-950 py-16 text-center text-white sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 text-amber-400"><Scale size={25} /></div>
-          <h2 className="font-display mt-6 text-4xl font-bold tracking-tight sm:text-5xl">Schedule a Confidential Legal Consultation</h2>
+          <h2 className="font-display mt-6 text-4xl font-bold tracking-tight sm:text-5xl">Registered Client Access</h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">Information about the chambers, areas of practice, and the consultation process is available on request.</p>
-          <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs text-slate-200"><Clock size={16} className="text-amber-400" /><span>45-Minute In-Depth Session (Video Call or In-Chamber) · ₹3,500</span></div>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><button onClick={() => navigateTo('booking')} className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-slate-950 shadow-lg transition-colors hover:bg-amber-100"><Calendar size={16} className="mr-2 text-amber-700" />Book Appointment Now</button><button onClick={() => navigateTo('contact')} className="rounded-xl border border-slate-700 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-amber-400 hover:text-amber-300">Submit Case Inquiry</button></div>
+          <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs text-slate-200"><Clock size={16} className="text-amber-400" /><span>Consultation access is available to registered clients.</span></div>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><button onClick={() => navigateTo('booking')} className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-slate-950 shadow-lg transition-colors hover:bg-amber-100"><Calendar size={16} className="mr-2 text-amber-700" />Client account</button><button onClick={() => navigateTo('contact')} className="rounded-xl border border-slate-700 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-amber-400 hover:text-amber-300">Contact Chambers</button></div>
         </div>
       </section>
     </div>
@@ -945,7 +931,7 @@ if (!user) {
           {step === 1 && (
             <div className="p-8">
               <h2 className="text-2xl font-bold text-slate-900 mb-6">Schedule a Consultation</h2>
-              <p className="text-slate-600 mb-8">Consultation fee: ₹3,500 for a 45-minute session.</p>
+              <p className="text-slate-600 mb-8">Consultation details are available to registered clients.</p>
               {errorMsg && <div className="mb-4 text-red-600 text-sm font-medium">{errorMsg}</div>}
               <form onSubmit={handleProceedToPayment} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1033,7 +1019,7 @@ if (!user) {
               <div className="bg-slate-50 p-6 rounded-lg border border-slate-200 mb-8">
                 <div className="flex justify-between mb-4 pb-4 border-b border-slate-200">
                   <span className="text-slate-600">Consultation ({bookingData.mode})</span>
-                  <span className="font-semibold">₹3,500.00</span>
+                  <span className="font-semibold">the stated consultation amount</span>
                 </div>
                 <div className="flex justify-between text-sm text-slate-500 mb-2"><span>Date</span><span>{new Date(bookingData.date).toLocaleDateString('en-IN')}</span></div>
                 <div className="flex justify-between text-sm text-slate-500"><span>Time</span><span>{bookingData.time}</span></div>
@@ -1059,7 +1045,7 @@ if (!user) {
                   <p className="text-xs text-slate-500 mb-1 uppercase tracking-wider font-medium">UPI ID</p>
                   <p className="text-lg font-bold text-slate-900 tracking-wide">8527200481@yescred</p>
                 </div>
-                <p className="text-xs text-slate-400 mt-4">Amount: ₹3,500.00</p>
+                <p className="text-xs text-slate-400 mt-4">Amount: the stated consultation amount</p>
               </div>
               <div className="mb-6">
                 <label className="block text-sm font-medium text-slate-700 mb-2">Transaction ID / Reference Number (Optional)</label>
@@ -1082,7 +1068,7 @@ if (!user) {
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
                   <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-8">
                     <h3 className="text-xl font-bold text-slate-900 mb-4">Confirm Payment</h3>
-                    <p className="text-slate-600 mb-6">Please confirm that you have completed the transaction of <strong>₹3,500.00</strong> to <strong>8527200481@yescred</strong>.</p>
+                    <p className="text-slate-600 mb-6">Please confirm that you have completed the transaction of <strong>the stated consultation amount</strong> to <strong>8527200481@yescred</strong>.</p>
                     {transactionId && (
                       <p className="text-sm text-slate-500 mb-4">Transaction Reference: <span className="font-mono bg-slate-100 px-2 py-1 rounded">{transactionId}</span></p>
                     )}
@@ -1704,7 +1690,7 @@ function BlogPostView() {
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">
             <p className="text-slate-600 mb-4">For information about this topic, contact the chambers.</p>
             <Link to="/dashboard" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
-              Book a Consultation <ChevronRight size={18} className="ml-2" />
+              Client account <ChevronRight size={18} className="ml-2" />
             </Link>
           </div>
         </article>
@@ -2049,7 +2035,7 @@ function CaseStudiesView() {
     <div className="py-12 bg-slate-50 flex-grow">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Case Studies</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4"></h1>
           <div className="w-16 h-1 bg-blue-700 mx-auto rounded mb-6"></div>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             General descriptions of legal issues and procedural work. These examples are informational only and do not describe client results or create any expectation of an outcome.

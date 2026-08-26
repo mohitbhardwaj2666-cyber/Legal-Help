@@ -9,7 +9,7 @@ import {
   useParams,
   useLocation,
 } from 'react-router-dom';
-import { Scale, Briefcase, Users, Hop as Home, Calendar, CircleCheck as CheckCircle, Menu, X, ChevronRight, Phone, Mail, MapPin, Clock, Shield, Award, BookOpen, ArrowLeft, MessageCircle, Globe, Search, Landmark, ChevronDown, Gavel, TrainFront, Flag, Banknote, FileText, ShieldCheck, Building, HelpCircle, type LucideIcon } from 'lucide-react';
+import { Scale, Briefcase, Users, Hop as Home, Calendar, CircleCheck as CheckCircle, Menu, X, ChevronRight, Phone, Mail, MapPin, Clock, Shield, Award, BookOpen, ArrowLeft, Globe, Search, Landmark, ChevronDown, Gavel, TrainFront, Flag, Banknote, FileText, ShieldCheck, Building, HelpCircle, type LucideIcon } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { I18nProvider, useI18n } from './lib/i18n';
 import type { User } from '@supabase/supabase-js';
@@ -151,13 +151,6 @@ function AppContent() {
                   <Globe size={14} className="text-amber-700" />
                   <span>{t('lang.label')}</span>
                 </button>
-                <Link
-                  to="/dashboard"
-                  className="flex items-center rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-slate-800"
-                >
-                  <Calendar size={16} className="mr-2" />
-                  {t('nav.consult')}
-                </Link>
               </div>
             </div>
 
@@ -192,16 +185,6 @@ function AppContent() {
                   {page === 'dashboard' ? t('nav.portal') : t(`nav.${page}`)}
                 </Link>
               ))}
-              <div className="pt-4 px-4">
-                <Link
-                  to="/dashboard"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center rounded-md bg-slate-950 px-4 py-3 text-base font-medium text-white"
-                >
-                  <Calendar size={18} className="mr-2" />
-                  {t('nav.consult')}
-                </Link>
-              </div>
             </div>
           </div>
         )}
@@ -211,7 +194,7 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<HomeView navigateTo={navigateTo} />} />
           <Route path="/about" element={<AboutView navigateTo={navigateTo} />} />
-          <Route path="/services" element={<ServicesView navigateTo={navigateTo} />} />
+          <Route path="/services" element={<ServicesView />} />
           <Route path="/practice/digital-lending-nbfc" element={<PracticeAreaPage slug="digital-lending-nbfc" navigateTo={navigateTo} />} />
           <Route path="/practice/consumer-protection" element={<PracticeAreaPage slug="consumer-protection" navigateTo={navigateTo} />} />
           <Route path="/practice/arbitration" element={<PracticeAreaPage slug="arbitration" navigateTo={navigateTo} />} />
@@ -243,31 +226,20 @@ function AppContent() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-800 bg-slate-950 py-14 text-slate-300">
+      <footer className="border-t border-slate-800 bg-slate-950 py-12 text-slate-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-10 md:grid-cols-3">
             <div>
               <Link to="/" className="inline-flex items-center gap-3 text-white"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-amber-400"><Scale size={23} /></span><span><span className="font-display block text-lg font-bold">BHARDWAJ & SINGH ASSOCIATES</span><span className="block text-[10px] font-bold tracking-wider text-amber-400">ADVOCATES & LEGAL CONSULTANTS</span></span></Link>
               <p className="mt-5 text-sm leading-6 text-slate-300">Advocates appearing before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other listed forums.</p>
-            
             </div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Chambers</h3><ul className="mt-5 space-y-3 text-sm"><li><Link to="/" className="hover:text-amber-300">Home Overview</Link></li><li><Link to="/about" className="hover:text-amber-300">Advocate Profiles</Link></li><li><Link to="/services" className="hover:text-amber-300">Practice Areas (15)</Link></li><li><Link to="/blog" className="hover:text-amber-300">Legal Insights</Link></li><li><Link to="/dashboard" className="hover:text-amber-300">Client Portal</Link></li><li><Link to="/dashboard" className="font-semibold text-amber-300 hover:text-amber-200">Client account</Link></li></ul></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Core Practices</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="font-semibold text-amber-300 hover:text-amber-200">View all 15 Practice Areas →</Link></li></ul></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Chambers</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><a href="https://maps.google.com/?q=LE%2FA+603%2C+Luxuria+Estate%2C+Sector+6%2C+Aditya+World+City%2C+Ghaziabad+201002" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300">LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</a></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><a href="tel:+918527200481" className="font-semibold hover:text-amber-300">+91 8527200481</a></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="hover:text-amber-300">adv.mohit.bhardwaj1@gmail.com</a><br /><a href="mailto:akanksha.my21@gmail.com" className="hover:text-amber-300">akanksha.my21@gmail.com</a></span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Listed Practice Areas</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="text-amber-300 hover:text-amber-200">All listed practice areas</Link></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span>+91 8527200481</span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>adv.mohit.bhardwaj1@gmail.com<br />akanksha.my21@gmail.com</span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
           </div>
           <div className="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-400"><p><span className="font-semibold text-slate-300">Bar Council of India Disclaimer:</span> As per Bar Council of India rules, this information is provided only for informational purposes.</p><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Bhardwaj & Singh Associates. All rights reserved.</p><div className="flex gap-5"><Link to="/privacy" className="hover:text-amber-300">Privacy Policy</Link><Link to="/terms" className="hover:text-amber-300">Terms of Service</Link><Link to="/contact" className="hover:text-amber-300">Chambers Location</Link></div></div></div>
         </div>
       </footer>
 
-      <a
-        href="https://wa.me/8527200481?text=Hello%20Advocate%20Bhardwaj,%20I%20would%20like%20to%20inquire%20about%20a%20legal%20consultation"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors"
-        aria-label="Contact on WhatsApp"
-      >
-        <MessageCircle size={28} />
-      </a>
     </div>
   );
 }
@@ -298,7 +270,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <span>Delhi High Court • District Courts • RERA • CAT • Tribunals</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Strategic Counsel.<br />
+              Civil and Criminal Matters.<br />
               <span className="font-normal italic text-amber-200/90">Civil and Criminal Litigation.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -320,8 +292,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                 {searchQuery && <button type="button" onClick={() => setSearchQuery('')} className="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700" aria-label="Clear search"><X size={16} /></button>}
               </div>
             </div>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <button onClick={() => navigateTo('booking')} className="flex items-center justify-center rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-300">Appointment information <ChevronRight size={18} className="ml-1" /></button>
+            <div className="mt-6">
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
             </div>
           </div>
@@ -359,9 +330,9 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="inline-flex rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">Legal Expertise</span>
-              <h2 className="font-display mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Specialized Practice Areas</h2>
-              <p className="mt-2 text-base text-slate-700 sm:text-lg">Rigorous representation across High Courts, District Courts, and specialized statutory tribunals.</p>
+              <span className="inline-flex rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">Practice Areas</span>
+              <h2 className="font-display mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Practice Areas</h2>
+              <p className="mt-2 text-base text-slate-700 sm:text-lg">Practice information covering High Courts, District Courts, and statutory tribunals.</p>
             </div>
             <button onClick={() => navigateTo('services')} className="inline-flex items-center self-start text-sm font-bold uppercase tracking-wide text-slate-950 hover:text-amber-700 lg:self-auto">View all 15 practice areas <ChevronRight size={17} className="ml-1 text-amber-600" /></button>
           </div>
@@ -392,9 +363,8 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                   <h3 className="font-display mt-6 text-2xl font-bold leading-tight text-slate-950">{area.title}</h3>
                   <p className="mt-3 font-mono text-xs leading-relaxed text-slate-600">{area.statutoryReference}</p>
                   <p className="mt-5 text-sm leading-6 text-slate-700">{shortDescription}</p>
-                  <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-5">
+                  <div className="mt-auto border-t border-slate-100 pt-5">
                     <button onClick={() => navigateTo('services')} className="inline-flex items-center text-sm font-bold text-slate-950 hover:text-amber-700">Details <ChevronRight size={16} className="ml-1 text-amber-600" /></button>
-                    <button onClick={() => navigateTo('booking')} className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-100">Consult</button>
                   </div>
                 </article>
               );
@@ -407,15 +377,6 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
         </div>
       </section>
 
-      <section className="border-t border-slate-800 bg-slate-950 py-16 text-center text-white sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 text-amber-400"><Scale size={25} /></div>
-          <h2 className="font-display mt-6 text-4xl font-bold tracking-tight sm:text-5xl">Registered Client Access</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">Information about the chambers, areas of practice, and the consultation process is available on request.</p>
-          <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs text-slate-200"><Clock size={16} className="text-amber-400" /><span>Consultation access is available to registered clients.</span></div>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><button onClick={() => navigateTo('booking')} className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-slate-950 shadow-lg transition-colors hover:bg-amber-100"><Calendar size={16} className="mr-2 text-amber-700" />Client account</button><button onClick={() => navigateTo('contact')} className="rounded-xl border border-slate-700 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-amber-400 hover:text-amber-300">Contact Chambers</button></div>
-        </div>
-      </section>
     </div>
   );
 }
@@ -510,7 +471,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
   );
 }
 
-function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
+function ServicesView() {
   const services = PRACTICE_AREAS;
   const dedicatedPages = [
     { href: '/practice/digital-lending-nbfc', title: 'Digital Lending & NBFC Disputes', text: 'RBI Digital Lending Directions, recovery communications, and lending documentation.' },
@@ -524,7 +485,7 @@ function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Areas of Expertise</h1>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">Providing specialized legal services across key domains in the Delhi High Court and District Courts jurisdiction.</p>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">Areas of practice in the Delhi High Court and District Courts jurisdiction.</p>
         </div>
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Dedicated practice pages">
           {dedicatedPages.map((page) => (
@@ -602,14 +563,6 @@ function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                     </ul>
                   </div>
                 )}
-                <div className="mt-8">
-                  <button
-                    onClick={() => navigateTo('booking')}
-                    className="text-slate-900 font-semibold hover:text-blue-700 transition-colors flex items-center border-b-2 border-transparent hover:border-blue-700 pb-1"
-                  >
-                    Consult for {service.shortTitle || service.title} <ChevronRight size={16} className="ml-1 mt-0.5" />
-                  </button>
-                </div>
               </div>
             </div>
             );
@@ -1842,12 +1795,8 @@ function TermsView() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-slate-900 mb-3">4. Consultation Bookings and Payment</h2>
-            <p className="text-slate-600 leading-relaxed mb-3">Consultations are booked through this Site at a fee of INR 3,500 per 45-minute session. Payment is required at the time of booking via the UPI payment method provided on the Site.</p>
-            <h3 className="text-lg font-semibold text-slate-800 mb-2">4.1 Payment Terms</h3>
-            <p className="text-slate-600 leading-relaxed mb-3">All consultation fees must be paid in full before the scheduled appointment. The Advocate reserves the right to reschedule or cancel a consultation if payment has not been confirmed. A booking confirmation will be issued upon successful payment.</p>
-            <h3 className="text-lg font-semibold text-slate-800 mb-2">4.2 Refund Policy</h3>
-            <p className="text-slate-600 leading-relaxed">All consultation bookings are non-refundable. Refunds, if any, shall be provided solely at the discretion of the Advocate. To request a refund, please contact adv.mohit.bhardwaj1@gmail.com; approved requests will be processed within 7 business days.</p>
+            <h2 className="text-xl font-bold text-slate-900 mb-3">4. Client Arrangements</h2>
+            <p className="text-slate-600 leading-relaxed">Any engagement, consultation, payment, or other client arrangement is subject to the applicable terms agreed separately with the chambers. This website does not publish such arrangements.</p>
           </section>
 
           <section>

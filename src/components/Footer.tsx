@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Scale, MapPin, Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Scale, MapPin, Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
 import { PRACTICE_AREAS } from '../data/practiceAreas';
 
 export function Footer() {
@@ -48,7 +48,6 @@ export function Footer() {
                 <li><Link to="/" className="hover:text-amber-300 text-slate-300 transition-colors">Home Overview</Link></li>
                 <li><Link to="/about" className="hover:text-amber-300 text-slate-300 transition-colors">Advocate Profiles</Link></li>
                 <li><Link to="/services" className="hover:text-amber-300 text-slate-300 transition-colors">Practice Areas (15)</Link></li>
-                <li><Link to="/case-studies" className="hover:text-amber-300 text-slate-300 transition-colors">Case Studies</Link></li>
                 <li><Link to="/blog" className="hover:text-amber-300 text-slate-300 transition-colors">Legal Insights</Link></li>
                 <li><Link to="/dashboard" className="hover:text-amber-300 text-slate-300 transition-colors">Client Portal</Link></li>
                 <li><Link to="/dashboard" className="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Client Portal</Link></li>
@@ -136,17 +135,6 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Action Button */}
-      <a
-        href="https://wa.me/918527200481?text=Hello%20Advocate%20Bhardwaj,%20I%20would%20like%20to%20inquire%20about%20a%20legal%20consultation"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 bg-emerald-700 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-105 border border-emerald-500/40"
-        aria-label="Direct WhatsApp Consultation"
-        title="Direct WhatsApp Consultation with Chambers"
-      >
-        <MessageCircle size={28} />
-      </a>
     </>
   );
 }

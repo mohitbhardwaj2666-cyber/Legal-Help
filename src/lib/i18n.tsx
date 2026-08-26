@@ -18,7 +18,6 @@ const translations: Record<Lang, Record<string, string>> = {
     'nav.portal': 'Client Portal',
     'nav.consult': 'Appointments',
     'nav.intake': 'Client Intake',
-    'nav.caseStudies': 'Case Studies',
     'lang.label': 'HI',
   },
   hi: {
@@ -30,7 +29,6 @@ const translations: Record<Lang, Record<string, string>> = {
     'nav.portal': 'क्लाइंट पोर्टल',
     'nav.consult': 'अपॉइंटमेंट',
     'nav.intake': 'क्लाइंट इंटेक',
-    'nav.caseStudies': 'केस स्टडीज',
     'lang.label': 'EN',
   },
 };

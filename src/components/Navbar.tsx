@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Scale, Calendar, Menu, X, Globe, Search } from 'lucide-react';
+import { Scale, Menu, X, Globe, Search } from 'lucide-react';
 import { useI18n } from '../lib/i18n';
 import { SeoModal } from './SeoModal';
 import { ClientUser } from '../types';
@@ -25,7 +25,6 @@ export function Navbar({ user }: NavbarProps) {
     { path: '/', label: t('nav.home') },
     { path: '/about', label: t('nav.about') },
     { path: '/services', label: t('nav.services') },
-    { path: '/case-studies', label: t('nav.caseStudies') },
     { path: '/blog', label: t('nav.blog') },
     { path: '/contact', label: t('nav.contact') },
   ];
@@ -113,13 +112,6 @@ export function Navbar({ user }: NavbarProps) {
                   <span>{t('lang.label')}</span>
                 </button>
 
-                <Link
-                  to="/dashboard"
-                  className="bg-slate-950 hover:bg-slate-900 text-white hover:text-amber-300 px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all shadow-xs hover:shadow-md flex items-center space-x-2 border border-slate-800"
-                >
-                  <Calendar size={14} className="text-amber-400" />
-                  <span>{t('nav.consult')}</span>
-                </Link>
               </div>
             </div>
 
@@ -174,16 +166,6 @@ export function Navbar({ user }: NavbarProps) {
               {user ? 'My Client Portal' : t('nav.portal')}
             </Link>
 
-            <div className="pt-3">
-              <Link
-                to="/dashboard"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full bg-slate-950 text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2 shadow-md border border-slate-800"
-              >
-                <Calendar size={16} className="text-amber-400" />
-                <span>{t('nav.consult')} (₹3,500)</span>
-              </Link>
-            </div>
 
             <div className="pt-2 flex justify-between items-center text-xs text-slate-500 px-2">
               <button

@@ -1,21 +1,49 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Link, useNavigate, useParams } from 'react-router-dom';
-import { Scale, Briefcase, Users, Hop as Home, Calendar, CircleCheck as CheckCircle, Menu, X, ChevronRight, Phone, Mail, MapPin, Clock, Shield, Award, BookOpen, ArrowLeft, MessageCircle, Globe, Landmark, ChevronDown, Gavel, TrainFront, Flag } from 'lucide-react';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  Navigate,
+  useNavigate,
+  useParams,
+  useLocation,
+} from 'react-router-dom';
+import { Scale, Briefcase, Users, Hop as Home, Calendar, CircleCheck as CheckCircle, Menu, X, ChevronRight, Phone, Mail, MapPin, Clock, Shield, Award, BookOpen, ArrowLeft, MessageCircle, Globe, Landmark, ChevronDown, Gavel, TrainFront, Flag, Banknote, FileText, ShieldCheck, Building, HelpCircle, type LucideIcon } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { I18nProvider, useI18n } from './lib/i18n';
 import type { User } from '@supabase/supabase-js';
+import { PRACTICE_AREAS } from './data/practiceAreas';
+
+const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
+  Banknote, Scale, Briefcase, FileText, ShieldCheck, Building, Home, Users, Award, Gavel, Shield, Landmark, TrainFront, Flag, HelpCircle,
+};
 
 type Page = 'home' | 'about' | 'services' | 'contact' | 'booking' | 'dashboard' | 'blog';
 
 const NAV_PAGES: Page[] = ['home', 'about', 'services', 'blog', 'contact'];
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <I18nProvider>
-      <AppContent />
+      <BrowserRouter>
+        <ScrollToTop />
+        <AppContent />
+      </BrowserRouter>
     </I18nProvider>
   );
 }
+
 
 function AppContent() {
   const { t, toggleLang } = useI18n();
@@ -187,7 +215,7 @@ function AppContent() {
                 <span className="font-bold text-xl tracking-tight">Bhardwaj & Singh Associates</span>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
-                Providing strategic, results-driven legal counsel across District Courts. Specializing in RERA, Matrimonial, Consumer, and Commercial Litigation.
+                Providing strategic, results-driven legal counsel across Delhi High Court, District Courts. Specializing in RERA, Matrimonial, Consumer, and Commercial Litigation.
               </p>
               <div className="flex space-x-4">
                 <a href="https://www.linkedin.com/in/mohit-bhardwaj-95287b157/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-slate-700 cursor-pointer transition-colors text-xs font-medium">in</a>
@@ -219,7 +247,7 @@ function AppContent() {
                 </li>
                 <li className="flex items-center">
                   <Mail size={16} className="mr-2 flex-shrink-0" />
-                  <span>adv.mohit.bhardwaj1@gmail.com</span>
+                  <span>adv.mohit.bhardwaj1@gmail.com, akanksha.my21@gmail.com</span>
                 </li>
               </ul>
             </div>
@@ -393,7 +421,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
               <div className="prose prose-slate prose-lg">
                 <p className="text-slate-600 mb-6 leading-relaxed">
-                  As a dedicated and dynamic advocate practicing in the District Courts, I bring a fresh, meticulous, and highly focused approach to modern legal challenges. My practice is built on a strong academic foundation and a relentless drive to secure the best possible outcomes for my clients.
+                  As a dedicated and dynamic advocate practicing in the Delhi High Court and District Courts, I bring a fresh, meticulous, and highly focused approach to modern legal challenges. My practice is built on a strong academic foundation and a relentless drive to secure the best possible outcomes for my clients.
                 </p>
                 <p className="text-slate-600 mb-6 leading-relaxed">
                   My firm operates on the principles of transparency, strategic litigation, and empathetic counseling in sensitive matters such as family disputes. I believe that every client deserves dedicated attention, constant communication, and an advocate who is deeply invested in their case.
@@ -464,71 +492,40 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
 }
 
 function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
-  const services = [
-    {
-      id: 'rera', title: 'RERA & Real Estate', icon: Home,
-      description: 'Comprehensive representation for homebuyers, developers, and agents under the Real Estate (Regulation and Development) Act.',
-      details: ['Filing complaints with RERA Authority', 'Execution of RERA orders', 'Builder-Buyer agreement vetting', 'Property title disputes & civil suits']
-    },
-    {
-      id: 'matrimonial', title: 'Matrimonial & Family Law', icon: Users,
-      description: 'Sensitive yet firm handling of complex family dynamics, prioritizing client well-being and equitable resolutions.',
-      details: ['Mutual & Contested Divorce', 'Child Custody & Visitation rights', 'Maintenance and Alimony', 'Domestic Violence (PWDVA) proceedings']
-    },
-    {
-      id: 'consumer', title: 'Consumer Protection', icon: Award,
-      description: 'Aggressive pursuit of justice against unfair trade practices and deficiency in goods or services.',
-      details: ['District Consumer Disputes Redressal Commission', 'Medical negligence cases', 'Insurance claim disputes', 'E-commerce disputes']
-    },
-    {
-      id: 'commercial', title: 'Commercial Litigation', icon: Briefcase,
-      description: 'Protecting business interests through strategic litigation and alternative dispute resolution mechanisms.',
-      details: ['Breach of contract suits', 'Arbitration & Conciliation', 'Recovery suits (Order 37)', 'Insolvency proceedings (NCLT)']
-    },
-    {
-  id: 'criminal', title: 'Criminal Case', icon: Gavel,
-  description: 'Robust defense and representation in criminal proceedings, from bail applications to full trial.',
-  details: ['Anticipatory & regular bail', 'FIR quashing petitions', 'Trial defense & cross-examination', 'Cheque bounce (NI Act 138) cases']
-},
-{
-  id: 'property', title: 'Property Related Dispute', icon: Landmark,
-  description: 'Resolving ownership, title, partition, and possession disputes over immovable property.',
-  details: ['Title & ownership disputes', 'Partition suits', 'Illegal possession/eviction', 'Sale deed & agreement disputes']
-},
-{
-  id: 'railway', title: 'Railway Claim', icon: TrainFront,
-  description: 'Claims and compensation matters before the Railway Claims Tribunal and related forums.',
-  details: ['Accident compensation claims', 'Loss/damage of goods in transit', 'Deficiency of service claims', 'Railway Claims Tribunal representation']
-},
-{
-  id: 'armed-force', title: 'Armed Force', icon: Flag,
-  description: 'Legal support for service members and families on service, pension, and disciplinary matters.',
-  details: ['Armed Forces Tribunal matters', 'Pension & disability benefit claims', 'Court martial / disciplinary proceedings', 'Service-related grievances']
-}
-  ];
+  const services = PRACTICE_AREAS;
 
   return (
     <div className="py-12 bg-slate-50 flex-grow">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Areas of Expertise</h1>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">Providing specialized legal services across key domains in the District Courts jurisdiction.</p>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">Providing specialized legal services across key domains in the Delhi High Court and District Courts jurisdiction.</p>
         </div>
         <div className="space-y-12">
-          {services.map((service, index) => (
+          {services.map((service, index) => {
+            const ServiceIcon = PRACTICE_AREA_ICONS[service.iconName] || Scale;
+            return (
             <div key={service.id} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden md:flex flex-row-reverse group">
               <div className={`md:w-1/3 bg-slate-100 flex items-center justify-center p-12 ${index % 2 === 0 ? 'md:order-last border-l' : 'md:border-r border-slate-200'}`}>
-                <service.icon size={80} className="text-slate-300 group-hover:text-slate-400 transition-colors duration-500" />
+                <ServiceIcon size={80} className="text-slate-300 group-hover:text-slate-400 transition-colors duration-500" />
               </div>
               <div className="md:w-2/3 p-8 md:p-12">
-                <div className="flex items-center mb-4">
-                  <div className="w-10 h-10 bg-blue-50 text-blue-700 rounded-lg flex items-center justify-center mr-4">
-                    <service.icon size={20} />
+                <div className="flex items-center flex-wrap gap-3 mb-4">
+                  <div className="w-10 h-10 bg-blue-50 text-blue-700 rounded-lg flex items-center justify-center">
+                    <ServiceIcon size={20} />
                   </div>
                   <h2 className="text-2xl font-bold text-slate-900">{service.title}</h2>
+                  {service.badge && (
+                    <span className="text-xs font-semibold uppercase tracking-wide bg-blue-50 text-blue-700 px-3 py-1 rounded-full">
+                      {service.badge}
+                    </span>
+                  )}
                 </div>
+                {service.statutoryReference && (
+                  <p className="text-xs font-medium text-slate-500 mb-4 uppercase tracking-wide">{service.statutoryReference}</p>
+                )}
                 <p className="text-slate-600 text-lg mb-8 leading-relaxed">{service.description}</p>
-                <div className="bg-slate-50 rounded-lg p-6 border border-slate-100">
+                <div className="bg-slate-50 rounded-lg p-6 border border-slate-100 mb-6">
                   <h4 className="font-semibold text-slate-900 mb-4 flex items-center">
                     <BookOpen size={18} className="mr-2" /> Key Services
                   </h4>
@@ -541,17 +538,48 @@ function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                     ))}
                   </ul>
                 </div>
+                {service.process && service.process.length > 0 && (
+                  <div className="mb-6">
+                    <h4 className="font-semibold text-slate-900 mb-3 flex items-center">
+                      <ChevronRight size={18} className="mr-1" /> Our Process
+                    </h4>
+                    <ol className="space-y-2">
+                      {service.process.map((step, idx) => (
+                        <li key={idx} className="flex items-start text-slate-600 text-sm">
+                          <span className="flex-shrink-0 w-5 h-5 rounded-full bg-slate-900 text-white text-xs font-semibold flex items-center justify-center mr-3 mt-0.5">{idx + 1}</span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+                {service.keyDocuments && service.keyDocuments.length > 0 && (
+                  <div className="mb-2">
+                    <h4 className="font-semibold text-slate-900 mb-3 flex items-center">
+                      <FileText size={18} className="mr-2" /> Documents You'll Need
+                    </h4>
+                    <ul className="space-y-2">
+                      {service.keyDocuments.map((doc, idx) => (
+                        <li key={idx} className="flex items-start text-slate-600 text-sm">
+                          <CheckCircle size={16} className="text-slate-400 mr-2 mt-0.5 flex-shrink-0" />
+                          <span>{doc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div className="mt-8">
                   <button
                     onClick={() => navigateTo('booking')}
                     className="text-slate-900 font-semibold hover:text-blue-700 transition-colors flex items-center border-b-2 border-transparent hover:border-blue-700 pb-1"
                   >
-                    Consult for {service.title} <ChevronRight size={16} className="ml-1 mt-0.5" />
+                    Consult for {service.shortTitle || service.title} <ChevronRight size={16} className="ml-1 mt-0.5" />
                   </button>
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
@@ -613,7 +641,7 @@ function ContactView({ user }: { user: User | null }) {
                   <Mail className="text-slate-400 mr-4 flex-shrink-0" size={24} />
                   <div>
                     <h4 className="font-semibold text-slate-200 mb-1">Email</h4>
-                    <p className="text-slate-400 text-sm">adv.mohit.bhardwaj1@gmail.com</p>
+                    <p className="text-slate-400 text-sm">adv.mohit.bhardwaj1@gmail.com, akanksha.my21@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex">
@@ -857,16 +885,6 @@ if (!user) {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Select Time</label>
-                    <select value={bookingData.time} onChange={(e) => setBookingData({ ...bookingData, time: e.target.value })} className="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none">
-                      <option value="10:00">10:00 AM</option>
-                      <option value="11:30">11:30 AM</option>
-                      <option value="14:00">02:00 PM</option>
-                      <option value="16:00">04:00 PM</option>
-                      <option value="17:30">05:30 PM</option>
-                    </select>
-                  </div>
-                  <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Select Time</label>
                   <select value={bookingData.time} onChange={(e) => setBookingData({ ...bookingData, time: e.target.value })} className="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none">
                   <option value="10:00" disabled={bookedTimes.includes('10:00')}>10:00 AM{bookedTimes.includes('10:00') ? ' (Booked)' : ''}</option>
@@ -1032,6 +1050,10 @@ function AuthView() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [needsConfirmation, setNeedsConfirmation] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [resetEmail, setResetEmail] = useState('');
+  const [resetMessage, setResetMessage] = useState('');
+  const [resetLoading, setResetLoading] = useState(false);
 
   const resetFields = () => {
     setFullName('');
@@ -1074,6 +1096,26 @@ function AuthView() {
       setError(friendlyAuthError(err));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handlePasswordReset = async () => {
+    if (!resetEmail.trim()) {
+      setResetMessage('Please enter your email address.');
+      return;
+    }
+    setResetLoading(true);
+    setResetMessage('');
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(resetEmail.trim(), {
+        redirectTo: `${window.location.origin}/dashboard`,
+      });
+      if (error) throw error;
+      setResetMessage('Check your email for a password reset link.');
+    } catch (err: any) {
+      setResetMessage(err?.message || 'Something went wrong. Please try again.');
+    } finally {
+      setResetLoading(false);
     }
   };
 
@@ -1223,6 +1265,44 @@ function AuthView() {
                 className="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition-colors"
                 placeholder="••••••••"
               />
+              {!isSignUp && (
+                <div className="text-right mt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowForgotPassword(!showForgotPassword);
+                      setResetMessage('');
+                      setResetEmail(email);
+                    }}
+                    className="text-sm text-slate-600 hover:text-slate-900 hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+              )}
+              {showForgotPassword && !isSignUp && (
+                <div className="mt-3 p-4 bg-slate-50 border border-slate-200 rounded-md">
+                  <p className="text-sm text-slate-600 mb-3">Enter your email and we'll send you a reset link.</p>
+                  <input
+                    type="email"
+                    value={resetEmail}
+                    onChange={(e) => setResetEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full px-4 py-2.5 rounded-md border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition-colors mb-3"
+                  />
+                  <button
+                    type="button"
+                    onClick={handlePasswordReset}
+                    disabled={resetLoading}
+                    className="w-full bg-slate-900 text-white text-sm font-medium py-2.5 rounded-md hover:bg-slate-800 transition-colors disabled:bg-slate-400"
+                  >
+                    {resetLoading ? 'Sending...' : 'Send Reset Link'}
+                  </button>
+                  {resetMessage && (
+                    <p className="text-sm text-slate-600 mt-3">{resetMessage}</p>
+                  )}
+                </div>
+              )}
             </div>
 
             {isSignUp && (
@@ -1286,27 +1366,80 @@ interface BlogPost {
   id: string;
   title: string;
   category: string;
-  excerpt: string;
   date: string;
   readTime: string;
+  author: string;
+  excerpt: string;
+  content: string[];
+  tags: string[];
 }
 
 const BLOG_POSTS: BlogPost[] = [
   {
-    id: 'rera-builder-agreement',
-    title: 'Understanding Your Rights: Navigating Builder-Buyer Agreements under RERA',
-    category: 'RERA & Real Estate',
-    date: 'May 1, 2026',
-    readTime: '5 min read',
-    excerpt: 'The Real Estate (Regulation and Development) Act, 2016 (RERA) has fundamentally transformed the landscape of real estate transactions in India. One of its most significant contributions is the standardization and protection of builder-buyer agreements, which form the legal foundation of property purchases. Understanding your rights and obligations under these agreements is crucial before signing any contract.\n\nBuilder-buyer agreements under RERA now mandate specific disclosures, timelines, and guarantees that protect homebuyers from unfair practices. These agreements must comply with model format guidelines and clearly outline the property specifications, payment schedule, construction timeline, and compensation clauses. As a buyer, you have the right to a copy of the agreement, full transparency regarding project details, and legitimate grounds for demanding refunds if the builder fails to deliver as promised.\n\nCommon pitfalls in these agreements include unclear penalty clauses, ambiguous delivery timelines, and buried costs. Our firm helps clients review these agreements meticulously to ensure all protective clauses are in place and your interests are safeguarded before you commit financially.'
+    id: 'cheque-bounce-138-legal-guide',
+    title: 'Cheque Bounce Under Section 138 NI Act: Essential Timelines, Legal Notice & 20% Interim Relief',
+    category: 'Cheque Bounce & Recovery',
+    date: 'May 18, 2026',
+    readTime: '6 min read',
+    author: 'Advocate Mohit Bhardwaj',
+    excerpt: 'Dishonour of a cheque is both a civil liability and a criminal offense in India. Understanding the strict 30-day statutory notice rule, jurisdiction, and the game-changing Section 143A interim compensation provision is vital for recovery.',
+    content: [
+      'In commercial and personal transactions across India, a bounced cheque creates immense financial anxiety. Under Section 138 of the Negotiable Instruments Act, 1881, the dishonour of a cheque for insufficiency of funds is recognized as a criminal offense punishable by up to two years imprisonment, twice the cheque amount as fine, or both.',
+      '1. The Mandatory Statutory Timelines: The law enforces strict time limits. Upon receiving the Bank Return Memo indicating dishonour, the payee MUST issue a formal Legal Demand Notice within exactly 30 days. The notice gives the drawer 15 days from receipt to pay the amount. If they fail to pay within those 15 days, a criminal complaint must be filed before the competent Magistrate within the next 30 days.',
+      '2. Where to File the Case: Following statutory amendments to Section 142(2), the complaint must be filed in the court within whose territorial jurisdiction the branch of the bank where the payee maintains the account is situated (if presented through an account).',
+      '3. Claiming  Interim Compensation (Section 143A): In 2018, Section 143A was introduced to prevent accused persons from adopting delay tactics in trials. The Magistrate is empowered to order the drawer to deposit up to 20% of the cheque amount as interim compensation to the complainant pending trial. This provision drastically speeds up settlement dialogues.',
+      'At our chambers, our litigation team ensures your demand notice is legally airtight, with proper speed post tracking and comprehensive annexures to secure quick interim reliefs and recovery.'
+    ],
+    tags: ['Cheque Bounce', 'Section 138', 'Section 143A', 'Debt Recovery', 'Delhi Courts']
   },
   {
-    id: 'mutual-consent-divorce',
-    title: 'The Process of Mutual Consent Divorce in District Courts Explained',
-    category: 'Matrimonial & Family Law',
-    date: 'April 28, 2026',
+    id: 'high-court-appeals-and-writs',
+    title: 'Filing Appeals and Writ Petitions in Delhi High Court: Strategic Considerations',
+    category: 'High Court & Constitutional Law',
+    date: 'May 12, 2026',
+    readTime: '7 min read',
+    author: 'Advocate Mohit Bhardwaj',
+    excerpt: 'Navigating appellate remedy before the High Court requires demonstrating jurisdictional error, substantial questions of law, or fundamental rights violations under Article 226/227.',
+    content: [
+      'An appeal is not a routine re-hearing of a case; it is a creature of statute requiring strict compliance with procedural codes and demonstration of clear legal error in the trial court judgment. When moving the Delhi High Court, litigators must carefully distinguish between statutory appeals and extraordinary writ jurisdictions.',
+      'Regular First Appeals (RFA) under Section 96 CPC challenge trial court civil decrees on both facts and law, whereas Second Appeals under Section 100 CPC are maintainable strictly on a "Substantial Question of Law". Certified copies of the decree and judgment along with proof of court fee must be filed within the statutory limitation period (usually 90 days).',
+      'Writ Petitions under Article 226 of the Constitution provide extraordinary remedy against arbitrary state action, administrative inaction, or violation of fundamental rights. Writs of Mandamus (compelling public duty) or Certiorari (quashing unlawful tribunal/administrative orders) require clean hands and prompt filing without laches or unexplained delay.',
+      'In criminal jurisprudence, petitions under Section 482 CrPC (now Section 528 BNSS) empower the High Court to prevent abuse of the process of any court. Where allegations in an FIR do not prima facie constitute an offense, the High Court will intervene to quash frivolous proceedings.'
+    ],
+    tags: ['High Court Appeal', 'Delhi High Court', 'Article 226', 'Writ Petition', 'Section 482 CrPC']
+  },
+  {
+    id: 'contract-drafting-commercial-safety',
+    title: 'Essential Safeguards in Commercial Contracts: Vetting, Indemnities & Dispute Clauses',
+    category: 'Contract Vetting & Corporate',
+    date: 'May 05, 2026',
     readTime: '6 min read',
-    excerpt: 'Mutual consent divorce, also known as uncontested divorce, is the most straightforward path to ending a marriage when both spouses agree to separate. Under the Hindu Marriage Act, 1955 and other applicable personal laws, this process offers a faster, less adversarial alternative to contested proceedings. Understanding the procedural steps and timeline can help couples navigate this sensitive transition with minimal stress.\n\nThe mutual consent divorce process typically unfolds in two key phases: the filing phase and the waiting period. Both spouses must submit a joint petition to the district court, accompanied by affidavits confirming their agreement, financial arrangements, and custody decisions if minor children are involved. After the first motion is heard and the initial decree is granted, there is a mandatory six-month cooling-off period before the final decree can be issued.\n\nDuring this period, either party can withdraw the petition, and both must maintain their agreement regarding property division, maintenance, and child custody. Our expertise in matrimonial law ensures that settlements are fair, all interests (including children\'s) are protected, and the legal process moves smoothly through both motions required by the courts.'
+    author: 'Advocate Mohit Bhardwaj',
+    excerpt: 'Generic templates are a company\'s greatest legal hazard. Learn how tailored limitation of liability, intellectual property protections, and arbitration seats protect enterprise value.',
+    content: [
+      'In today\u2019s fast-paced commercial environment, small and medium enterprises often sign master vendor contracts and agreements using downloaded internet templates or counterparty standard drafts. This practice frequently embeds catastrophic legal exposure.',
+      '1. Limitation of Liability & Consequential Damages: A well-crafted contract must strictly cap total aggregate liability (e.g., to the fees received in the preceding 12 months) and expressly exclude indirect, incidental, punitive, or consequential damages.',
+      '2. Precision in Indemnity Clauses: Indemnities must be narrowly confined to third-party claims arising directly from gross negligence, willful misconduct, or proven infringement of intellectual property, rather than broad "any breach" covenants.',
+      '3. Multi-tier Dispute Resolution & Governing Law: Avoid vague dispute clauses. Structure a clear 3-step escalation: executive negotiation (15 days), followed by institutional mediation, and finally binding arbitration under the Arbitration and Conciliation Act with a designated seat such as New Delhi.',
+      'Our chambers assists founders, corporate executives, and procurement managers in clause-by-clause contract vetting and redlining to secure fair commercial terms before signature.'
+    ],
+    tags: ['Contract Vetting', 'Commercial Drafting', 'Indemnity', 'Arbitration', 'Corporate Law']
+  },
+  {
+    id: 'rera-homebuyer-remedies',
+    title: 'Homebuyer Rights Under RERA: Delay Compensation, Refunds & Execution of Orders',
+    category: 'RERA & Real Estate',
+    date: 'April 28, 2026',
+    readTime: '5 min read',
+    author: 'Advocate Mohit Bhardwaj',
+    excerpt: 'When developers fail to deliver apartments on time, RERA provides strong statutory remedies under Section 18 including full refund with interest or monthly delay compensation.',
+    content: [
+      'The Real Estate (Regulation and Development) Act, 2016 (RERA) fundamentally shifted the power dynamic between builders and allottees. Under Section 18 of RERA, if a promoter fails to complete or give possession of an apartment in accordance with the terms of the agreement for sale, the allottee has two distinct legal choices:',
+      'Choice 1: Withdrawal from Project & Full Refund: The buyer is entitled to receive the return of the entire amount paid along with interest at the prescribed rate (MCLR + 2%) from the date of payment till realization, along with compensation for deficiency.',
+      'Choice 2: Continuation with Monthly Interest: If the buyer wishes to retain the flat, the developer must pay monthly interest for every month of delay until the actual handover of possession with an Occupancy Certificate.',
+      'Execution of RERA Orders: An order is only as valuable as its enforcement. When builders fail to comply with RERA directions within 45 days, our firm files execution proceedings under Section 40, leading to Recovery Certificates (RC) issued to the District Magistrate for revenue recovery through account attachments or property auction.'
+    ],
+    tags: ['UP RERA', 'RERA Law', 'Builder Buyer Dispute', 'Delayed Possession', 'Property Law']
   },
   {
     id: 'consumer-complaint-filing',
@@ -1314,16 +1447,32 @@ const BLOG_POSTS: BlogPost[] = [
     category: 'Consumer Protection',
     date: 'April 25, 2026',
     readTime: '5 min read',
-    excerpt: 'Consumer protection laws in India empower you to seek redressal for defective products, inadequate services, and unfair trade practices. The District Consumer Disputes Redressal Commission (DCDRC) serves as the forum for claims up to Rs. 1 crore, handling thousands of cases annually. However, filing an effective complaint requires proper documentation, clear articulation of grievances, and understanding of the commission\'s procedures.\n\nA well-drafted complaint must clearly identify the opposite party (the seller, manufacturer, or service provider), describe the defect or service failure with specifics, quantify the loss suffered, and present supporting evidence such as purchase invoices, warranty cards, photographs, or service records. The complaint should also specify the relief sought\u2014refund, replacement, repair, or compensation for damages. The DCDRC has the authority to award compensation for loss suffered and punitive damages if the opposite party acts in bad faith.\n\nWhile the DCDRC\'s informal procedures are designed to be accessible to consumers without legal representation, having expert guidance significantly increases your chances of success. We prepare comprehensive complaints, represent clients through hearings, and negotiate settlements that adequately compensate for your grievances and protect your consumer rights.'
+    author: 'Advocate Mohit Bhardwaj',
+    excerpt: 'Consumer protection laws empower you to seek redressal for defective products, inadequate services, and unfair trade practices \u2014 but an effective DCDRC complaint requires proper documentation and clear articulation of your grievance.',
+    content: [
+      'Consumer protection laws in India empower you to seek redressal for defective products, inadequate services, and unfair trade practices. The District Consumer Disputes Redressal Commission (DCDRC) serves as the forum for claims up to Rs. 1 crore, handling thousands of cases annually. However, filing an effective complaint requires proper documentation, clear articulation of grievances, and understanding of the commission\'s procedures.',
+      'A well-drafted complaint must clearly identify the opposite party (the seller, manufacturer, or service provider), describe the defect or service failure with specifics, quantify the loss suffered, and present supporting evidence such as purchase invoices, warranty cards, photographs, or service records. The complaint should also specify the relief sought\u2014refund, replacement, repair, or compensation for damages. The DCDRC has the authority to award compensation for loss suffered and punitive damages if the opposite party acts in bad faith.',
+      'While the DCDRC\'s informal procedures are designed to be accessible to consumers without legal representation, having expert guidance significantly increases your chances of success. We prepare comprehensive complaints, represent clients through hearings, and negotiate settlements that adequately compensate for your grievances and protect your consumer rights.'
+    ],
+    tags: ['Consumer Protection', 'DCDRC', 'Consumer Complaint', 'Consumer Rights', 'District Commission']
   },
   {
-    id: 'contract-drafting-small-business',
-    title: 'Why Proper Contract Drafting is Crucial for Small Businesses',
-    category: 'Commercial Litigation',
-    date: 'April 22, 2026',
-    readTime: '7 min read',
-    excerpt: 'For small businesses, contracts are the backbone of commercial relationships\u2014they define obligations, allocate risks, and provide a roadmap for collaboration. Yet many entrepreneurs overlook the importance of meticulous contract drafting, relying instead on templates or informal agreements. This approach exposes businesses to significant legal and financial risks that could have been prevented with proper legal documentation.\n\nA well-drafted contract clearly articulates the terms of engagement, payment schedules, delivery obligations, quality standards, and dispute resolution mechanisms. It includes protective clauses such as limitation of liability, indemnification provisions, confidentiality requirements, and termination conditions. These elements are not just formalities\u2014they are essential safeguards that determine how disputes are resolved if something goes wrong. Vague or missing provisions often lead to costly litigation because courts must interpret intentions rather than enforce clear terms.\n\nSmall businesses operating in sectors like manufacturing, consulting, construction, and supply chains face particular risks from poorly drafted contracts. Our commercial litigation expertise includes drafting airtight contracts tailored to your business model, reviewing agreements from counterparties to identify unfavorable terms, and ensuring compliance with relevant commercial laws. Investing in proper contract drafting today prevents litigation expenses and operational disruptions tomorrow.'
+    id: 'mutual-consent-divorce-speedy-process',
+    title: 'Mutual Consent Divorce: Procedural Roadmap, 6-Month Waiver & Financial MoU',
+    category: 'Matrimonial & Family Law',
+    date: 'April 20, 2026',
+    readTime: '5 min read',
+    author: 'Advocate Akanksha Singh',
+    excerpt: 'Mutual consent divorce provides a dignified, expeditious resolution when a marriage has broken down irretrievably. Learn how structured MoUs and statutory cooling waiver work.',
+    content: [
+      'When both spouses recognize that their matrimonial differences are irreconcilable, Section 13B of the Hindu Marriage Act, 1955 provides a dignified, private, and expedited mechanism for dissolution of marriage.',
+      'The key pillar of an uncontested divorce is the Memorandum of Understanding (MoU). This agreement must comprehensively settle: (1) Division of immovable and movable assets, (2) One-time permanent alimony and maintenance, (3) Return of Stridhan items and jewelry, and (4) Definitive arrangements regarding child custody, education expenses, and visitation schedules.',
+      'First Motion & Second Motion: The joint petition is first presented (First Motion) where statements of both parties are recorded by the Family Court Judge. While the statute mentions a 6-month waiting period between First and Second Motion, courts have recognized that this cooling-off period can be waived upon filing an application if all terms are settled and continuing the waiting period only prolongs agony.',
+      'Advocate Akanksha Singh and our matrimonial practice team prioritize empathy, confidentiality, and speed, helping clients achieve amicable closure and rebuild their futures.'
+    ],
+    tags: ['Mutual Consent Divorce', 'Family Court', 'Child Custody', 'Alimony', 'Matrimonial Law']
   }
+  
 ];
 
 function BlogView() {
@@ -1354,8 +1503,19 @@ function BlogView() {
                   {post.excerpt}
                 </p>
 
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {post.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-full px-2 py-0.5">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+
                 <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                  <span className="text-xs text-slate-500">{post.date}</span>
+                  <div>
+                    <span className="text-xs text-slate-500 block">{post.date}</span>
+                    <span className="text-xs text-slate-400">{post.author}</span>
+                  </div>
                   <Link to={`/blog/${post.id}`} className="inline-flex items-center px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded hover:bg-slate-800 transition-colors">
                     Read Article <ChevronRight size={16} className="ml-1" />
                   </Link>
@@ -1369,11 +1529,27 @@ function BlogView() {
   );
 }
 
+// Old post ids that were renamed when the blog content was expanded/merged.
+// Keeps old bookmarks/links working by redirecting to the current post id.
+
+// Old post ids that were renamed when the blog content was expanded/merged.
+// Keeps old bookmarks/links working by redirecting to the current post id.
+const BLOG_POST_ID_ALIASES: Record<string, string> = {
+  'rera-builder-agreement': 'rera-homebuyer-remedies',
+  'mutual-consent-divorce': 'mutual-consent-divorce-speedy-process',
+  'contract-drafting-small-business': 'contract-drafting-commercial-safety',
+};
+
 function BlogPostView() {
   const { id } = useParams<{ id: string }>();
+
+  if (id && BLOG_POST_ID_ALIASES[id]) {
+    return <Navigate to={`/blog/${BLOG_POST_ID_ALIASES[id]}`} replace />;
+  }
+
   const post = BLOG_POSTS.find(p => p.id === id);
 
-  if (!post) {
+  if (!post) {console.warn(`Blog post with id "${id}" not found.`);
     return (
       <div className="py-20 bg-slate-50 flex-grow flex items-center justify-center">
         <div className="text-center">
@@ -1578,7 +1754,7 @@ function TermsView() {
             <h3 className="text-lg font-semibold text-slate-800 mb-2">4.1 Payment Terms</h3>
             <p className="text-slate-600 leading-relaxed mb-3">All consultation fees must be paid in full before the scheduled appointment. The Advocate reserves the right to reschedule or cancel a consultation if payment has not been confirmed. A booking confirmation will be issued upon successful payment.</p>
             <h3 className="text-lg font-semibold text-slate-800 mb-2">4.2 Refund Policy</h3>
-            <p className="text-slate-600 leading-relaxed">Refunds for consultation bookings are subject to the following conditions: (a) Cancellations made at least 24 hours prior to the scheduled appointment time are eligible for a full refund. (b) Cancellations made less than 24 hours before the appointment or failure to attend a scheduled consultation ("no-show") are not eligible for any refund. (c) If the Advocate cancels a consultation for any reason, a full refund or rescheduling at no additional cost will be offered at the client's preference. Refund requests should be directed to adv.mohit.bhardwaj1@gmail.com and will be processed within 7 business days.</p>
+            <p className="text-slate-600 leading-relaxed">All consultation bookings are non-refundable. Refunds, if any, shall be provided solely at the discretion of the Advocate. To request a refund, please contact adv.mohit.bhardwaj1@gmail.com; approved requests will be processed within 7 business days.</p>
           </section>
 
           <section>

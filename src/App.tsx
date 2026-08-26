@@ -14,6 +14,7 @@ import { supabase } from './lib/supabase';
 import { I18nProvider, useI18n } from './lib/i18n';
 import type { User } from '@supabase/supabase-js';
 import { PRACTICE_AREAS } from './data/practiceAreas';
+import { BLOG_POSTS as DETAILED_BLOG_POSTS } from './data/blogPosts';
 import { BookingView as ChambersBookingView } from './views/BookingView';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
@@ -1653,7 +1654,8 @@ function BlogPostView() {
     );
   }
 
-  const paragraphs = post.excerpt.split('\n\n');
+  const detailedPost = DETAILED_BLOG_POSTS.find((entry) => entry.id === post.id);
+  const paragraphs = detailedPost?.content ?? post.content;
 
   return (
     <div className="py-12 bg-slate-50 flex-grow">

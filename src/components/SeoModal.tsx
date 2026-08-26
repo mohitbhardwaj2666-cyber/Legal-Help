@@ -25,7 +25,6 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
   "url": "https://www.bhardwajandsinghassociates.in/",
   "telephone": "+918527200481",
   "email": "adv.mohit.bhardwaj1@gmail.com",
-  "priceRange": "₹₹",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "LE/A 603, Luxuria Estate, Sector 6, Aditya World City",
@@ -89,7 +88,7 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
               </h4>
               <button
                 type="button"
-                onClick={() => copyToClipboard(`<title>Bhardwaj & Singh Associates | Advocates & Legal Consultants | Delhi High Court & NCR</title>\n<meta name="description" content="Premier legal chambers practicing before Delhi High Court, District Courts, UP RERA, NCLT, and Tribunals..." />`, 'meta')}
+                onClick={() => copyToClipboard(`<title>Bhardwaj & Singh Associates | Advocates & Legal Consultants | Delhi High Court & NCR</title>\n<meta name="description" content="Information on areas of practice, courts and tribunals, qualifications, and contact details." />`, 'meta')}
                 className="inline-flex items-center text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded transition-colors"
               >
                 {copiedSection === 'meta' ? <Check size={14} className="mr-1 text-green-600" /> : <Copy size={14} className="mr-1" />}
@@ -98,7 +97,7 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
             </div>
             <div className="bg-slate-900 text-slate-200 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-1">
               <p><span className="text-blue-400">&lt;title&gt;</span>Bhardwaj & Singh Associates | Advocates & Legal Consultants | Delhi High Court & NCR<span className="text-blue-400">&lt;/title&gt;</span></p>
-              <p><span className="text-blue-400">&lt;meta</span> name="description" content="Premier legal chambers practicing before Delhi High Court, District Courts, UP RERA, NCLT, and Tribunals. Expert counsel in Cheque Bounce (138 NI Act), High Court Appeals, Property & RERA Disputes, Contract Drafting, Matrimonial Law, and Corporate Advisory." <span className="text-blue-400">/&gt;</span></p>
+              <p><span className="text-blue-400">&lt;meta</span> name="description" content="Information on areas of practice, courts and tribunals, qualifications, and contact details." <span className="text-blue-400">/&gt;</span></p>
               <p><span className="text-blue-400">&lt;meta</span> name="geo.placename" content="Ghaziabad, Delhi NCR" <span className="text-blue-400">/&gt;</span></p>
             </div>
           </div>

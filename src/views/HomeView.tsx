@@ -60,12 +60,12 @@ export function HomeView() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] font-display">
-                Strategic Counsel.<br />
-                <span className="text-amber-200/90 italic font-normal">Decisive Courtroom Results.</span>
+                Legal Practice Information.<br />
+                <span className="text-amber-200/90 italic font-normal">Courts, Tribunals & Areas of Practice.</span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
-                Bhardwaj & Singh Associates is a premier litigation and corporate advisory practice. We specialize in Cheque Bounce (138 NI Act), High Court Appeals, Real Estate (RERA), Matrimonial Disputes, Service Matters, and Airtight Contract Drafting.
+                Bhardwaj & Singh Associates provides information about its advocates, areas of practice, and appearances before courts and tribunals.
               </p>
 
               {/* Clean Integrated Matter Search Option */}
@@ -88,7 +88,7 @@ export function HomeView() {
                   className="bg-white text-slate-950 hover:bg-amber-50 hover:text-slate-900 px-7 py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all shadow-xl flex items-center justify-center space-x-2 border border-amber-100"
                 >
                   <Calendar size={16} className="text-amber-700" />
-                  <span>Book Consultation (₹3,500)</span>
+                  <span>Appointment information</span>
                 </Link>
                 <Link
                   to="/services"
@@ -134,7 +134,7 @@ export function HomeView() {
                     <CheckCircle2 size={16} className="text-amber-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <strong className="text-white block font-semibold">Transparent Fixed Consultation Fee</strong>
-                      <span className="text-slate-300">₹3,500 for a 45-minute comprehensive Video Call or In-Chamber session.</span>
+                      <span className="text-slate-300">Appointment format and applicable fee information is provided on the appointment page.</span>
                     </div>
                   </div>
                 </div>
@@ -151,10 +151,10 @@ export function HomeView() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-slate-900/80 border border-slate-800/90 p-4 rounded-xl">
                   <span className="text-2xl font-bold text-white block font-display">15+</span>
-                  <span className="text-xs text-slate-400">Specialized Practice Areas</span>
+                <span className="text-xs text-slate-400">Listed Areas of Practice</span>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800/90 p-4 rounded-xl">
-                  <span className="text-2xl font-bold text-white block font-display">100%</span>
+                <span className="text-2xl font-bold text-white block font-display">15</span>
                   <span className="text-xs text-slate-400">Case Confidentiality</span>
                 </div>
               </div>
@@ -286,7 +286,7 @@ export function HomeView() {
               Anonymized Case Outcomes
             </h2>
             <p className="text-slate-600 text-sm mt-2">
-              Representative matters demonstrating rigorous legal drafting, pre-litigation resolution, and decisive courtroom success.
+              General descriptions of legal issues and procedures, provided for information only and without any representation about case outcomes.
             </p>
           </div>
 
@@ -337,7 +337,7 @@ export function HomeView() {
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Gain immediate strategic clarity. Speak directly with senior advocates, review all agreements and evidence, and establish your definitive legal roadmap.
+            Contact details and appointment information are available for factual enquiries about the listed areas of practice.
           </p>
 
           <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 max-w-md mx-auto text-xs text-slate-300 flex items-center justify-center space-x-3 shadow-inner">

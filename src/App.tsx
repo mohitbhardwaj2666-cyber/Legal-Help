@@ -210,6 +210,10 @@ function AppContent() {
           <Route path="/" element={<HomeView navigateTo={navigateTo} />} />
           <Route path="/about" element={<AboutView navigateTo={navigateTo} />} />
           <Route path="/services" element={<ServicesView navigateTo={navigateTo} />} />
+          <Route path="/practice/digital-lending-nbfc" element={<PracticeAreaPage slug="digital-lending-nbfc" navigateTo={navigateTo} />} />
+          <Route path="/practice/consumer-protection" element={<PracticeAreaPage slug="consumer-protection" navigateTo={navigateTo} />} />
+          <Route path="/practice/arbitration" element={<PracticeAreaPage slug="arbitration" navigateTo={navigateTo} />} />
+          <Route path="/practice/employment-service-law" element={<PracticeAreaPage slug="employment-service-law" navigateTo={navigateTo} />} />
           <Route path="/blog" element={<BlogView />} />
           <Route path="/blog/:id" element={<BlogPostView />} />
           <Route path="/contact" element={<ContactView user={user} />} />
@@ -297,7 +301,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <span className="font-normal italic text-amber-200/90">Decisive Courtroom Results.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Bhardwaj & Singh Associates is a litigation and corporate advisory practice for Cheque Bounce matters, High Court appeals, Real Estate (RERA), matrimonial disputes, service matters, and contract drafting.
+              Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.
             </p>
             <div className="mt-8 max-w-2xl">
               <label htmlFor="matter-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Search your legal matter or problem</label>
@@ -316,8 +320,8 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               </div>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <button onClick={() => navigateTo('booking')} className="flex items-center justify-center rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-300">Book Consultation <ChevronRight size={18} className="ml-1" /></button>
-              <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Explore Practice Areas</button>
+              <button onClick={() => navigateTo('booking')} className="flex items-center justify-center rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-300">Appointment information <ChevronRight size={18} className="ml-1" /></button>
+              <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
             </div>
           </div>
           <div className="hidden h-96 w-full max-w-md grid-cols-2 gap-4 lg:grid">
@@ -331,20 +335,20 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-slate-100">
             <div>
-              <div className="text-3xl font-bold text-slate-900 mb-1">100%</div>
-              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Client Dedication</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1">Delhi</div>
+              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">High Court</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-slate-900 mb-1">Modern</div>
-              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Legal Approach</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1">UP</div>
+              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">RERA</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-slate-900 mb-1">Focused</div>
-              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Case Strategy</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1">CAT</div>
+              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Tribunal</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-slate-900 mb-1">District</div>
-              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Courts Focus</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1">15</div>
+              <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Listed areas</div>
             </div>
           </div>
         </div>
@@ -434,7 +438,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
               <div className="prose prose-slate prose-lg">
                 <p className="text-slate-600 mb-6 leading-relaxed">
-                  As a dedicated and dynamic advocate practicing in the Delhi High Court and District Courts, I bring a fresh, meticulous, and highly focused approach to modern legal challenges. My practice is built on a strong academic foundation and a relentless drive to secure the best possible outcomes for my clients.
+                  Advocate Mohit Bhardwaj practices before the Delhi High Court and District Courts. This page provides factual information about his listed professional focus and academic background.
                 </p>
                 <p className="text-slate-600 mb-6 leading-relaxed">
                   My firm operates on the principles of transparency, strategic litigation, and empathetic counseling in sensitive matters such as family disputes. I believe that every client deserves dedicated attention, constant communication, and an advocate who is deeply invested in their case.
@@ -506,6 +510,12 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
 
 function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
   const services = PRACTICE_AREAS;
+  const dedicatedPages = [
+    { href: '/practice/digital-lending-nbfc', title: 'Digital Lending & NBFC Disputes', text: 'RBI Digital Lending Directions, recovery communications, and lending documentation.' },
+    { href: '/practice/consumer-protection', title: 'Consumer Protection', text: 'Consumer commissions, banking, insurance, fintech, and service-deficiency matters.' },
+    { href: '/practice/arbitration', title: 'Arbitration', text: 'Arbitration clauses, interim measures, tribunal proceedings, and awards.' },
+    { href: '/practice/employment-service-law', title: 'Employment & Service Law', text: 'Employment documentation, disciplinary matters, promotions, and service remedies.' },
+  ];
 
   return (
     <div className="py-12 bg-slate-50 flex-grow">
@@ -514,6 +524,15 @@ function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Areas of Expertise</h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">Providing specialized legal services across key domains in the Delhi High Court and District Courts jurisdiction.</p>
         </div>
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Dedicated practice pages">
+          {dedicatedPages.map((page) => (
+            <Link key={page.href} to={page.href} className="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-amber-300 hover:bg-amber-50/40">
+              <h2 className="font-display text-lg font-bold text-slate-950">{page.title}</h2>
+              <p className="mt-2 text-xs leading-5 text-slate-600">{page.text}</p>
+              <span className="mt-3 inline-block text-xs font-bold text-amber-700">View page →</span>
+            </Link>
+          ))}
+        </section>
         <div className="space-y-12">
           {services.map((service, index) => {
             const ServiceIcon = PRACTICE_AREA_ICONS[service.iconName] || Scale;
@@ -594,6 +613,64 @@ function ServicesView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             );
           })}
         </div>
+      </div>
+    </div>
+  );
+}
+
+const DEDICATED_PRACTICES = {
+  'digital-lending-nbfc': {
+    title: 'Digital Lending, NBFC & Recovery Disputes',
+    intro: 'Information on legal issues arising from digital lending, loan servicing, recovery communications, and regulated lending relationships.',
+    laws: ['RBI Digital Lending Directions, 2025', 'Reserve Bank of India directions applicable to regulated entities and lending service providers', 'Payment and Settlement Systems Act, 2007', 'Section 138, Negotiable Instruments Act, 1881'],
+    covers: ['Recovery calls, notices, and alleged harassment', 'Disclosure of loan terms, Key Fact Statements, and digital consent records', 'Loan-app, lending-service-provider, and NBFC documentation', 'Electronic mandates, payment records, and disputed debits', 'Complaints and representations concerning regulated lending conduct'],
+    locations: 'Ghaziabad, Noida, Delhi, Faridabad, and Delhi NCR',
+  },
+  'consumer-protection': {
+    title: 'Consumer Protection & Service Deficiency',
+    intro: 'Information on consumer disputes involving goods, services, banking, insurance, healthcare, e-commerce, and financial products.',
+    laws: ['Consumer Protection Act, 2019', 'Consumer Protection (E-Commerce) Rules, 2020', 'Insurance and banking complaint procedures, where applicable'],
+    covers: ['Deficiency in service and unfair trade practices', 'Banking, insurance, fintech, and e-commerce complaints', 'Medical-negligence documentation and consumer proceedings', 'Pre-litigation notices, limitation, evidence, and reliefs', 'Proceedings before District, State, and National Consumer Commissions'],
+    locations: 'District and State consumer commissions in Delhi NCR and Uttar Pradesh',
+  },
+  arbitration: {
+    title: 'Arbitration & Commercial Dispute Resolution',
+    intro: 'Information on arbitration agreements, interim measures, appointment of arbitrators, evidence, awards, and related court proceedings.',
+    laws: ['Arbitration and Conciliation Act, 1996', 'Commercial Courts Act, 2015', 'Section 9, Section 11, Section 34, and Section 36 procedures'],
+    covers: ['Review of arbitration clauses and dispute-resolution steps', 'Section 9 interim measures and protection of assets or evidence', 'Section 11 appointment applications and tribunal constitution', 'Arbitral pleadings, documents, witness evidence, and hearings', 'Applications concerning setting aside or enforcement of awards'],
+    locations: 'Delhi High Court, district courts, and designated commercial courts',
+  },
+  'employment-service-law': {
+    title: 'Employment & Service Law',
+    intro: 'Information on employment documentation and service-law disputes involving public-sector, government, PSU, education, and private employment relationships.',
+    laws: ['Administrative Tribunals Act, 1985', 'Applicable Central and State service rules', 'Employment contracts, disciplinary procedures, and labour legislation as applicable'],
+    covers: ['Appointment, termination, suspension, and disciplinary proceedings', 'Promotion, seniority, transfer, pension, and service benefits', 'Employment contracts, confidentiality, and intellectual-property terms', 'Departmental representations and statutory remedies', 'Proceedings before CAT, High Courts, and other competent forums'],
+    locations: 'Central Administrative Tribunal, Delhi High Court, and competent courts or tribunals',
+  },
+} as const;
+
+function PracticeAreaPage({ slug, navigateTo }: { slug: keyof typeof DEDICATED_PRACTICES; navigateTo: (page: Page) => void }) {
+  const practice = DEDICATED_PRACTICES[slug];
+  useEffect(() => {
+    document.title = `${practice.title} | Bhardwaj & Singh Associates`;
+  }, [practice.title]);
+  return (
+    <div className="flex-grow bg-slate-50 py-12 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <Link to="/services" className="text-sm font-semibold text-slate-600 hover:text-amber-700">← All areas of practice</Link>
+        <article className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header className="border-b border-slate-800 bg-slate-950 px-6 py-10 text-white sm:px-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-300">Area of Practice</span>
+            <h1 className="font-display mt-3 text-4xl font-bold leading-tight sm:text-5xl">{practice.title}</h1>
+            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300">{practice.intro}</p>
+            <p className="mt-4 text-sm text-slate-400">Jurisdiction information: {practice.locations}.</p>
+          </header>
+          <div className="grid gap-10 px-6 py-8 sm:px-10 lg:grid-cols-2">
+            <section><h2 className="font-display text-2xl font-bold text-slate-950">Relevant legal framework</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.laws.map((law) => <li key={law} className="flex gap-2"><span className="text-amber-700">•</span>{law}</li>)}</ul></section>
+            <section><h2 className="font-display text-2xl font-bold text-slate-950">Matters covered</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.covers.map((item) => <li key={item} className="flex gap-2"><span className="text-amber-700">•</span>{item}</li>)}</ul></section>
+          </div>
+          <div className="border-t border-slate-200 bg-slate-50 px-6 py-6 sm:px-10"><p className="text-xs leading-5 text-slate-600">This page provides general information about an area of practice. It is not legal advice, does not create a solicitor-client relationship, and does not make any representation about the outcome of a matter.</p><button onClick={() => navigateTo('contact')} className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-amber-400 hover:text-amber-800">Contact chambers</button></div>
+        </article>
       </div>
     </div>
   );
@@ -1401,7 +1478,7 @@ const BLOG_POSTS: BlogPost[] = [
       '1. The Mandatory Statutory Timelines: The law enforces strict time limits. Upon receiving the Bank Return Memo indicating dishonour, the payee MUST issue a formal Legal Demand Notice within exactly 30 days. The notice gives the drawer 15 days from receipt to pay the amount. If they fail to pay within those 15 days, a criminal complaint must be filed before the competent Magistrate within the next 30 days.',
       '2. Where to File the Case: Following statutory amendments to Section 142(2), the complaint must be filed in the court within whose territorial jurisdiction the branch of the bank where the payee maintains the account is situated (if presented through an account).',
       '3. Claiming  Interim Compensation (Section 143A): In 2018, Section 143A was introduced to prevent accused persons from adopting delay tactics in trials. The Magistrate is empowered to order the drawer to deposit up to 20% of the cheque amount as interim compensation to the complainant pending trial. This provision drastically speeds up settlement dialogues.',
-      'At our chambers, our litigation team ensures your demand notice is legally airtight, with proper speed post tracking and comprehensive annexures to secure quick interim reliefs and recovery.'
+      'A demand notice generally records statutory dates, transaction documents, the return memo, and proof of service required for proceedings under Section 138.'
     ],
     tags: ['Cheque Bounce', 'Section 138', 'Section 143A', 'Debt Recovery', 'Delhi Courts']
   },
@@ -1465,7 +1542,7 @@ const BLOG_POSTS: BlogPost[] = [
     content: [
       'Consumer protection laws in India empower you to seek redressal for defective products, inadequate services, and unfair trade practices. The District Consumer Disputes Redressal Commission (DCDRC) serves as the forum for claims up to Rs. 1 crore, handling thousands of cases annually. However, filing an effective complaint requires proper documentation, clear articulation of grievances, and understanding of the commission\'s procedures.',
       'A well-drafted complaint must clearly identify the opposite party (the seller, manufacturer, or service provider), describe the defect or service failure with specifics, quantify the loss suffered, and present supporting evidence such as purchase invoices, warranty cards, photographs, or service records. The complaint should also specify the relief sought\u2014refund, replacement, repair, or compensation for damages. The DCDRC has the authority to award compensation for loss suffered and punitive damages if the opposite party acts in bad faith.',
-      'While the DCDRC\'s informal procedures are designed to be accessible to consumers without legal representation, having expert guidance significantly increases your chances of success. We prepare comprehensive complaints, represent clients through hearings, and negotiate settlements that adequately compensate for your grievances and protect your consumer rights.'
+      'The DCDRC procedures concern consumer complaints, documentary evidence, hearings, and reliefs available under the Consumer Protection Act.'
     ],
     tags: ['Consumer Protection', 'DCDRC', 'Consumer Complaint', 'Consumer Rights', 'District Commission']
   },
@@ -1906,10 +1983,10 @@ const CASE_STUDIES = [
   {
     id: 1,
     category: 'RERA',
-    title: 'Delayed Possession Recovery for Homebuyers',
+    title: 'Delayed possession proceedings for homebuyers',
     challenge: 'A group of 12 homebuyers had been waiting over 4 years for possession of their apartments. The builder had repeatedly delayed handover citing regulatory approvals, while continuing to demand installment payments. Individual complaints had yielded no results.',
     approach: 'Filed a consolidated complaint before the UP RERA Authority on behalf of all 12 buyers. Presented detailed evidence of construction delays, financial statements showing fund diversion, and correspondence demonstrating the builder\'s bad faith. Sought both possession and compensation for the delay period.',
-    resolution: 'RERA Authority directed the builder to deliver possession within 6 months and awarded compensation of Rs. 5,000 per sq.ft. per month of delay to each buyer. Total recovery exceeded Rs. 48 lakhs for the group.',
+    resolution: 'The matter concerned possession, compensation, interest, and execution remedies under the applicable RERA provisions.',
     icon: Landmark,
   },
   {
@@ -1918,25 +1995,25 @@ const CASE_STUDIES = [
     title: 'Complex Custody and Maintenance Resolution',
     challenge: 'A mother of two minor children sought divorce on grounds of cruelty while simultaneously facing counter-allegations. The husband had filed for custody, claiming the mother was unfit, and was offering minimal maintenance far below the family\'s standard of living.',
     approach: 'Built a comprehensive case documenting the husband\'s financial capacity through salary slips, property records, and lifestyle evidence. Engaged a child psychologist\'s report supporting the mother\'s fitness. Negotiated firmly through mediation while preparing for contested hearings on both custody and maintenance.',
-    resolution: 'Secured full custody of both children with liberal visitation for the father. Monthly maintenance of Rs. 35,000 was awarded along with a one-time settlement of Rs. 15 lakhs. The divorce decree was granted on terms favorable to the client.',
+    resolution: 'The matter concerned custody, visitation, maintenance, and consent terms placed before the family court.',
     icon: Users,
   },
   {
     id: 3,
     category: 'Consumer',
-    title: 'Medical Negligence Compensation Victory',
+    title: 'Medical negligence proceedings before a consumer commission',
     challenge: 'A patient suffered permanent partial disability due to a surgical error. The hospital denied negligence, claiming the complication was a known risk. The patient had no prior legal experience and limited financial resources to pursue a complex medical case.',
     approach: 'Obtained independent medical opinions from two specialists confirming the deviation from standard care protocols. Filed a complaint before the District Consumer Disputes Redressal Commission with comprehensive medical records, expert testimony, and documentation of the patient\'s diminished earning capacity.',
-    resolution: 'The Commission found the hospital liable for deficiency in service and negligence. Awarded Rs. 8 lakhs in compensation covering medical expenses, loss of earnings, and pain and suffering. The hospital was also directed to provide free corrective treatment.',
+    resolution: 'The matter concerned medical records, expert evidence, deficiency in service, and reliefs available under consumer law.',
     icon: Award,
   },
   {
     id: 4,
     category: 'Commercial',
-    title: 'Breach of Contract Recovery for SME',
+    title: 'Commercial contract and unpaid-dues proceedings',
     challenge: 'A small manufacturing firm had supplied goods worth Rs. 22 lakhs to a larger corporate buyer who refused payment, citing alleged quality issues. The SME was facing a cash flow crisis and potential closure. The buyer had significantly more legal resources.',
     approach: 'Filed a summary suit under Order 37 of the CPC for prompt recovery, bypassing the lengthy ordinary suit process. Presented irrefutable delivery receipts, quality inspection certificates, and email correspondence proving the buyer had accepted and used the goods without raising quality concerns for months.',
-    resolution: 'The court granted a decree in favor of the SME within 8 months, a fraction of the typical timeline. The buyer was ordered to pay the full Rs. 22 lakhs along with 12% interest from the date of default and legal costs.',
+    resolution: 'The matter concerned contractual documents, delivery records, summary procedure, interest, and costs under applicable law.',
     icon: Briefcase,
   },
 ];
@@ -1958,7 +2035,7 @@ function CaseStudiesView() {
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Case Studies</h1>
           <div className="w-16 h-1 bg-blue-700 mx-auto rounded mb-6"></div>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Anonymized records of legal successes demonstrating our strategic approach and commitment to client outcomes. All identifying details have been changed to protect confidentiality.
+            General descriptions of legal issues and procedural work. These examples are informational only and do not describe client results or create any expectation of an outcome.
           </p>
         </div>
 
@@ -2020,7 +2097,7 @@ function CaseStudiesView() {
                         to="/booking"
                         className="inline-flex items-center text-sm font-medium text-slate-900 hover:text-blue-700 transition-colors border-b-2 border-transparent hover:border-blue-700 pb-0.5"
                       >
-                        Discuss a similar matter <ChevronRight size={16} className="ml-1" />
+                        View the relevant area of practice <ChevronRight size={16} className="ml-1" />
                       </Link>
                     </div>
                   </div>
@@ -2031,11 +2108,11 @@ function CaseStudiesView() {
         </div>
 
         <div className="mt-16 text-center bg-white rounded-xl shadow-sm border border-slate-200 p-12">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">Facing a Similar Legal Challenge?</h2>
-          <p className="text-slate-600 mb-8 max-w-lg mx-auto">Every case is unique. Schedule a confidential consultation to discuss your specific situation and explore your legal options.</p>
+          <h2 className="text-2xl font-bold text-slate-900 mb-4">Legal Matter Information</h2>
+          <p className="text-slate-600 mb-8 max-w-lg mx-auto">Review the listed areas of practice and contact the chambers using the details provided for factual enquiries.</p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
             <Link to="/booking" className="bg-slate-900 text-white px-8 py-4 rounded font-semibold text-lg transition-colors flex items-center justify-center shadow-lg hover:bg-slate-800">
-              Book Consultation <Calendar size={20} className="ml-2" />
+              View Appointment Information <Calendar size={20} className="ml-2" />
             </Link>
           </div>
         </div>

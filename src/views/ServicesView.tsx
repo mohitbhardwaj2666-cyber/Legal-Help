@@ -73,7 +73,7 @@ export function ServicesView() {
             Practice Areas & Legal Specializations
           </h1>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Comprehensive litigation, appellate, drafting, and tribunal advisory services across 15 core legal disciplines.
+            Information about litigation, appellate, drafting, and tribunal areas of practice.
           </p>
 
           {/* Clean Search Option */}
@@ -148,7 +148,7 @@ export function ServicesView() {
                       className="inline-flex items-center justify-center px-5 py-2.5 bg-slate-950 hover:bg-slate-900 text-white hover:text-amber-300 text-xs font-semibold uppercase tracking-wider rounded-xl transition-colors space-x-1.5 self-start sm:self-auto shadow-xs border border-slate-800"
                     >
                       <Calendar size={14} className="text-amber-400" />
-                      <span>Book Consultation</span>
+                      <span>Appointment information</span>
                     </Link>
                   </div>
 
@@ -213,12 +213,12 @@ export function ServicesView() {
             </div>
             <div>
               <h3 className="font-bold text-xl font-display">Not Sure Which Category Fits Your Legal Issue?</h3>
-              <p className="text-xs text-slate-400">Our senior advocates provide comprehensive cross-statutory evaluation under General Advisory.</p>
+              <p className="text-xs text-slate-400">General information is available where a matter involves more than one statute or jurisdiction.</p>
             </div>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl relative z-10">
-            If your dispute touches multiple jurisdictions, involves ongoing police notices, employment contracts with IP covenants, or composite civil-criminal aspects, schedule a General Advisory session. We review all your facts and draft a customized legal strategy.
+              If a matter touches multiple jurisdictions or statutes, the appointment page provides information about the available format, fee, and required intake details.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-3 relative z-10">
@@ -227,7 +227,7 @@ export function ServicesView() {
               className="bg-white text-slate-950 hover:bg-amber-50 hover:text-slate-900 px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors inline-flex items-center justify-center space-x-1.5 shadow-xl border border-amber-100"
             >
               <Calendar size={14} className="text-amber-700" />
-              <span>Schedule General Advisory (₹3,500)</span>
+              <span>View General Advisory information</span>
             </Link>
             <Link
               to="/contact"

@@ -14,7 +14,7 @@ export const BLOG_POSTS: BlogPost[] = [
       '1. The Mandatory Statutory Timelines: The law enforces strict time limits. Upon receiving the Bank Return Memo indicating dishonour, the payee MUST issue a formal Legal Demand Notice within exactly 30 days. The notice gives the drawer 15 days from receipt to pay the amount. If they fail to pay within those 15 days, a criminal complaint must be filed before the competent Magistrate within the next 30 days.',
       '2. Where to File the Case: Following statutory amendments to Section 142(2), the complaint must be filed in the court within whose territorial jurisdiction the branch of the bank where the payee maintains the account is situated (if presented through an account).',
       '3. Claiming 20% Interim Compensation (Section 143A): In 2018, Section 143A was introduced to prevent accused persons from adopting delay tactics in trials. The Magistrate is empowered to order the drawer to deposit up to 20% of the cheque amount as interim compensation to the complainant pending trial. This provision drastically speeds up settlement dialogues.',
-      'At Bhardwaj & Singh Associates, our litigation team ensures your demand notice is legally airtight, with proper speed post tracking and comprehensive annexures to secure quick interim reliefs and recovery.'
+      'A demand notice generally records the statutory dates, transaction documents, return memo, and proof of service required for proceedings under Section 138.'
     ],
     tags: ['Cheque Bounce', 'Section 138', 'Section 143A', 'Debt Recovery', 'Delhi Courts']
   },

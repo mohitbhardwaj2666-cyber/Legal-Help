@@ -50,7 +50,7 @@ export function AboutView() {
               </div>
 
               <p className="text-slate-600 text-sm leading-relaxed">
-                Advocate Mohit Bhardwaj represents corporations, SMEs, homebuyers, and individuals across high-stakes litigation before the Delhi High Court, District Courts of Delhi and Uttar Pradesh, UP RERA Authority, and Central Administrative Tribunal (CAT). His courtroom approach centers on deep evidentiary scrutiny, aggressive defense of statutory timelines, and tactical deployment of summary recovery remedies.
+                Advocate Mohit Bhardwaj appears for corporations, businesses, homebuyers, and individuals before the Delhi High Court, District Courts of Delhi and Uttar Pradesh, UP RERA Authority, and Central Administrative Tribunal (CAT). His listed work includes evidentiary review, statutory limitation, and summary-recovery procedure.
               </p>
 
               <p className="text-slate-600 text-sm leading-relaxed">
@@ -64,7 +64,7 @@ export function AboutView() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
                   <div className="flex items-center space-x-2">
                     <CheckCircle2 size={15} className="text-amber-700 flex-shrink-0" />
-                    <span>Cheque Bounce (Sec 138 NI Act) & Summary Recovery</span>
+                  <span>Cheque Bounce (Sec 138 NI Act) & Summary Procedure</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <CheckCircle2 size={15} className="text-amber-700 flex-shrink-0" />

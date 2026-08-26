@@ -21,14 +21,14 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     title: 'Cheque Bounce (Sec 138 NI Act)',
     shortTitle: 'Cheque Bounce',
     category: 'Litigation',
-    badge: 'Expedited Recovery',
-    description: 'Relentless legal recovery and criminal defense under Section 138 of the Negotiable Instruments Act. We handle mandatory statutory demand notices, complaint drafting, trial advocacy, and securing up to 20% interim compensation under Section 143A.',
+    badge: 'Section 138 Proceedings',
+    description: 'Practice concerning statutory demand notices, complaint drafting, trial proceedings, and applications under Section 143A of the Negotiable Instruments Act.',
     iconName: 'Banknote',
     statutoryReference: 'Section 138 to 148, Negotiable Instruments Act, 1881',
     details: [
       'Drafting & serving mandatory 30-day Statutory Legal Demand Notices with strict evidentiary proof',
       'Filing criminal complaints before Metropolitan Magistrate / Judicial Magistrate courts within limitation',
-      'Securing Interim Compensation orders (up to 20% of cheque amount) under Section 143A NI Act',
+      'Applications for interim compensation under Section 143A NI Act',
       'Defense representation against false cheque misuse, stolen security cheques, and altered instruments',
       'Compounding and structured debt settlements through Lok Adalats & judicial mediation'
     ],
@@ -52,7 +52,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: 'High Court Appeal',
     category: 'Litigation',
     badge: 'Constitutional & Appellate',
-    description: 'Comprehensive appellate litigation before the Delhi High Court and High Court of Judicature at Allahabad. We represent clients in First Appeals (RFA/FAO), Criminal Appeals, Revision Petitions, and Constitutional Writ Petitions under Article 226/227.',
+    description: 'Appellate and writ proceedings before the Delhi High Court and High Court of Judicature at Allahabad, including First Appeals, Criminal Appeals, Revision Petitions, and petitions under Article 226/227.',
     iconName: 'Scale',
     statutoryReference: 'Article 226/227 Constitution of India, Section 96/100 CPC, Section 374/397 CrPC / BNSS',
     details: [
@@ -109,8 +109,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     title: 'Drafting of Deeds & Conveyancing',
     shortTitle: 'Drafting of Deeds',
     category: 'Drafting & Corporate',
-    badge: 'Airtight Drafting',
-    description: 'Expert legal drafting and registration of all property, testamentary, and personal deeds to ensure zero ambiguity, complete statutory compliance, and bulletproof protection against future family or commercial disputes.',
+    badge: 'Deed Drafting',
+    description: 'Drafting and registration of property, testamentary, and personal deeds with attention to statutory requirements and the parties’ stated terms.',
     iconName: 'FileText',
     statutoryReference: 'Transfer of Property Act, 1882, Indian Registration Act, 1908 & Indian Stamp Act',
     details: [
@@ -194,12 +194,12 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: 'RERA & Real Estate',
     category: 'Tribunals & Specialized',
     badge: 'Homebuyer Protection',
-    description: 'Aggressive legal recourse for homebuyers, flat owners, and investor associations against errant builders. Specializing in delayed possession refund, interest execution, and title disputes across UP RERA and Delhi RERA.',
+    description: 'Proceedings for homebuyers, flat owners, and associations concerning delayed possession, interest, execution, and title issues before UP RERA and Delhi RERA.',
     iconName: 'Home',
     statutoryReference: 'Real Estate (Regulation and Development) Act, 2016 (RERA)',
     details: [
       'Filing complaints before UP RERA (Greater Noida / Lucknow) and Delhi RERA Authorities',
-      'Claiming 100% principal refund with compounding interest for project delivery delays',
+      'Claims for refund, interest, and other reliefs available for project delivery delays',
       'Securing Recovery Certificates (RC) and enforcing execution through District Magistrate / Revenue Recovery',
       'Challenging illegal layout modifications, super area escalation, and hidden club charges',
       'Appeals before Real Estate Appellate Tribunal (REAT) and High Court'
@@ -223,7 +223,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: 'Matrimonial & Family',
     category: 'Family & Civil',
     badge: 'Empathetic & Firm',
-    description: 'Compassionate counseling combined with fierce courtroom advocacy in sensitive marital disputes. We prioritize dignity, child welfare, and equitable financial settlements across District Family Courts and High Courts.',
+    description: 'Matrimonial and family-law proceedings concerning divorce, domestic violence, custody, maintenance, and financial settlements before Family Courts and High Courts.',
     iconName: 'Users',
     statutoryReference: 'Hindu Marriage Act 1955, Special Marriage Act 1954, PWDVA 2005 & CrPC / BNSS 125',
     details: [
@@ -368,7 +368,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: 'Railway Claims',
     category: 'Tribunals & Specialized',
     badge: 'Statutory Tribunal',
-    description: 'Expert advocacy before the Railway Claims Tribunal (RCT) representing victims and families in accidental death, untoward incidents, passenger injuries, and commercial consignor loss claims against Indian Railways.',
+    description: 'Proceedings before the Railway Claims Tribunal concerning accidental death, untoward incidents, passenger injuries, and commercial consignor claims against Indian Railways.',
     iconName: 'TrainFront',
     statutoryReference: 'Railway Claims Tribunal Act, 1987 & Railways Act, 1989',
     details: [
@@ -423,7 +423,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: 'General Advisory',
     category: 'Litigation',
     badge: 'Comprehensive Counsel',
-    description: 'Strategic, cross-jurisdictional legal consultations and formal Written Legal Opinions for individuals, entrepreneurs, and families. When your issue touches multiple statutes or requires custom roadmap formulation.',
+    description: 'General legal information and written opinions for individuals, entrepreneurs, and families where an issue involves multiple statutes or jurisdictions.',
     iconName: 'HelpCircle',
     statutoryReference: 'Civil, Criminal, Constitutional & Regulatory Laws of India',
     details: [

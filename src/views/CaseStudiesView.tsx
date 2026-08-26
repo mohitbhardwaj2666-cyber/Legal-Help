@@ -27,7 +27,7 @@ export function CaseStudiesView() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-3">
-            <span>Litigation & Transaction Outcomes</span>
+            <span>Legal Matter Information</span>
           </div>
           <h1 className="text-4xl font-bold text-slate-900 tracking-tight">
             Case Studies & Legal Precedents
@@ -108,7 +108,7 @@ export function CaseStudiesView() {
                       {/* Resolution */}
                       <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4.5 space-y-1.5">
                         <h3 className="font-bold text-xs uppercase tracking-wider text-emerald-900 flex items-center">
-                          <CheckCircle2 size={14} className="mr-1.5 text-emerald-700" /> Final Outcome
+                          <CheckCircle2 size={14} className="mr-1.5 text-emerald-700" /> Procedural Summary
                         </h3>
                         <p className="text-xs text-slate-700 leading-relaxed">
                           {cs.resolution}

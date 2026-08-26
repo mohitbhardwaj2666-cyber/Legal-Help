@@ -14,6 +14,7 @@ import { supabase } from './lib/supabase';
 import { I18nProvider, useI18n } from './lib/i18n';
 import type { User } from '@supabase/supabase-js';
 import { PRACTICE_AREAS } from './data/practiceAreas';
+import { BookingView as ChambersBookingView } from './views/BookingView';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
   Banknote, Scale, Briefcase, FileText, ShieldCheck, Building, Home, Users, Award, Gavel, Shield, Landmark, TrainFront, Flag, HelpCircle,
@@ -87,7 +88,7 @@ function AppContent() {
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-slate-200">
       <div className="hidden border-b border-slate-800/90 bg-[#070b12] px-4 py-2 text-[11px] tracking-wide text-slate-300 md:flex md:items-center md:justify-between">
         <div className="flex items-center space-x-4">
-          <span className="flex items-center font-medium"><span className="mr-2 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />Advocates practicing at Delhi High Court, District Courts & UP RERA</span>
+          <span className="flex items-center font-medium"><span className="mr-2 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />Advocates practicing at Delhi High Court, District Courts & RERA</span>
           <span className="text-slate-700">|</span>
           <span className="text-slate-400">Chambers: Aditya World City, Ghaziabad</span>
         </div>
@@ -212,7 +213,24 @@ function AppContent() {
           <Route path="/blog" element={<BlogView />} />
           <Route path="/blog/:id" element={<BlogPostView />} />
           <Route path="/contact" element={<ContactView user={user} />} />
-          <Route path="/booking" element={<BookingView user={user} navigateTo={navigateTo} />} />
+          <Route
+  path="/booking"
+  element={
+    <ChambersBookingView
+      user={
+        user
+          ? {
+              id: user.id,
+              email: user.email ?? '',
+              full_name: user.user_metadata?.full_name ?? '',
+              phone: user.user_metadata?.phone ?? '',
+              created_at: user.created_at,
+            }
+          : null
+      }
+    />
+  }
+/>
           <Route path="/dashboard" element={<DashboardView user={user} />} />
           <Route path="/terms" element={<TermsView />} />
           <Route path="/privacy" element={<PrivacyView />} />
@@ -301,7 +319,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
           <div className="max-w-3xl lg:w-3/5">
             <div className="mb-6 inline-flex items-center space-x-2 rounded-full border border-amber-500/30 bg-slate-900/90 px-4 py-1.5 text-xs font-semibold text-amber-400 shadow-inner">
               <Shield size={14} />
-              <span>Delhi High Court • District Courts • UP RERA • CAT • Tribunals</span>
+              <span>Delhi High Court • District Courts • RERA • CAT • Tribunals</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Strategic Counsel.<br />
@@ -1454,7 +1472,7 @@ const BLOG_POSTS: BlogPost[] = [
       'Choice 2: Continuation with Monthly Interest: If the buyer wishes to retain the flat, the developer must pay monthly interest for every month of delay until the actual handover of possession with an Occupancy Certificate.',
       'Execution of RERA Orders: An order is only as valuable as its enforcement. When builders fail to comply with RERA directions within 45 days, our firm files execution proceedings under Section 40, leading to Recovery Certificates (RC) issued to the District Magistrate for revenue recovery through account attachments or property auction.'
     ],
-    tags: ['UP RERA', 'RERA Law', 'Builder Buyer Dispute', 'Delayed Possession', 'Property Law']
+    tags: ['RERA', 'RERA Law', 'Builder Buyer Dispute', 'Delayed Possession', 'Property Law']
   },
   {
     id: 'consumer-complaint-filing',

@@ -22,7 +22,7 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
   "@type": "LegalService",
   "name": "Bhardwaj & Singh Associates",
   "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
-  "url": "https://bhardwajsinghlegal.in",
+  "url": "https://www.bhardwajandsinghassociates.in/",
   "telephone": "+918527200481",
   "email": "adv.mohit.bhardwaj1@gmail.com",
   "priceRange": "₹₹",

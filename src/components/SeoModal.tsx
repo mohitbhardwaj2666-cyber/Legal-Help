@@ -21,7 +21,7 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
   "@context": "https://schema.org",
   "@type": "LegalService",
   "name": "Bhardwaj & Singh Associates",
-  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+  "image": "https://www.bhardwajandsinghassociates.in/og-image.png",
   "url": "https://www.bhardwajandsinghassociates.in/",
   "telephone": "+918527200481",
   "email": "adv.mohit.bhardwaj1@gmail.com",

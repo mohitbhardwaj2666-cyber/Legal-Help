@@ -9,7 +9,7 @@ import {
   useParams,
   useLocation,
 } from 'react-router-dom';
-import { Scale, Briefcase, Users, Hop as Home, Calendar, CircleCheck as CheckCircle, Menu, X, ChevronRight, Phone, Mail, MapPin, Clock, Shield, Award, BookOpen, ArrowLeft, MessageCircle, Globe, Landmark, ChevronDown, Gavel, TrainFront, Flag, Banknote, FileText, ShieldCheck, Building, HelpCircle, type LucideIcon } from 'lucide-react';
+import { Scale, Briefcase, Users, Hop as Home, Calendar, CircleCheck as CheckCircle, Menu, X, ChevronRight, Phone, Mail, MapPin, Clock, Shield, Award, BookOpen, ArrowLeft, MessageCircle, Globe, Search, Landmark, ChevronDown, Gavel, TrainFront, Flag, Banknote, FileText, ShieldCheck, Building, HelpCircle, type LucideIcon } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { I18nProvider, useI18n } from './lib/i18n';
 import type { User } from '@supabase/supabase-js';
@@ -85,51 +85,65 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-slate-200">
-      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
+      <div className="hidden border-b border-slate-800/90 bg-[#070b12] px-4 py-2 text-[11px] tracking-wide text-slate-300 md:flex md:items-center md:justify-between">
+        <div className="flex items-center space-x-4">
+          <span className="flex items-center font-medium"><span className="mr-2 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />Advocates practicing at Delhi High Court, District Courts & UP RERA</span>
+          <span className="text-slate-700">|</span>
+          <span className="text-slate-400">Chambers: Aditya World City, Ghaziabad</span>
+        </div>
+        <div className="flex items-center space-x-4">
+          <button onClick={() => navigateTo('services')} className="flex items-center space-x-1.5 font-semibold text-amber-400 hover:text-amber-300 hover:underline"><Search size={12} className="stroke-[2.5]" /><span>Explore Practice Areas</span></button>
+          <span className="text-slate-700">|</span>
+          <a href="tel:+918527200481" className="font-mono font-medium text-slate-300 transition-colors hover:text-amber-300">+91 8527200481</a>
+        </div>
+      </div>
+
+      <nav className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 shadow-sm backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between">
             <Link to="/" className="flex items-center group" onClick={() => setIsMobileMenuOpen(false)}>
-              <div className="bg-slate-900 text-white p-2 rounded mr-3 group-hover:bg-slate-800 transition-colors">
+              <div className="mr-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-amber-400 shadow-sm transition-all group-hover:bg-slate-900">
                 <Scale size={24} />
               </div>
               <div>
-                <h1 className="font-bold text-xl tracking-tight text-slate-900">Bhardwaj & Singh Associates</h1>
+                <span className="block font-brand text-lg font-bold tracking-tight text-slate-950 sm:text-xl">BHARDWAJ & SINGH</span>
+                <span className="block text-[10px] font-semibold tracking-widest text-slate-500">ASSOCIATES • LEGAL CHAMBERS</span>
               </div>
             </Link>
 
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-6">
               {NAV_PAGES.map((page) => (
                 <Link
                   key={page}
                   to={page === 'home' ? '/' : `/${page}`}
-                  className="text-sm font-medium transition-colors duration-200 text-slate-600 hover:text-slate-900"
+                  className="text-sm font-semibold transition-colors duration-200 text-slate-700 hover:text-amber-700"
                 >
                   {t(`nav.${page}`)}
                 </Link>
               ))}
-              <div className="flex items-center space-x-4 ml-4 pl-4 border-l border-slate-200">
+              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
                 <Link
                   to="/case-studies"
-                  className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                  className="text-sm font-semibold text-slate-700 hover:text-amber-700 transition-colors"
                 >
                   {t('nav.caseStudies')}
                 </Link>
                 <Link
                   to="/dashboard"
-                  className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                  className="text-sm font-semibold text-slate-700 hover:text-amber-700 transition-colors"
                 >
                   {t('nav.portal')}
                 </Link>
                 <button
                   onClick={toggleLang}
-                  className="flex items-center space-x-1 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors border border-slate-200 rounded px-2.5 py-1.5"
+                  className="flex items-center space-x-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:bg-slate-50"
                 >
-                  <Globe size={14} />
+                  <Globe size={14} className="text-amber-700" />
                   <span>{t('lang.label')}</span>
                 </button>
                 <Link
                   to="/booking"
-                  className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded text-sm font-medium transition-all shadow-sm flex items-center"
+                  className="flex items-center rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-slate-800"
                 >
                   <Calendar size={16} className="mr-2" />
                   {t('nav.consult')}
@@ -137,10 +151,10 @@ function AppContent() {
               </div>
             </div>
 
-            <div className="md:hidden flex items-center space-x-2">
+            <div className="flex items-center space-x-2 lg:hidden">
               <button
                 onClick={toggleLang}
-                className="flex items-center space-x-1 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors border border-slate-200 rounded px-2 py-1.5"
+                className="flex items-center space-x-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700"
               >
                 <Globe size={14} />
                 <span>{t('lang.label')}</span>
@@ -156,14 +170,14 @@ function AppContent() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-slate-200 absolute w-full shadow-lg">
+          <div className="absolute w-full border-b border-slate-200 bg-white shadow-xl lg:hidden">
             <div className="px-4 pt-2 pb-6 space-y-2">
               {[...NAV_PAGES, 'dashboard' as Page].map((page) => (
                 <Link
                   key={page}
                   to={page === 'home' ? '/' : `/${page}`}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block w-full text-left px-4 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                  className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800"
                 >
                   {page === 'dashboard' ? t('nav.portal') : t(`nav.${page}`)}
                 </Link>
@@ -171,7 +185,7 @@ function AppContent() {
               <Link
                 to="/case-studies"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block w-full text-left px-4 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800"
               >
                 {t('nav.caseStudies')}
               </Link>
@@ -179,7 +193,7 @@ function AppContent() {
                 <Link
                   to="/booking"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full bg-slate-900 text-white px-4 py-3 rounded-md text-base font-medium flex items-center justify-center"
+                  className="flex w-full items-center justify-center rounded-md bg-slate-950 px-4 py-3 text-base font-medium text-white"
                 >
                   <Calendar size={18} className="mr-2" />
                   {t('nav.consult')}
@@ -276,49 +290,50 @@ function AppContent() {
 }
 
 function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
+  const [searchQuery, setSearchQuery] = useState('');
+
   return (
     <div className="flex flex-col w-full">
-      <section className="bg-slate-900 text-white py-20 lg:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '32px 32px' }}></div>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
-          <div className="md:w-3/5 pr-0 md:pr-12">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-sm font-medium mb-6">
-              <Shield size={14} className="mr-2 text-blue-400" />
-              Trusted Legal Representation
+      <section className="relative overflow-hidden border-b border-slate-800/90 bg-slate-950 py-16 text-white sm:py-24">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#d4af37 1.2px, transparent 1.2px)', backgroundSize: '32px 32px' }} />
+        <div className="pointer-events-none absolute -right-12 -top-12 h-96 w-96 rounded-full bg-amber-600/10 blur-3xl" />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 sm:px-6 lg:flex-row lg:px-8">
+          <div className="max-w-3xl lg:w-3/5">
+            <div className="mb-6 inline-flex items-center space-x-2 rounded-full border border-amber-500/30 bg-slate-900/90 px-4 py-1.5 text-xs font-semibold text-amber-400 shadow-inner">
+              <Shield size={14} />
+              <span>Delhi High Court • District Courts • UP RERA • CAT • Tribunals</span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Strategic Counsel.<br />
-              <span className="text-slate-400">Decisive Results.</span>
+              <span className="font-normal italic text-amber-200/90">Decisive Courtroom Results.</span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed">
-              Specialized litigation and advisory services focusing on Real Estate (RERA), Matrimonial Disputes, Consumer Protection, and Commercial Law.
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Bhardwaj & Singh Associates is a litigation and corporate advisory practice for Cheque Bounce matters, High Court appeals, Real Estate (RERA), matrimonial disputes, service matters, and contract drafting.
             </p>
-            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-              <button
-                onClick={() => navigateTo('booking')}
-                className="bg-white text-slate-900 hover:bg-slate-100 px-8 py-4 rounded font-semibold text-lg transition-colors flex items-center justify-center shadow-lg"
-              >
-                Book Consultation <ChevronRight size={20} className="ml-2" />
-              </button>
-              <button
-                onClick={() => navigateTo('services')}
-                className="border border-slate-600 text-white hover:bg-slate-800 px-8 py-4 rounded font-medium text-lg transition-colors flex items-center justify-center"
-              >
-                Explore Practices
-              </button>
+            <div className="mt-8 max-w-2xl">
+              <label htmlFor="matter-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Search your legal matter or problem</label>
+              <div className="relative">
+                <Search size={18} className="pointer-events-none absolute inset-y-0 left-4 my-auto text-amber-600" />
+                <input
+                  id="matter-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  onKeyDown={(event) => { if (event.key === 'Enter') navigateTo('services'); }}
+                  placeholder="Cheque bounce, RERA, divorce, high court..."
+                  className="w-full rounded-2xl border border-slate-700/80 bg-white py-3.5 pl-11 pr-10 text-sm font-medium text-slate-950 placeholder-slate-400 shadow-2xl outline-none transition-all focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20"
+                />
+                {searchQuery && <button type="button" onClick={() => setSearchQuery('')} className="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700" aria-label="Clear search"><X size={16} /></button>}
+              </div>
+            </div>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <button onClick={() => navigateTo('booking')} className="flex items-center justify-center rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-300">Book Consultation <ChevronRight size={18} className="ml-1" /></button>
+              <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Explore Practice Areas</button>
             </div>
           </div>
-          <div className="md:w-2/5 mt-12 md:mt-0 hidden md:block">
-            <div className="grid grid-cols-2 gap-4 h-96">
-              <div className="bg-slate-800 rounded-lg p-6 flex flex-col justify-end transform translate-y-8 shadow-2xl border border-slate-700">
-                <Briefcase size={32} className="text-blue-400 mb-4" />
-                <h3 className="font-semibold text-lg">Commercial</h3>
-              </div>
-              <div className="bg-slate-800 rounded-lg p-6 flex flex-col justify-end shadow-2xl border border-slate-700">
-                <Home size={32} className="text-blue-400 mb-4" />
-                <h3 className="font-semibold text-lg">RERA & Property</h3>
-              </div>
-            </div>
+          <div className="hidden h-96 w-full max-w-md grid-cols-2 gap-4 lg:grid">
+            <div className="flex translate-y-8 flex-col justify-end rounded-xl border border-slate-600 bg-slate-800/90 p-6 shadow-2xl"><Briefcase size={32} className="mb-4 text-amber-400" /><h3 className="font-display text-xl font-semibold">Commercial</h3></div>
+            <div className="flex flex-col justify-end rounded-xl border border-slate-600 bg-slate-800/90 p-6 shadow-2xl"><Home size={32} className="mb-4 text-amber-400" /><h3 className="font-display text-xl font-semibold">RERA & Property</h3></div>
           </div>
         </div>
       </section>

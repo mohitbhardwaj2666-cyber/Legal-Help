@@ -23,7 +23,7 @@ const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
 
 type Page = 'home' | 'about' | 'services' | 'contact' | 'booking' | 'dashboard' | 'blog';
 
-const NAV_PAGES: Page[] = ['home', 'about', 'services', 'blog', 'contact'];
+const NAV_PAGES: Page[] = ['home', 'about', 'services', 'blog'];
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -137,7 +137,14 @@ function AppContent() {
                   {t(`nav.${page}`)}
                 </Link>
               ))}
-              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
+              <div className="relative group">
+                <button type="button" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true">Contact Us <ChevronDown size={14} /></button>
+                <div className="invisible absolute right-0 top-full z-50 mt-3 w-52 translate-y-1 rounded-xl border border-slate-200 bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <Link to="/contact#write-to-us" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Write to Us</Link>
+                  <Link to="/contact#offices" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Our Offices</Link>
+                  <Link to="/booking" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50 hover:text-amber-800">Get Appointment</Link>
+                </div>
+              </div>              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
                 <Link
                   to="/dashboard"
                   className="text-sm font-semibold text-slate-700 hover:text-amber-700 transition-colors"
@@ -175,6 +182,12 @@ function AppContent() {
         {isMobileMenuOpen && (
           <div className="absolute w-full border-b border-slate-200 bg-white shadow-xl lg:hidden">
             <div className="px-4 pt-2 pb-6 space-y-2">
+              <div className="border-b border-slate-100 pb-3">
+                <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Contact Us</p>
+                <Link to="/contact#write-to-us" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Write to Us</Link>
+                <Link to="/contact#offices" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Our Offices</Link>
+                <Link to="/booking" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Get Appointment</Link>
+              </div>
               {[...NAV_PAGES, 'dashboard' as Page].map((page) => (
                 <Link
                   key={page}
@@ -664,7 +677,7 @@ function ContactView({ user }: { user: User | null }) {
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">Reach out for general inquiries or locate our offices.</p>
         </div>
         <div className="flex flex-col lg:flex-row gap-8">
-          <div className="lg:w-1/3 space-y-6">
+          <div id="offices" className="lg:w-1/3 space-y-6">
             <div className="bg-slate-900 text-white rounded-xl p-8 shadow-lg">
               <h3 className="text-xl font-bold mb-6">Office Details</h3>
               <div className="space-y-6">
@@ -699,7 +712,7 @@ function ContactView({ user }: { user: User | null }) {
               </div>
             </div>
           </div>
-          <div className="lg:w-2/3 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+          <div id="write-to-us" className="lg:w-2/3 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
             <h3 className="text-2xl font-bold text-slate-900 mb-6">Send a Message</h3>
             {!user && (
               <div className="mb-6 bg-blue-50 text-blue-800 border border-blue-200 rounded-md p-4">

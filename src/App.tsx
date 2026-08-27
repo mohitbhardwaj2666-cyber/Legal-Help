@@ -145,12 +145,6 @@ function AppContent() {
                   <Link to="/booking" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50 hover:text-amber-800">Get Appointment</Link>
                 </div>
               </div>              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
-                <Link
-                  to="/dashboard"
-                  className="text-sm font-semibold text-slate-700 hover:text-amber-700 transition-colors"
-                >
-                  {t('nav.portal')}
-                </Link>
                 <button
                   onClick={toggleLang}
                   className="flex items-center space-x-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:bg-slate-50"
@@ -188,7 +182,7 @@ function AppContent() {
                 <Link to="/contact#offices" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Our Offices</Link>
                 <Link to="/booking" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Get Appointment</Link>
               </div>
-              {[...NAV_PAGES, 'dashboard' as Page].map((page) => (
+              {NAV_PAGES.map((page) => (
                 <Link
                   key={page}
                   to={page === 'home' ? '/' : `/${page}`}
@@ -1072,7 +1066,7 @@ if (!user) {
               )}
               <p className="text-slate-500 text-sm mb-8">Details have been saved to your client portal.</p>
               <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <button onClick={() => navigateTo('dashboard')} className="bg-slate-900 text-white px-8 py-3 rounded-md font-medium hover:bg-slate-800 transition-colors">View Client Portal</button>
+                <button onClick={() => navigateTo('dashboard')} className="bg-slate-900 text-white px-8 py-3 rounded-md font-medium hover:bg-slate-800 transition-colors">Return to website</button>
                 <button onClick={() => navigateTo('home')} className="bg-white border border-slate-300 text-slate-700 px-8 py-3 rounded-md font-medium hover:bg-slate-50 transition-colors">Return Home</button>
               </div>
             </div>
@@ -1656,7 +1650,7 @@ function BlogPostView() {
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">
             <p className="text-slate-600 mb-4">For information about this topic, contact the chambers.</p>
             <Link to="/dashboard" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
-              Client account <ChevronRight size={18} className="ml-2" />
+              Continue <ChevronRight size={18} className="ml-2" />
             </Link>
           </div>
         </article>

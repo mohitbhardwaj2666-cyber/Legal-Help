@@ -762,7 +762,7 @@ function ContactView({ user }: { user: User | null }) {
 
 function BookingView({ user, navigateTo }: { user: User | null; navigateTo: (page: Page) => void }) {
 const [step, setStep] = useState(1);
-const [bookingData, setBookingData] = useState({ service: 'RERA', date: '', time: '10:00', name: '', phone: '', mode: 'video' });
+const [bookingData, setBookingData] = useState({ service: 'RERA', date: '', time: '10:00', name: '', phone: '', mode: 'video', location: 'Primary Office Address' });
 const [isProcessing, setIsProcessing] = useState(false);
 const [errorMsg, setErrorMsg] = useState('');
 const [transactionId, setTransactionId] = useState('');
@@ -830,7 +830,7 @@ useEffect(() => {
       .from('bookings')
       .insert({
         user_id: user.id, service: bookingData.service, date: bookingData.date, time: bookingData.time,
-        name: bookingData.name, phone: bookingData.phone, mode: bookingData.mode,
+        name: bookingData.name, phone: bookingData.phone, mode: bookingData.mode === 'video' ? 'video' : `in-person - ${bookingData.location}`,
         status: 'Confirmed', payment_status: 'Paid', fee: 3500,
       })
       .select('id')
@@ -918,11 +918,25 @@ if (!user) {
                       </label>
                       <label className={`flex-1 border rounded-md p-3 flex items-center justify-center cursor-pointer transition-colors ${bookingData.mode === 'in-person' ? 'border-slate-900 bg-slate-50 font-medium' : 'border-slate-200 text-slate-600'}`}>
                         <input type="radio" name="mode" value="in-person" className="hidden" checked={bookingData.mode === 'in-person'} onChange={() => setBookingData({ ...bookingData, mode: 'in-person' })} />
-                        In-Chamber
+                          In-Chamber
                       </label>
                     </div>
                   </div>
                 </div>
+                {bookingData.mode === 'in-person' && (
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">Meeting Location <span className="text-red-500">*</span></label>
+                    <select
+                      value={bookingData.location}
+                      onChange={(e) => setBookingData({ ...bookingData, location: e.target.value })}
+                      className="w-full px-4 py-3 rounded-md border border-slate-300 bg-white focus:ring-2 focus:ring-slate-900 outline-none"
+                    >
+                      <option value="Primary Office Address">Primary Office Address - LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002</option>
+                      <option value="Patiala House Court Chamber">Patiala House Court Chamber - Chamber 160, Patiala House Court, New Delhi 110001</option>
+                      <option value="Ghaziabad Civil Court Chamber">Ghaziabad Civil Court Chamber - E-88, Collectorate Compound, Civil Court, Raj Nagar, Ghaziabad 201001</option>
+                    </select>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-2">Select Date</label>

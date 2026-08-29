@@ -35,9 +35,9 @@ export function BookingView({ user }: BookingViewProps) {
     date: '',
     time: '10:00',
     mode: 'video' as 'video' | 'in-person',
-    name: user ? user.full_name : '',
-    email: user ? user.email : '',
-    phone: user ? user.phone : '',
+    name: '',
+    email: '',
+    phone: '',
     problemBrief: '',
   });
 

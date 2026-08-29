@@ -101,7 +101,7 @@ export function ContactView({ user }: ContactViewProps) {
                   <MapPin size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white block text-xs font-semibold">Primary Physical Chambers</strong>
-                    <span className="leading-relaxed text-slate-300"><strong className="block text-white">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-2 block text-white">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001<br /><strong className="mt-2 block text-amber-300">Primary Office Address</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City,<br />Ghaziabad 201002</span>
+                    <span className="leading-relaxed text-slate-300"><strong className="block text-amber-300">Primary Office Address</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City,<br />Ghaziabad 201002<br /><strong className="mt-2 block text-white">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-2 block text-white">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001</span>
                   </div>
                 </div>
 

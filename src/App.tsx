@@ -50,6 +50,7 @@ export default function App() {
 function AppContent() {
   const { t, toggleLang } = useI18n();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isContactMenuOpen, setIsContactMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(() => localStorage.getItem('bci-entry-disclaimer-accepted') === 'true');
@@ -138,8 +139,8 @@ function AppContent() {
                 </Link>
               ))}
               <div className="relative group">
-                <button type="button" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true">Contact Us <ChevronDown size={14} /></button>
-                <div className="invisible absolute right-0 top-full z-50 mt-3 w-52 translate-y-1 rounded-xl border border-slate-200 bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
+                <div className={`absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl transition-all ${isContactMenuOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
                   <Link to="/contact#write-to-us" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Write to Us</Link>
                   <Link to="/contact#offices" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Our Offices</Link>
                   <Link to="/booking" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50 hover:text-amber-800">Get Appointment</Link>
@@ -241,7 +242,7 @@ function AppContent() {
               <p className="mt-5 text-sm leading-6 text-slate-300">Advocates appearing before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other listed forums.</p>
             </div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Listed Practice Areas</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="text-amber-300 hover:text-amber-200">All listed practice areas</Link></li></ul></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span>+91 8527200481</span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com<br />akanksha.my21@gmail.com</span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span>+91 8527200481</span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><a href="mailto:bhardwajandsinghassociates@gmail.com" className="hover:text-amber-300">bhardwajandsinghassociates@gmail.com</a><br /><a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="hover:text-amber-300">adv.mohit.bhardwaj1@gmail.com</a><br /><a href="mailto:akanksha.my21@gmail.com" className="hover:text-amber-300">akanksha.my21@gmail.com</a></span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
           </div>
           <div className="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-400"><p><span className="font-semibold text-slate-300">Bar Council of India Disclaimer:</span> As per Bar Council of India rules, this information is provided only for informational purposes.</p><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Bhardwaj & Singh Associates. All rights reserved.</p><div className="flex gap-5"><Link to="/privacy" className="hover:text-amber-300">Privacy Policy</Link><Link to="/terms" className="hover:text-amber-300">Terms of Service</Link><Link to="/contact" className="hover:text-amber-300">Chambers Location</Link></div></div></div>
         </div>
@@ -277,8 +278,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <span>Delhi High Court • District Courts • RERA • CAT • Tribunals</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Civil and Criminal Matters.<br />
-              <span className="font-normal italic text-amber-200/90">Civil and Criminal Litigation.</span>
+              Civil and Criminal Matters.
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.

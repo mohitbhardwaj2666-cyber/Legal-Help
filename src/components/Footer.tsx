@@ -83,7 +83,7 @@ export function Footer() {
               <ul className="space-y-3.5 text-xs">
                 <li className="flex items-start text-slate-300">
                   <MapPin size={16} className="mr-2 mt-0.5 text-amber-400 flex-shrink-0" />
-                  <span className="leading-relaxed text-slate-300"><strong className="block text-white">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-2 block text-white">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001</span>
+                  <span className="leading-relaxed text-slate-300"><strong className="block text-white">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-2 block text-white">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001<br /><strong className="mt-2 block text-white">Address of Law Firm</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City,<br />Ghaziabad 201002</span>
                 </li>
                 <li className="flex items-center text-slate-300">
                   <Phone size={15} className="mr-2 text-amber-400 flex-shrink-0" />

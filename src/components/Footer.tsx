@@ -98,8 +98,8 @@ export function Footer() {
                 <li className="flex items-start text-slate-300">
                   <Mail size={15} className="mr-2 mt-0.5 text-amber-400 flex-shrink-0" />
                   <div className="space-y-0.5">
-                    <a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="block hover:text-amber-300 transition-colors truncate">
-                      adv.mohit.bhardwaj1@gmail.com
+                    <a href="mailto:bhardwajandsinghassociates@gmail.com" className="block hover:text-amber-300 transition-colors truncate">
+                      bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com
                     </a>
                     <a href="mailto:akanksha.my21@gmail.com" className="block hover:text-amber-300 transition-colors truncate">
                       akanksha.my21@gmail.com

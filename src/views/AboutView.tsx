@@ -89,8 +89,8 @@ export function AboutView() {
                   <Calendar size={14} className="text-amber-400" />
                   <span>Client Portal</span>
                 </Link>
-                <a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="text-xs text-slate-600 hover:text-slate-950 font-medium">
-                  adv.mohit.bhardwaj1@gmail.com
+                <a href="mailto:bhardwajandsinghassociates@gmail.com" className="text-xs text-slate-600 hover:text-slate-950 font-medium">
+                  bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com
                 </a>
               </div>
             </div>

@@ -24,7 +24,7 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
   "image": "https://www.bhardwajandsinghassociates.in/og-image.png",
   "url": "https://www.bhardwajandsinghassociates.in/",
   "telephone": "+918527200481",
-  "email": "adv.mohit.bhardwaj1@gmail.com",
+  "email": "bhardwajandsinghassociates@gmail.com",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "LE/A 603, Luxuria Estate, Sector 6, Aditya World City",

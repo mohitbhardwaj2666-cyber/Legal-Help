@@ -123,8 +123,8 @@ export function ContactView({ user }: ContactViewProps) {
                   <Mail size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white block text-xs font-semibold">Official Email Addresses</strong>
-                    <a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="block text-slate-300 hover:text-white truncate">
-                      adv.mohit.bhardwaj1@gmail.com
+                    <a href="mailto:bhardwajandsinghassociates@gmail.com" className="block text-slate-300 hover:text-white truncate">
+                      bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com
                     </a>
                     <a href="mailto:akanksha.my21@gmail.com" className="block text-slate-300 hover:text-white truncate">
                       akanksha.my21@gmail.com

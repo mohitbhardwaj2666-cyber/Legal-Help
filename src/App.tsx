@@ -29,7 +29,7 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [pathname]);
 
   return null;
@@ -72,7 +72,7 @@ function AppContent() {
   const navigateTo = (page: Page) => {
     setIsMobileMenuOpen(false);
     navigate(page === 'home' ? '/' : `/${page}`);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (authLoading) {
@@ -241,7 +241,7 @@ function AppContent() {
               <p className="mt-5 text-sm leading-6 text-slate-300">Advocates appearing before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other listed forums.</p>
             </div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Listed Practice Areas</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="text-amber-300 hover:text-amber-200">All listed practice areas</Link></li></ul></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span>+91 8527200481</span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>adv.mohit.bhardwaj1@gmail.com<br />akanksha.my21@gmail.com</span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002, NCR</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span>+91 8527200481</span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com<br />akanksha.my21@gmail.com</span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
           </div>
           <div className="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-400"><p><span className="font-semibold text-slate-300">Bar Council of India Disclaimer:</span> As per Bar Council of India rules, this information is provided only for informational purposes.</p><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Bhardwaj & Singh Associates. All rights reserved.</p><div className="flex gap-5"><Link to="/privacy" className="hover:text-amber-300">Privacy Policy</Link><Link to="/terms" className="hover:text-amber-300">Terms of Service</Link><Link to="/contact" className="hover:text-amber-300">Chambers Location</Link></div></div></div>
         </div>
@@ -693,7 +693,7 @@ function ContactView({ user }: { user: User | null }) {
                   <Mail className="text-slate-400 mr-4 flex-shrink-0" size={24} />
                   <div>
                     <h4 className="font-semibold text-slate-200 mb-1">Email</h4>
-                    <p className="text-slate-400 text-sm">adv.mohit.bhardwaj1@gmail.com, akanksha.my21@gmail.com</p>
+                    <p className="text-slate-400 text-sm"><a href="mailto:bhardwajandsinghassociates@gmail.com" className="hover:text-white">bhardwajandsinghassociates@gmail.com</a><br />adv.mohit.bhardwaj1@gmail.com<br />akanksha.my21@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex">
@@ -1828,7 +1828,7 @@ function TermsView() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">9. Contact</h2>
-            <p className="text-slate-600 leading-relaxed">For any questions regarding these Terms, please contact us at adv.mohit.bhardwaj1@gmail.com.</p>
+            <p className="text-slate-600 leading-relaxed">For any questions regarding these Terms, please contact us at bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com.</p>
           </section>
         </div>
 
@@ -1916,7 +1916,7 @@ function PrivacyView() {
             <p className="text-slate-600 leading-relaxed">For any questions, concerns, or requests regarding this Privacy Policy or the handling of your personal data, please contact us at:</p>
             <div className="mt-3 bg-slate-50 rounded-lg p-4 border border-slate-200">
               <p className="text-slate-900 font-medium">Bhardwaj & Singh Associates</p>
-              <p className="text-slate-600">Email: <a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="text-blue-700 hover:underline">adv.mohit.bhardwaj1@gmail.com</a></p>
+              <p className="text-slate-600">Email: <a href="mailto:bhardwajandsinghassociates@gmail.com" className="text-blue-700 hover:underline">bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com</a></p>
             </div>
           </section>
 

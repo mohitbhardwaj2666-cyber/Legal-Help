@@ -51,7 +51,7 @@ export function PrivacyView() {
             <div className="space-y-2 pt-4">
               <h2 className="font-bold text-base text-slate-900">4. Contacting the Data Protection Lead</h2>
               <p>
-                For any data access, rectification, or file purge requests, you may contact our chambers at <a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="text-blue-700 underline font-medium">adv.mohit.bhardwaj1@gmail.com</a>.
+                For any data access, rectification, or file purge requests, you may contact our chambers at <a href="mailto:bhardwajandsinghassociates@gmail.com" className="text-blue-700 underline font-medium">bhardwajandsinghassociates@gmail.com<br />adv.mohit.bhardwaj1@gmail.com</a>.
               </p>
             </div>
           </div>

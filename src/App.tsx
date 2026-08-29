@@ -678,7 +678,7 @@ function ContactView({ user }: { user: User | null }) {
                 <div className="flex">
                   <MapPin className="text-slate-400 mr-4 flex-shrink-0" size={24} />
                   <div>
-                    <h4 className="font-semibold text-slate-200 mb-1">Primary Chamber</h4>
+                    <h4 className="font-semibold text-slate-200 mb-1">Chambers</h4>
                     <p className="text-slate-400 text-sm leading-relaxed"><strong className="block text-slate-200">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-3 block text-slate-200">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001<br /><span className="mt-3 block text-slate-400">Administrative office: LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002</span></p>
                   </div>
                 </div>

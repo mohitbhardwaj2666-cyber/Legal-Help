@@ -420,6 +420,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                   <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> District Court Bar Association</li>
                   <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Real Estate & RERA Authority Proceedings</li>
                   <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Consumer Disputes Redressal Forums</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Insurance Claims & Disputes</li>
                 </ul>
               </div>
               <div className="mt-12 pt-8 border-t border-slate-100">
@@ -1457,6 +1458,23 @@ const BLOG_POSTS: BlogPost[] = [
       'A demand notice generally records statutory dates, transaction documents, the return memo, and proof of service required for proceedings under Section 138.'
     ],
     tags: ['Cheque Bounce', 'Section 138', 'Section 143A', 'Debt Recovery', 'Delhi Courts']
+  },
+  {
+    id: 'insurance-claim-rejection-and-remedies',
+    title: 'Insurance Claim Rejection: Documents, Review and Available Remedies',
+    category: 'Insurance Claims',
+    date: 'June 02, 2026',
+    readTime: '6 min read',
+    author: 'Bhardwaj & Singh Associates',
+    excerpt: 'A general guide to reviewing an insurance claim rejection, preserving documents, and understanding insurer grievance, Ombudsman, and consumer-protection routes.',
+    content: [
+      'An insurance claim is assessed against the policy wording, the proposal and disclosure record, the premium and coverage period, and the facts of the reported loss. A rejection letter should be read with the schedule, endorsements, exclusions, warranties, and any surveyor or assessor report rather than in isolation.',
+      'The first step is to preserve a complete claim file. This normally includes the policy and renewal records, claim form, claim reference, notice of loss, photographs, invoices, medical or repair records, police documents where relevant, surveyor correspondence, and every communication with the insurer. Dates of notice, inspection, document requests, and decisions should be recorded in a short chronology.',
+      'A repudiation or reduced settlement should identify the precise policy condition relied upon and explain how it applies to the facts. Questions may arise about delayed notification, non-disclosure, a policy exclusion, a breach of warranty, causation, valuation, or the adequacy of the survey. The policyholder should compare the stated reason with the actual wording and the documents supplied during underwriting and claim assessment.',
+      'A policyholder may first use the insurer\'s internal grievance process and retain the acknowledgement and final response. Depending on eligibility, the Insurance Ombudsman framework may provide another route. A consumer complaint may also be available for deficiency in service, subject to jurisdiction, limitation, pecuniary limits, and the facts of the policy and loss.',
+      'The appropriate remedy can differ between health, life, motor, property, and commercial insurance. Limitation periods, forum rules, contractual arbitration clauses, and parallel proceedings should be checked before filing. This article is general legal information only and is not a determination of any particular claim.'
+    ],
+    tags: ['Insurance Claims', 'Claim Rejection', 'IRDAI', 'Insurance Ombudsman', 'Consumer Protection']
   },
   {
     id: 'high-court-appeals-and-writs',

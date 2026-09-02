@@ -305,6 +305,34 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     keywords: ['commercial litigation', 'order 37 cpc', 'commercial courts act', 'arbitration', 'section 9', 'section 34', 'debt recovery', 'msme recovery', 'corporate dispute']
   },
   {
+    id: 'insurance-claims',
+    title: 'Insurance Claims & Disputes',
+    shortTitle: 'Insurance Claims',
+    category: 'Tribunals & Specialized',
+    badge: 'Insurance Claims',
+    description: 'General information on policy interpretation, claim documentation, repudiation disputes, and remedies available under applicable insurance and consumer-protection law.',
+    iconName: 'ShieldCheck',
+    statutoryReference: 'Insurance Act, 1938; IRDAI regulations; Consumer Protection Act, 2019',
+    details: [
+      'Reviewing policy schedules, exclusions, warranties, and claim-notification requirements',
+      'Assessing repudiation, under-settlement, delay, and deficiency-in-service issues',
+      'Preparing representations and complaints before the insurer and applicable grievance forums',
+      'Consumer Commission proceedings concerning health, life, motor, property, and commercial policies'
+    ],
+    process: [
+      'Collecting the policy, proposal form, premium proof, loss records, and insurer correspondence',
+      'Checking the claim timeline, surveyor report, policy conditions, and stated reason for rejection',
+      'Preparing a factual representation or complaint with supporting documents',
+      'Considering the appropriate insurer grievance, Ombudsman, or Consumer Commission route'
+    ],
+    keyDocuments: [
+      'Policy schedule, policy wording, endorsements, and premium receipts',
+      'Claim form, claim reference, surveyor report, and repudiation or settlement letter',
+      'Medical, repair, police, purchase, ownership, or loss documents relevant to the policy'
+    ],
+    keywords: ['insurance claim', 'claim repudiation', 'health insurance dispute', 'motor insurance claim', 'life insurance claim', 'insurance ombudsman', 'irdai', 'consumer insurance complaint']
+  },
+  {
     id: 'criminal-defense',
     title: 'Criminal Defense & Bail Advocacy',
     shortTitle: 'Criminal Defense',

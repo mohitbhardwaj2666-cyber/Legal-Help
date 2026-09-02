@@ -421,6 +421,13 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                   <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Real Estate & RERA Authority Proceedings</li>
                   <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Consumer Disputes Redressal Forums</li>
                   <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Insurance Claims & Disputes</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Cheque Bounce (Section 138 NI Act)</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> High Court Appeals & Writ Petitions</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Service Matters & CAT Tribunal</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Commercial Litigation & Arbitration</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Criminal Defense & Bail Advocacy</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Armed Forces Tribunal</li>
+                  <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> General Legal Advisory & Opinion</li>
                 </ul>
               </div>
               <div className="mt-12 pt-8 border-t border-slate-100">
@@ -461,6 +468,11 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
           <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Matrimonial & Divorce Proceedings</li>
           <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Domestic Violence (PWDVA) Cases</li>
           <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Child Custody & Maintenance Matters</li>
+          <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Drafting of Deeds & Conveyancing</li>
+          <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Contract Vetting & Commercial Drafting</li>
+          <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Corporate & Secretarial Drafting</li>
+          <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Property Disputes & Partition Suits</li>
+          <li className="flex items-center"><CheckCircle size={16} className="mr-2 text-green-600" /> Railway Claims Tribunal</li>
         </ul>
       </div>
       <div className="mt-12 pt-8 border-t border-slate-100">

@@ -21,7 +21,7 @@ const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
   Banknote, Scale, Briefcase, FileText, ShieldCheck, Building, Home, Users, Award, Gavel, Shield, Landmark, TrainFront, Flag, HelpCircle,
 };
 
-type Page = 'home' | 'about' | 'services' | 'contact' | 'booking' | 'dashboard' | 'blog';
+type Page = 'home' | 'about' | 'services' | 'contact' | 'booking' | 'dashboard' | 'blog' | 'admin-messages';
 
 const NAV_PAGES: Page[] = ['home', 'about', 'services', 'blog'];
 
@@ -52,6 +52,7 @@ function AppContent() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isContactMenuOpen, setIsContactMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(() => localStorage.getItem('bci-entry-disclaimer-accepted') === 'true');
   const navigate = useNavigate();
@@ -59,11 +60,14 @@ function AppContent() {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
+      if (session?.user) supabase.from('profiles').select('is_admin').eq('id', session.user.id).maybeSingle().then(({ data }) => setIsAdmin(data?.is_admin === true));
       setAuthLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
+      if (session?.user) supabase.from('profiles').select('is_admin').eq('id', session.user.id).maybeSingle().then(({ data }) => setIsAdmin(data?.is_admin === true));
+      else setIsAdmin(false);
       setAuthLoading(false);
     });
 
@@ -138,6 +142,7 @@ function AppContent() {
                   {t(`nav.${page}`)}
                 </Link>
               ))}
+              {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
                 <div className={`absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl transition-all ${isContactMenuOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
@@ -193,6 +198,7 @@ function AppContent() {
                   {page === 'dashboard' ? t('nav.portal') : t(`nav.${page}`)}
                 </Link>
               ))}
+              {isAdmin && <Link to="/admin-messages" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Messages</Link>}
             </div>
           </div>
         )}
@@ -210,6 +216,7 @@ function AppContent() {
           <Route path="/blog" element={<BlogView />} />
           <Route path="/blog/:id" element={<BlogPostView />} />
           <Route path="/contact" element={<ContactView user={user} />} />
+          <Route path="/admin-messages" element={<AdminMessagesView user={user} isAdmin={isAdmin} />} />
           <Route
   path="/booking"
   element={
@@ -651,6 +658,23 @@ function PracticeAreaPage({ slug, navigateTo }: { slug: keyof typeof DEDICATED_P
   );
 }
 
+function AdminMessagesView({ user, isAdmin }: { user: User | null; isAdmin: boolean }) {
+  const [messages, setMessages] = useState<Array<{ id: string; name: string; email: string; phone: string | null; message: string; created_at: string }>>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user || !isAdmin) { setLoading(false); return; }
+    supabase.from('contact_messages').select('id, name, email, phone, message, created_at').order('created_at', { ascending: false }).then(({ data }) => {
+      setMessages(data ?? []);
+      setLoading(false);
+    });
+  }, [user, isAdmin]);
+
+  if (!user) return <div className="flex-grow bg-slate-50 px-4 py-20 text-center"><h1 className="text-2xl font-bold text-slate-900">Please log in</h1><p className="mt-2 text-slate-600">Sign in with an authorised chambers account to view messages.</p></div>;
+  if (!isAdmin) return <div className="flex-grow bg-slate-50 px-4 py-20 text-center"><h1 className="text-2xl font-bold text-slate-900">No access</h1><p className="mt-2 text-slate-600">This page is restricted to authorised chambers administrators.</p></div>;
+  return <div className="flex-grow bg-slate-50 py-12"><div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><h1 className="text-3xl font-bold text-slate-900">Contact Messages</h1><p className="mt-2 text-slate-600">Messages submitted through the contact form.</p>{loading ? <p className="mt-8 text-slate-600">Loading messages…</p> : messages.length === 0 ? <p className="mt-8 rounded-xl border border-slate-200 bg-white p-8 text-slate-600">No messages yet.</p> : <div className="mt-8 space-y-5">{messages.map((item) => <article key={item.id} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><div className="flex flex-col justify-between gap-2 sm:flex-row"><div><h2 className="font-semibold text-slate-900">{item.name}</h2><p className="text-sm text-slate-600">{item.email}{item.phone ? ` · ${item.phone}` : ''}</p></div><time className="text-xs text-slate-500">{new Date(item.created_at).toLocaleString('en-IN')}</time></div><p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-700">{item.message}</p></article>)}</div>}</div></div>;
+}
+
 function ContactView({ user }: { user: User | null }) {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -663,12 +687,19 @@ function ContactView({ user }: { user: User | null }) {
     }
     setStatus('loading');
     try {
-      const { error } = await supabase
+      const { data: inserted, error } = await supabase
         .from('contact_messages')
-        .insert({ name: formData.name, email: formData.email, phone: formData.phone, message: formData.message, user_id: user.id });
+        .insert({ name: formData.name, email: formData.email, phone: formData.phone, message: formData.message, user_id: user.id })
+        .select('id')
+        .single();
       if (error) throw error;
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', message: '' });
+      if (inserted?.id) {
+        supabase.functions
+          .invoke('contact-notify', { body: { message_id: inserted.id } })
+          .catch((notifyError) => console.error('Contact notification failed (message is still saved):', notifyError));
+      }
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
       console.error("Error sending message:", error);

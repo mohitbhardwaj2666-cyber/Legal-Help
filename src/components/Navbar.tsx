@@ -51,9 +51,7 @@ export function Navbar({ user }: NavbarProps) {
               <span>SEO Audit & Schema</span>
             </button>
             <span className="text-slate-700">|</span>
-            <a href="tel:+918527200481" className="hover:text-amber-300 text-slate-300 transition-colors font-mono font-medium">
-              +91 8527200481
-            </a>
+            <span className="font-mono font-medium"><a href="tel:+918527200481" className="block hover:text-amber-300 text-slate-300 transition-colors">+91 8527200481</a><a href="tel:+918860369570" className="block hover:text-amber-300 text-slate-300 transition-colors">+91 8860369570</a></span>
           </div>
         </div>
 
@@ -177,9 +175,7 @@ export function Navbar({ user }: NavbarProps) {
               >
                 View SEO Audit & Tags
               </button>
-              <a href="tel:+918527200481" className="text-slate-800 font-semibold">
-                +91 8527200481
-              </a>
+              <span className="font-semibold"><a href="tel:+918527200481" className="block text-slate-800">+91 8527200481</a><a href="tel:+918860369570" className="block text-slate-800">+91 8860369570</a></span>
             </div>
           </div>
         )}

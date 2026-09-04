@@ -23,7 +23,7 @@ export function SeoModal({ isOpen, onClose }: SeoModalProps) {
   "name": "Bhardwaj & Singh Associates",
   "image": "https://www.bhardwajandsinghassociates.in/og-image.png",
   "url": "https://www.bhardwajandsinghassociates.in/",
-  "telephone": "+918527200481",
+  "telephone": ["+918527200481", "+918860369570"],
   "email": "bhardwajandsinghassociates@gmail.com",
   "address": {
     "@type": "PostalAddress",

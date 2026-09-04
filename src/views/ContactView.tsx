@@ -109,9 +109,8 @@ export function ContactView({ user }: ContactViewProps) {
                   <Phone size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white block text-xs font-semibold">Direct Chambers Line</strong>
-                    <a href="tel:+918527200481" className="text-amber-300 hover:text-amber-200 font-mono text-sm block mt-0.5 font-semibold">
-                      +91 8527200481
-                    </a>
+                    <a href="tel:+918527200481" className="text-amber-300 hover:text-amber-200 font-mono text-sm block mt-0.5 font-semibold">+91 8527200481</a>
+                    <a href="tel:+918860369570" className="text-amber-300 hover:text-amber-200 font-mono text-sm block font-semibold">+91 8860369570</a>
                   </div>
                 </div>
 

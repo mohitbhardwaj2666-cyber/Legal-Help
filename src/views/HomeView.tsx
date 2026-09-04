@@ -141,9 +141,7 @@ export function HomeView() {
 
                 <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                   <span>Aditya World City, Ghaziabad</span>
-                  <a href="tel:+918527200481" className="text-amber-400 font-mono font-semibold hover:underline">
-                    +91 8527200481
-                  </a>
+                  <span className="text-amber-400 font-mono font-semibold"><a href="tel:+918527200481" className="block hover:underline">+91 8527200481</a><a href="tel:+918860369570" className="block hover:underline">+91 8860369570</a></span>
                 </div>
               </div>
 

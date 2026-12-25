@@ -143,12 +143,12 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
+              <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
                 <div className={`absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl transition-all ${isContactMenuOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
                   <Link to="/contact#write-to-us" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Write to Us</Link>
                   <Link to="/contact#offices" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Our Offices</Link>
-                  <Link to="/booking" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50 hover:text-amber-800">Get Appointment</Link>
                 </div>
               </div>              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
                 <button
@@ -186,7 +186,7 @@ function AppContent() {
                 <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Contact Us</p>
                 <Link to="/contact#write-to-us" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Write to Us</Link>
                 <Link to="/contact#offices" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Our Offices</Link>
-                <Link to="/booking" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Get Appointment</Link>
+                <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Client Login</Link>
               </div>
               {NAV_PAGES.map((page) => (
                 <Link
@@ -308,6 +308,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             </div>
             <div className="mt-6">
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
+              <Link to="/dashboard" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Client Login</Link>
             </div>
           </div>
           <div className="hidden h-96 w-full max-w-md grid-cols-2 gap-4 lg:grid">
@@ -755,6 +756,7 @@ function ContactView({ user }: { user: User | null }) {
             {!user && (
               <div className="mb-6 bg-blue-50 text-blue-800 border border-blue-200 rounded-md p-4">
                 <p className="font-medium">Please log in to your client portal to send a message. This ensures we can respond to your inquiry securely.</p>
+                <Link to="/dashboard" className="mt-3 inline-flex rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               </div>
             )}
             {status === 'success' && (

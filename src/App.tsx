@@ -143,6 +143,7 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
+              <a href="/legal-notice" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Legal Notice</a>
               <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
@@ -199,6 +200,7 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Messages</Link>}
+              <a href="/legal-notice" className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Legal Notice</a>
             </div>
           </div>
         )}
@@ -261,6 +263,8 @@ function AppContent() {
 
 function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const noticeQuery = searchQuery.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const matchesNotice = /\b(?:notice|arbitration)\b|\b(?:cheque|check)\s+(?:bounc(?:e|ed|ing)|dishonou?r(?:ed)?)\b|\bdishonou?r(?:ed)?\s+(?:of\s+(?:(?:a|the)\s+)?)?(?:cheque|check)\b/.test(noticeQuery);
   const [activePracticeFilter, setActivePracticeFilter] = useState<'all' | 'Litigation' | 'Drafting & Corporate' | 'Tribunals & Specialized' | 'Family & Civil'>('all');
   const practiceFilters = [
     { label: 'All Key Areas', value: 'all' },
@@ -290,7 +294,11 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.
             </p>
-            <div className="mt-8 max-w-2xl">
+            <form className="mt-8 max-w-2xl" onSubmit={(event) => {
+              event.preventDefault();
+              if (matchesNotice) window.location.assign('/legal-notice');
+              else navigateTo('services');
+            }}>
               <label htmlFor="matter-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Search your legal matter or problem</label>
               <div className="relative">
                 <Search size={18} className="pointer-events-none absolute inset-y-0 left-4 my-auto text-amber-600" />
@@ -299,14 +307,22 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                   type="search"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  onKeyDown={(event) => { if (event.key === 'Enter') navigateTo('services'); }}
-                  placeholder="Cheque bounce, RERA, divorce, high court..."
+                  placeholder="Legal notice, cheque bounce, RERA, divorce..."
                   className="w-full rounded-2xl border border-slate-700/80 bg-white py-3.5 pl-11 pr-10 text-sm font-medium text-slate-950 placeholder-slate-400 shadow-2xl outline-none transition-all focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20"
                 />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery('')} className="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700" aria-label="Clear search"><X size={16} /></button>}
               </div>
-            </div>
-            <div className="mt-6">
+              <div aria-live="polite">
+                {matchesNotice && <a href="/legal-notice" className="mt-2 block rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-200 hover:border-amber-400">
+                  <span className="block font-semibold text-amber-300">Legal Notice</span>
+                  Bank and NBFC notices, arbitration notices, and cheque dishonour
+                </a>}
+              </div>
+            </form>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href="/legal-notice#draft" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300">
+                <FileText size={16} aria-hidden="true" /> Draft a legal notice
+              </a>
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
               <Link to="/dashboard" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Client Login</Link>
             </div>

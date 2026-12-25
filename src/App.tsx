@@ -16,6 +16,8 @@ import type { User } from '@supabase/supabase-js';
 import { PRACTICE_AREAS } from './data/practiceAreas';
 import { BLOG_POSTS as DETAILED_BLOG_POSTS } from './data/blogPosts';
 import { BookingView as ChambersBookingView } from './views/BookingView';
+import { LegalNoticeView } from './views/LegalNoticeView';
+import { noticeEnabled } from './lib/legalNotice';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
   Banknote, Scale, Briefcase, FileText, ShieldCheck, Building, Home, Users, Award, Gavel, Shield, Landmark, TrainFront, Flag, HelpCircle,
@@ -143,6 +145,8 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
+              {noticeEnabled && isAdmin && <Link to="/admin/legal-notices" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Notice Review</Link>}
+              {noticeEnabled && <Link to="/legal-notice" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Legal Notice Request</Link>}
               <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
@@ -171,6 +175,9 @@ function AppContent() {
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                type="button"
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileMenuOpen}
                 className="text-slate-600 hover:text-slate-900 focus:outline-none p-2"
               >
                 {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -199,6 +206,8 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Messages</Link>}
+              {noticeEnabled && isAdmin && <Link to="/admin/legal-notices" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Notice Review</Link>}
+              {noticeEnabled && <Link to="/legal-notice" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Legal Notice Request</Link>}
             </div>
           </div>
         )}
@@ -217,6 +226,8 @@ function AppContent() {
           <Route path="/blog/:id" element={<BlogPostView />} />
           <Route path="/contact" element={<ContactView user={user} />} />
           <Route path="/admin-messages" element={<AdminMessagesView user={user} isAdmin={isAdmin} />} />
+          {noticeEnabled && <Route path="/legal-notice" element={<LegalNoticeView user={user} />} />}
+          {noticeEnabled && <Route path="/admin/legal-notices" element={<LegalNoticeView user={user} advocate />} />}
           <Route
   path="/booking"
   element={
@@ -317,6 +328,18 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
           </div>
         </div>
       </section>
+
+      {noticeEnabled && <section className="bg-slate-50 px-4 py-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div>
+            <h2 className="text-xl font-semibold text-slate-950">Legal Notice Request</h2>
+            <p className="mt-1 text-sm text-slate-700">Prepare a preliminary draft for advocate review.</p>
+          </div>
+          <Link to="/legal-notice" className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-slate-100">
+            Open Legal Notice Request
+          </Link>
+        </div>
+      </section>}
 
       <section className="bg-white border-b border-slate-200 py-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

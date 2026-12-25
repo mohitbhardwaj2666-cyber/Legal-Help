@@ -97,7 +97,7 @@ function AppContent() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4" role="dialog" aria-modal="true" aria-labelledby="entry-disclaimer-title">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
             <div className="mb-5 flex items-center gap-3"><Scale className="text-amber-700" size={28} /><h1 id="entry-disclaimer-title" className="text-xl font-bold text-slate-950">Website Disclaimer</h1></div>
-            <p className="text-sm leading-6 text-slate-700">The information on this website is provided at your request for general informational purposes. It is not an advertisement, solicitation, invitation, inducement, or legal advice, and use of this website does not create an advocate–client relationship.</p>
+            <p className="text-sm leading-6 text-slate-700">The information on this website is provided at your request for general informational purposes. It is not an advertisement, solicitation, invitation, inducement, or legal advice, and use of this website does not create an advocateâ€“client relationship.</p>
             <p className="mt-3 text-sm leading-6 text-slate-700">You are visiting voluntarily and should obtain independent legal advice before acting on any information. The chambers does not make any representation about the outcome of a matter through this website.</p>
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button type="button" onClick={() => { window.location.href = 'https://www.google.com'; }} className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700">Exit</button>
@@ -110,7 +110,7 @@ function AppContent() {
         <div className="flex items-center space-x-4">
           <span className="flex items-center font-medium"><span className="mr-2 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />Advocates practicing at Delhi High Court, District Courts & RERA</span>
           <span className="text-slate-700">|</span>
-          <span className="text-slate-400">Chambers: Patiala House Court, New Delhi · Civil Court, Ghaziabad</span>
+          <span className="text-slate-400">Chambers: Patiala House Court, New Delhi Â· Civil Court, Ghaziabad</span>
         </div>
         <div className="flex items-center space-x-4">
           <button onClick={() => navigateTo('services')} className="flex items-center space-x-1.5 font-semibold text-amber-400 hover:text-amber-300 hover:underline"><Search size={12} className="stroke-[2.5]" /><span>Explore Practice Areas</span></button>
@@ -128,7 +128,7 @@ function AppContent() {
               </div>
               <div>
                 <span className="block font-brand text-lg font-bold tracking-tight text-slate-950 sm:text-xl">BHARDWAJ & SINGH</span>
-                <span className="block text-[10px] font-semibold tracking-widest text-slate-500">ASSOCIATES • LEGAL CHAMBERS</span>
+                <span className="block text-[10px] font-semibold tracking-widest text-slate-500">ASSOCIATES â€¢ LEGAL CHAMBERS</span>
               </div>
             </Link>
 
@@ -143,12 +143,12 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
+              <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
                 <div className={`absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl transition-all ${isContactMenuOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
                   <Link to="/contact#write-to-us" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Write to Us</Link>
                   <Link to="/contact#offices" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Our Offices</Link>
-                  <Link to="/booking" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50 hover:text-amber-800">Get Appointment</Link>
                 </div>
               </div>              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
                 <button
@@ -186,7 +186,7 @@ function AppContent() {
                 <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Contact Us</p>
                 <Link to="/contact#write-to-us" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Write to Us</Link>
                 <Link to="/contact#offices" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Our Offices</Link>
-                <Link to="/booking" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Get Appointment</Link>
+                <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Client Login</Link>
               </div>
               {NAV_PAGES.map((page) => (
                 <Link
@@ -249,9 +249,9 @@ function AppContent() {
               <p className="mt-5 text-sm leading-6 text-slate-300">Advocates appearing before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other listed forums.</p>
             </div>
             <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Listed Practice Areas</h3><ul className="mt-5 space-y-3 text-sm">{PRACTICE_AREAS.slice(0, 6).map((area) => <li key={area.id}><Link to="/services" className="hover:text-amber-300">{area.shortTitle || area.title}</Link></li>)}<li><Link to="/services" className="text-amber-300 hover:text-amber-200">All listed practice areas</Link></li></ul></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><strong className="block text-amber-300">Primary Office Address</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City,<br />Ghaziabad 201002<br /><strong className="mt-2 block text-slate-200">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-2 block text-slate-200">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span><a href="tel:+918527200481" className="block hover:text-amber-300">+91 8527200481</a><a href="tel:+918860369570" className="block hover:text-amber-300">+91 8860369570</a></span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><a href="mailto:bhardwajandsinghassociates@gmail.com" className="hover:text-amber-300">bhardwajandsinghassociates@gmail.com</a><br /><a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="hover:text-amber-300">adv.mohit.bhardwaj1@gmail.com</a><br /><a href="mailto:akanksha.my21@gmail.com" className="hover:text-amber-300">akanksha.my21@gmail.com</a></span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon – Fri: 10:00 AM – 7:00 PM<br />Sat: 10:00 AM – 2:00 PM</span></li></ul></div>
+            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact Details</h3><ul className="mt-5 space-y-4 text-sm leading-5"><li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><strong className="block text-amber-300">Primary Office Address</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City,<br />Ghaziabad 201002<br /><strong className="mt-2 block text-slate-200">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi â€“ 110001<br /><strong className="mt-2 block text-slate-200">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad â€“ 201001</span></li><li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-amber-400" /><span><a href="tel:+918527200481" className="block hover:text-amber-300">+91 8527200481</a><a href="tel:+918860369570" className="block hover:text-amber-300">+91 8860369570</a></span></li><li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-amber-400" /><span><a href="mailto:bhardwajandsinghassociates@gmail.com" className="hover:text-amber-300">bhardwajandsinghassociates@gmail.com</a><br /><a href="mailto:adv.mohit.bhardwaj1@gmail.com" className="hover:text-amber-300">adv.mohit.bhardwaj1@gmail.com</a><br /><a href="mailto:akanksha.my21@gmail.com" className="hover:text-amber-300">akanksha.my21@gmail.com</a></span></li><li className="flex items-start gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-amber-400" /><span>Mon â€“ Fri: 10:00 AM â€“ 7:00 PM<br />Sat: 10:00 AM â€“ 2:00 PM</span></li></ul></div>
           </div>
-          <div className="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-400"><p><span className="font-semibold text-slate-300">Bar Council of India Disclaimer:</span> As per Bar Council of India rules, this information is provided only for informational purposes.</p><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Bhardwaj & Singh Associates. All rights reserved.</p><div className="flex gap-5"><Link to="/privacy" className="hover:text-amber-300">Privacy Policy</Link><Link to="/terms" className="hover:text-amber-300">Terms of Service</Link><Link to="/contact" className="hover:text-amber-300">Chambers Location</Link></div></div></div>
+          <div className="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-400"><p><span className="font-semibold text-slate-300">Bar Council of India Disclaimer:</span> As per Bar Council of India rules, this information is provided only for informational purposes.</p><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>Â© {new Date().getFullYear()} Bhardwaj & Singh Associates. All rights reserved.</p><div className="flex gap-5"><Link to="/privacy" className="hover:text-amber-300">Privacy Policy</Link><Link to="/terms" className="hover:text-amber-300">Terms of Service</Link><Link to="/contact" className="hover:text-amber-300">Chambers Location</Link></div></div></div>
         </div>
       </footer>
 
@@ -282,7 +282,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
           <div className="max-w-3xl lg:w-3/5">
             <div className="mb-6 inline-flex items-center space-x-2 rounded-full border border-amber-500/30 bg-slate-900/90 px-4 py-1.5 text-xs font-semibold text-amber-400 shadow-inner">
               <Shield size={14} />
-              <span>Delhi High Court • District Courts • RERA • CAT • Tribunals</span>
+              <span>Delhi High Court â€¢ District Courts â€¢ RERA â€¢ CAT â€¢ Tribunals</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Civil and Criminal Matters.
@@ -308,6 +308,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             </div>
             <div className="mt-6">
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
+              <Link to="/dashboard" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Client Login</Link>
             </div>
           </div>
           <div className="hidden h-96 w-full max-w-md grid-cols-2 gap-4 lg:grid">
@@ -415,7 +416,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <div className="prose prose-slate prose-lg">
                 <p className="text-slate-600 mb-6 leading-relaxed">
                   Advocate Mohit Bhardwaj practices before the Delhi High Court and District Courts. The verified professional particulars are listed below.
-<br /><strong>Qualifications:</strong> BA LLB, Chaudhary Charan Singh University; CS Executive (Pursuing), Institute of Company Secretaries of India (ICSI).<br /><strong>Enrolment:</strong> D/16379/2025, 15 September 2025, Bar Council of Delhi (original and current roll).<br /><strong>Bar associations:</strong> New Delhi Bar Association (Patiala House Court) – 13805; Delhi High Court Bar Association – 57064/2026.
+<br /><strong>Qualifications:</strong> BA LLB, Chaudhary Charan Singh University; CS Executive (Pursuing), Institute of Company Secretaries of India (ICSI).<br /><strong>Enrolment:</strong> D/16379/2025, 15 September 2025, Bar Council of Delhi (original and current roll).<br /><strong>Bar associations:</strong> New Delhi Bar Association (Patiala House Court) â€“ 13805; Delhi High Court Bar Association â€“ 57064/2026.
                 </p>
                 <p className="text-slate-600 mb-6 leading-relaxed">
                   Professional focus includes civil litigation, real-estate and RERA proceedings, and consumer disputes before the listed courts and forums.
@@ -463,7 +464,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
       <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
       <div className="prose prose-slate prose-lg">
         <p className="text-slate-600 mb-6 leading-relaxed">
-          Advocate Akanksha Singh practices in matrimonial and family matters. Verified particulars: BA LLB, Chaudhary Charan Singh University; enrolment D/16811/2025 dated 18 September 2025 with the Bar Council of Delhi (original and current roll); New Delhi Bar Association (Patiala House Court) – 13806.
+          Advocate Akanksha Singh practices in matrimonial and family matters. Verified particulars: BA LLB, Chaudhary Charan Singh University; enrolment D/16811/2025 dated 18 September 2025 with the Bar Council of Delhi (original and current roll); New Delhi Bar Association (Patiala House Court) â€“ 13806.
         </p>
         <p className="text-slate-600 mb-6 leading-relaxed">
           The listed practice areas are provided for general information and should be considered with the facts and applicable law of each matter.
@@ -519,7 +520,7 @@ function ServicesView() {
             <Link key={page.href} to={page.href} className="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-amber-300 hover:bg-amber-50/40">
               <h2 className="font-display text-lg font-bold text-slate-950">{page.title}</h2>
               <p className="mt-2 text-xs leading-5 text-slate-600">{page.text}</p>
-              <span className="mt-3 inline-block text-xs font-bold text-amber-700">View page →</span>
+              <span className="mt-3 inline-block text-xs font-bold text-amber-700">View page â†’</span>
             </Link>
           ))}
         </section>
@@ -639,7 +640,7 @@ function PracticeAreaPage({ slug, navigateTo }: { slug: keyof typeof DEDICATED_P
   return (
     <div className="flex-grow bg-slate-50 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <Link to="/services" className="text-sm font-semibold text-slate-600 hover:text-amber-700">← All areas of practice</Link>
+        <Link to="/services" className="text-sm font-semibold text-slate-600 hover:text-amber-700">â† All areas of practice</Link>
         <article className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <header className="border-b border-slate-800 bg-slate-950 px-6 py-10 text-white sm:px-10">
             <span className="text-xs font-bold uppercase tracking-widest text-amber-300">Area of Practice</span>
@@ -648,8 +649,8 @@ function PracticeAreaPage({ slug, navigateTo }: { slug: keyof typeof DEDICATED_P
             <p className="mt-4 text-sm text-slate-400">Jurisdiction information: {practice.locations}.</p>
           </header>
           <div className="grid gap-10 px-6 py-8 sm:px-10 lg:grid-cols-2">
-            <section><h2 className="font-display text-2xl font-bold text-slate-950">Relevant legal framework</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.laws.map((law) => <li key={law} className="flex gap-2"><span className="text-amber-700">•</span>{law}</li>)}</ul></section>
-            <section><h2 className="font-display text-2xl font-bold text-slate-950">Matters covered</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.covers.map((item) => <li key={item} className="flex gap-2"><span className="text-amber-700">•</span>{item}</li>)}</ul></section>
+            <section><h2 className="font-display text-2xl font-bold text-slate-950">Relevant legal framework</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.laws.map((law) => <li key={law} className="flex gap-2"><span className="text-amber-700">â€¢</span>{law}</li>)}</ul></section>
+            <section><h2 className="font-display text-2xl font-bold text-slate-950">Matters covered</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.covers.map((item) => <li key={item} className="flex gap-2"><span className="text-amber-700">â€¢</span>{item}</li>)}</ul></section>
           </div>
           <div className="border-t border-slate-200 bg-slate-50 px-6 py-6 sm:px-10"><p className="text-xs leading-5 text-slate-600">This page provides general information about an area of practice. It is not legal advice, does not create a solicitor-client relationship, and does not make any representation about the outcome of a matter.</p><button onClick={() => navigateTo('contact')} className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-amber-400 hover:text-amber-800">Contact chambers</button></div>
         </article>
@@ -672,7 +673,7 @@ function AdminMessagesView({ user, isAdmin }: { user: User | null; isAdmin: bool
 
   if (!user) return <div className="flex-grow bg-slate-50 px-4 py-20 text-center"><h1 className="text-2xl font-bold text-slate-900">Please log in</h1><p className="mt-2 text-slate-600">Sign in with an authorised chambers account to view messages.</p></div>;
   if (!isAdmin) return <div className="flex-grow bg-slate-50 px-4 py-20 text-center"><h1 className="text-2xl font-bold text-slate-900">No access</h1><p className="mt-2 text-slate-600">This page is restricted to authorised chambers administrators.</p></div>;
-  return <div className="flex-grow bg-slate-50 py-12"><div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><h1 className="text-3xl font-bold text-slate-900">Contact Messages</h1><p className="mt-2 text-slate-600">Messages submitted through the contact form.</p>{loading ? <p className="mt-8 text-slate-600">Loading messages…</p> : messages.length === 0 ? <p className="mt-8 rounded-xl border border-slate-200 bg-white p-8 text-slate-600">No messages yet.</p> : <div className="mt-8 space-y-5">{messages.map((item) => <article key={item.id} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><div className="flex flex-col justify-between gap-2 sm:flex-row"><div><h2 className="font-semibold text-slate-900">{item.name}</h2><p className="text-sm text-slate-600">{item.email}{item.phone ? ` · ${item.phone}` : ''}</p></div><time className="text-xs text-slate-500">{new Date(item.created_at).toLocaleString('en-IN')}</time></div><p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-700">{item.message}</p></article>)}</div>}</div></div>;
+  return <div className="flex-grow bg-slate-50 py-12"><div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><h1 className="text-3xl font-bold text-slate-900">Contact Messages</h1><p className="mt-2 text-slate-600">Messages submitted through the contact form.</p>{loading ? <p className="mt-8 text-slate-600">Loading messagesâ€¦</p> : messages.length === 0 ? <p className="mt-8 rounded-xl border border-slate-200 bg-white p-8 text-slate-600">No messages yet.</p> : <div className="mt-8 space-y-5">{messages.map((item) => <article key={item.id} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><div className="flex flex-col justify-between gap-2 sm:flex-row"><div><h2 className="font-semibold text-slate-900">{item.name}</h2><p className="text-sm text-slate-600">{item.email}{item.phone ? ` Â· ${item.phone}` : ''}</p></div><time className="text-xs text-slate-500">{new Date(item.created_at).toLocaleString('en-IN')}</time></div><p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-700">{item.message}</p></article>)}</div>}</div></div>;
 }
 
 function ContactView({ user }: { user: User | null }) {
@@ -723,7 +724,7 @@ function ContactView({ user }: { user: User | null }) {
                   <MapPin className="text-slate-400 mr-4 flex-shrink-0" size={24} />
                   <div>
                     <h4 className="font-semibold text-slate-200 mb-1">Chambers</h4>
-                    <p className="text-slate-400 text-sm leading-relaxed"><span className="block text-slate-300"><strong className="block text-amber-300">Primary Office Address</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002</span><strong className="mt-3 block text-slate-200">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi – 110001<br /><strong className="mt-3 block text-slate-200">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad – 201001</p>
+                    <p className="text-slate-400 text-sm leading-relaxed"><span className="block text-slate-300"><strong className="block text-amber-300">Primary Office Address</strong>LE/A 603, Luxuria Estate, Sector 6, Aditya World City, Ghaziabad 201002</span><strong className="mt-3 block text-slate-200">Patiala House Court Chamber</strong>Chamber 160, Patiala House Court,<br />New Delhi â€“ 110001<br /><strong className="mt-3 block text-slate-200">Ghaziabad Civil Court Chamber</strong>E-88, Collectorate Compound, Civil Court,<br />Raj Nagar, Ghaziabad â€“ 201001</p>
                   </div>
                 </div>
                 <div className="flex">
@@ -754,7 +755,7 @@ function ContactView({ user }: { user: User | null }) {
             <h3 className="text-2xl font-bold text-slate-900 mb-6">Send a Message</h3>
             {!user && (
               <div className="mb-6 bg-blue-50 text-blue-800 border border-blue-200 rounded-md p-4">
-                <p className="font-medium">Please log in to your client portal to send a message. This ensures we can respond to your inquiry securely.</p>
+                <p className="font-medium">Please log in to your client portal to send a message. This ensures we can respond to your inquiry securely.</p><Link to="/dashboard" className="mt-3 inline-flex rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               </div>
             )}
             {status === 'success' && (
@@ -1373,7 +1374,7 @@ function AuthView() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition-colors"
-                placeholder="••••••••"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
               />
               {!isSignUp && (
                 <div className="text-right mt-2">
@@ -1425,7 +1426,7 @@ function AuthView() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition-colors"
-                  placeholder="••••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                 />
               </div>
             )}
@@ -2154,3 +2155,4 @@ function CaseStudiesView() {
     </div>
   );
 }
+

@@ -15,7 +15,9 @@ import { I18nProvider, useI18n } from './lib/i18n';
 import type { User } from '@supabase/supabase-js';
 import { PRACTICE_AREAS } from './data/practiceAreas';
 import { BLOG_POSTS as DETAILED_BLOG_POSTS } from './data/blogPosts';
+import { LENDING_BLOG_POSTS } from './data/lendingBlogPosts';
 import { BookingView as ChambersBookingView } from './views/BookingView';
+import type { BlogPost } from './types';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
   Banknote, Scale, Briefcase, FileText, ShieldCheck, Building, Home, Users, Award, Gavel, Shield, Landmark, TrainFront, Flag, HelpCircle,
@@ -1474,19 +1476,8 @@ function AuthView() {
   );
 }
 
-interface BlogPost {
-  id: string;
-  title: string;
-  category: string;
-  date: string;
-  readTime: string;
-  author: string;
-  excerpt: string;
-  content: string[];
-  tags: string[];
-}
-
 const BLOG_POSTS: BlogPost[] = [
+  ...LENDING_BLOG_POSTS,
   {
     id: 'cheque-bounce-138-legal-guide',
     title: 'Cheque Bounce Under Section 138 NI Act: Essential Timelines, Legal Notice & 20% Interim Relief',
@@ -1722,6 +1713,18 @@ function BlogPostView() {
                 </p>
               ))}
             </div>
+            {!!post.sources?.length && (
+              <section className="mt-8 border-t border-slate-200 pt-5" aria-labelledby="blog-sources">
+                <h2 id="blog-sources" className="font-semibold text-slate-900">Official sources</h2>
+                <ul className="mt-2 space-y-2 text-sm">
+                  {post.sources.map(source => (
+                    <li key={source.url}>
+                      <a href={source.url} className="text-slate-700 underline hover:text-slate-950">{source.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">

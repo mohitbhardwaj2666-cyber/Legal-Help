@@ -132,7 +132,7 @@ function AppContent() {
               </div>
             </Link>
 
-            <div className="hidden lg:flex items-center space-x-6">
+            <div className="hidden xl:flex items-center space-x-6">
               {NAV_PAGES.map((page) => (
                 <Link
                   key={page}
@@ -144,6 +144,7 @@ function AppContent() {
               ))}
               {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
               <a href="/legal-notice" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Legal Notice</a>
+              <a href="/legal-tools" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Legal Tools</a>
               <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
@@ -162,7 +163,7 @@ function AppContent() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-2 lg:hidden">
+            <div className="flex items-center space-x-2 xl:hidden">
               <button
                 onClick={toggleLang}
                 className="flex items-center space-x-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700"
@@ -172,6 +173,9 @@ function AppContent() {
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                type="button"
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileMenuOpen}
                 className="text-slate-600 hover:text-slate-900 focus:outline-none p-2"
               >
                 {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -181,7 +185,7 @@ function AppContent() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="absolute w-full border-b border-slate-200 bg-white shadow-xl lg:hidden">
+          <div className="absolute w-full border-b border-slate-200 bg-white shadow-xl xl:hidden">
             <div className="px-4 pt-2 pb-6 space-y-2">
               <div className="border-b border-slate-100 pb-3">
                 <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Contact Us</p>
@@ -201,6 +205,7 @@ function AppContent() {
               ))}
               {isAdmin && <Link to="/admin-messages" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Messages</Link>}
               <a href="/legal-notice" className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Legal Notice</a>
+              <a href="/legal-tools" className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Legal Tools</a>
             </div>
           </div>
         )}
@@ -265,6 +270,15 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
   const [searchQuery, setSearchQuery] = useState('');
   const noticeQuery = searchQuery.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const matchesNotice = /\b(?:notice|arbitration)\b|\b(?:cheque|check)\s+(?:bounc(?:e|ed|ing)|dishonou?r(?:ed)?)\b|\bdishonou?r(?:ed)?\s+(?:of\s+(?:(?:a|the)\s+)?)?(?:cheque|check)\b/.test(noticeQuery);
+  const matchingTool = [
+    { query: /\b(?:rent|rental|lease) agreement\b/, path: 'rent-agreement', label: 'Rent Agreement' },
+    { query: /\baffidavit\b/, path: 'affidavit', label: 'Affidavit' },
+    { query: /\bconsumer complaint\b/, path: 'consumer-complaint', label: 'Consumer Complaint' },
+    { query: /\bsale deed\b/, path: 'sale-deed', label: 'Sale Deed' },
+    { query: /\bpower of attorney\b/, path: 'power-of-attorney', label: 'Power of Attorney' },
+    { query: /\b(?:cheque|check)\b.*\b(?:calculator|timeline)\b/, path: 'cheque-bounce', label: 'Cheque Bounce Timeline' },
+  ].find(tool => tool.query.test(noticeQuery));
+  const searchDestination = matchingTool ? `/legal-tools/${matchingTool.path}` : matchesNotice ? '/legal-notice' : null;
   const [activePracticeFilter, setActivePracticeFilter] = useState<'all' | 'Litigation' | 'Drafting & Corporate' | 'Tribunals & Specialized' | 'Family & Civil'>('all');
   const practiceFilters = [
     { label: 'All Key Areas', value: 'all' },
@@ -296,7 +310,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             </p>
             <form className="mt-8 max-w-2xl" onSubmit={(event) => {
               event.preventDefault();
-              if (matchesNotice) window.location.assign('/legal-notice');
+              if (searchDestination) window.location.assign(searchDestination);
               else navigateTo('services');
             }}>
               <label htmlFor="matter-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Search your legal matter or problem</label>
@@ -313,9 +327,9 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                 {searchQuery && <button type="button" onClick={() => setSearchQuery('')} className="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700" aria-label="Clear search"><X size={16} /></button>}
               </div>
               <div aria-live="polite">
-                {matchesNotice && <a href="/legal-notice" className="mt-2 block rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-200 hover:border-amber-400">
-                  <span className="block font-semibold text-amber-300">Legal Notice</span>
-                  Bank and NBFC notices, arbitration notices, and cheque dishonour
+                {searchDestination && <a href={searchDestination} className="mt-2 block rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-200 hover:border-amber-400">
+                  <span className="block font-semibold text-amber-300">{matchingTool?.label ?? 'Legal Notice'}</span>
+                  {matchingTool ? 'Open the legal tool' : 'Bank and NBFC notices, arbitration notices, and cheque dishonour'}
                 </a>}
               </div>
             </form>
@@ -323,6 +337,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <a href="/legal-notice#draft" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300">
                 <FileText size={16} aria-hidden="true" /> Request a legal notice
               </a>
+              <a href="/legal-tools" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Legal documents &amp; tools</a>
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
               <Link to="/dashboard" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Client Login</Link>
             </div>

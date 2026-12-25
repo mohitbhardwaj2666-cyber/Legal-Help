@@ -5,7 +5,15 @@
       "destination": "/legal-notice.html"
     },
     {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|icons\\.svg|legal-notice\\.html$|.*\\.(?:png|jpg|jpeg|svg|xml|txt|ico)$).*)",
+      "source": "/legal-tools",
+      "destination": "/legal-tools.html"
+    },
+    {
+      "source": "/legal-tools/:tool([a-z-]+)",
+      "destination": "/legal-tools/:tool.html"
+    },
+    {
+      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|icons\\.svg|legal-notice\\.html$|legal-tools\\.html$|legal-tools/.*\\.html$|.*\\.(?:png|jpg|jpeg|svg|xml|txt|ico)$).*)",
       "destination": "/index.html"
     }
   ]

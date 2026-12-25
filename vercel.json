@@ -1,7 +1,21 @@
 {
+  "headers": [
+    {
+      "source": "/legal-notice/request",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/admin/legal-notices",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|favicon\\.svg|icons\\.svg|.*\\.(?:png|jpg|jpeg|svg|xml|txt|ico)$).*)",
+      "source": "/legal-notice",
+      "destination": "/legal-notice.html"
+    },
+    {
+      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|icons\\.svg|legal-notice\\.html$|.*\\.(?:png|jpg|jpeg|svg|xml|txt|ico)$).*)",
       "destination": "/index.html"
     }
   ]

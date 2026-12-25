@@ -16,6 +16,8 @@ import type { User } from '@supabase/supabase-js';
 import { PRACTICE_AREAS } from './data/practiceAreas';
 import { BLOG_POSTS as DETAILED_BLOG_POSTS } from './data/blogPosts';
 import { BookingView as ChambersBookingView } from './views/BookingView';
+import { LegalNoticeView } from './views/LegalNoticeView';
+import { noticeEnabled } from './lib/legalNotice';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
   Banknote, Scale, Briefcase, FileText, ShieldCheck, Building, Home, Users, Award, Gavel, Shield, Landmark, TrainFront, Flag, HelpCircle,
@@ -143,6 +145,8 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" className="text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700">Messages</Link>}
+              {noticeEnabled && isAdmin && <Link to="/admin/legal-notices" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Notice Review</Link>}
+              <a href="/legal-notice" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Legal Notice</a>
               <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
                 <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
@@ -171,6 +175,9 @@ function AppContent() {
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                type="button"
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileMenuOpen}
                 className="text-slate-600 hover:text-slate-900 focus:outline-none p-2"
               >
                 {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -199,6 +206,8 @@ function AppContent() {
                 </Link>
               ))}
               {isAdmin && <Link to="/admin-messages" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Messages</Link>}
+              {noticeEnabled && isAdmin && <Link to="/admin/legal-notices" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Notice Review</Link>}
+              <a href="/legal-notice" className="block w-full rounded-md px-4 py-3 text-left text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800">Legal Notice</a>
             </div>
           </div>
         )}
@@ -217,6 +226,8 @@ function AppContent() {
           <Route path="/blog/:id" element={<BlogPostView />} />
           <Route path="/contact" element={<ContactView user={user} />} />
           <Route path="/admin-messages" element={<AdminMessagesView user={user} isAdmin={isAdmin} />} />
+          {noticeEnabled && <Route path="/legal-notice/request" element={<LegalNoticeView user={user} />} />}
+          {noticeEnabled && <Route path="/admin/legal-notices" element={<LegalNoticeView user={user} advocate />} />}
           <Route
   path="/booking"
   element={
@@ -261,6 +272,8 @@ function AppContent() {
 
 function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const noticeQuery = searchQuery.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const matchesNotice = /\b(?:notice|arbitration)\b|\b(?:cheque|check)\s+(?:bounc(?:e|ed|ing)|dishonou?r(?:ed)?)\b|\bdishonou?r(?:ed)?\s+(?:of\s+(?:(?:a|the)\s+)?)?(?:cheque|check)\b/.test(noticeQuery);
   const [activePracticeFilter, setActivePracticeFilter] = useState<'all' | 'Litigation' | 'Drafting & Corporate' | 'Tribunals & Specialized' | 'Family & Civil'>('all');
   const practiceFilters = [
     { label: 'All Key Areas', value: 'all' },
@@ -290,7 +303,11 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.
             </p>
-            <div className="mt-8 max-w-2xl">
+            <form className="mt-8 max-w-2xl" onSubmit={(event) => {
+              event.preventDefault();
+              if (matchesNotice) window.location.assign('/legal-notice');
+              else navigateTo('services');
+            }}>
               <label htmlFor="matter-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Search your legal matter or problem</label>
               <div className="relative">
                 <Search size={18} className="pointer-events-none absolute inset-y-0 left-4 my-auto text-amber-600" />
@@ -299,14 +316,22 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                   type="search"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  onKeyDown={(event) => { if (event.key === 'Enter') navigateTo('services'); }}
-                  placeholder="Cheque bounce, RERA, divorce, high court..."
+                  placeholder="Legal notice, cheque bounce, RERA, divorce..."
                   className="w-full rounded-2xl border border-slate-700/80 bg-white py-3.5 pl-11 pr-10 text-sm font-medium text-slate-950 placeholder-slate-400 shadow-2xl outline-none transition-all focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20"
                 />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery('')} className="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700" aria-label="Clear search"><X size={16} /></button>}
               </div>
-            </div>
-            <div className="mt-6">
+              <div aria-live="polite">
+                {matchesNotice && <a href="/legal-notice" className="mt-2 block rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-200 hover:border-amber-400">
+                  <span className="block font-semibold text-amber-300">Legal Notice</span>
+                  Bank and NBFC notices, arbitration notices, and cheque dishonour
+                </a>}
+              </div>
+            </form>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href="/legal-notice" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300">
+                <FileText size={16} aria-hidden="true" /> {noticeEnabled ? 'Draft a legal notice' : 'Legal notice information'}
+              </a>
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
               <Link to="/dashboard" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Client Login</Link>
             </div>
@@ -652,7 +677,13 @@ function PracticeAreaPage({ slug, navigateTo }: { slug: keyof typeof DEDICATED_P
             <section><h2 className="font-display text-2xl font-bold text-slate-950">Relevant legal framework</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.laws.map((law) => <li key={law} className="flex gap-2"><span className="text-amber-700">•</span>{law}</li>)}</ul></section>
             <section><h2 className="font-display text-2xl font-bold text-slate-950">Matters covered</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{practice.covers.map((item) => <li key={item} className="flex gap-2"><span className="text-amber-700">•</span>{item}</li>)}</ul></section>
           </div>
-          <div className="border-t border-slate-200 bg-slate-50 px-6 py-6 sm:px-10"><p className="text-xs leading-5 text-slate-600">This page provides general information about an area of practice. It is not legal advice, does not create a solicitor-client relationship, and does not make any representation about the outcome of a matter.</p><button onClick={() => navigateTo('contact')} className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-amber-400 hover:text-amber-800">Contact chambers</button></div>
+          <div className="border-t border-slate-200 bg-slate-50 px-6 py-6 sm:px-10"><p className="text-xs leading-5 text-slate-600">This page provides general information about an area of practice. It is not legal advice, does not create a solicitor-client relationship, and does not make any representation about the outcome of a matter.</p><button onClick={() => navigateTo('contact')} className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-amber-400 hover:text-amber-800">Contact chambers</button>
+            {(slug === 'arbitration' || slug === 'digital-lending-nbfc') && (
+              <a href="/legal-notice" className="mt-4 block text-sm font-semibold text-slate-900 underline hover:text-amber-800">
+                {slug === 'arbitration' ? 'Preparing an arbitration notice' : 'Bank and NBFC notice information'}
+              </a>
+            )}
+          </div>
         </article>
       </div>
     </div>
@@ -1725,6 +1756,9 @@ function BlogPostView() {
           </div>
 
           <div className="mt-8 pt-8 border-t border-slate-200 text-center">
+            {post.id === 'cheque-bounce-138-legal-guide' && (
+              <p className="mb-4"><a href="/legal-notice" className="font-semibold text-slate-900 underline hover:text-amber-800">Cheque dishonour notice information</a></p>
+            )}
             <p className="text-slate-600 mb-4">For information about this topic, contact the chambers.</p>
             <Link to="/dashboard" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
               Continue <ChevronRight size={18} className="ml-2" />

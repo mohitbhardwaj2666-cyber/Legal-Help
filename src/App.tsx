@@ -321,7 +321,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             </form>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href="/legal-notice#draft" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300">
-                <FileText size={16} aria-hidden="true" /> Draft a legal notice
+                <FileText size={16} aria-hidden="true" /> Request a legal notice
               </a>
               <button onClick={() => navigateTo('services')} className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">View areas of practice</button>
               <Link to="/dashboard" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">Client Login</Link>

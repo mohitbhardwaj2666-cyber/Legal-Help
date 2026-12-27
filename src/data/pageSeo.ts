@@ -1,5 +1,6 @@
 import { BLOG_POSTS, DEDICATED_PRACTICES } from './publicPages';
 import { guideIndex, guidePath, guides, type GuideLanguage } from './legalGuides';
+import { advocatePath, advocates } from './advocates';
 
 export const siteUrl = 'https://www.bhardwajandsinghassociates.in';
 const firm = 'Bhardwaj & Singh Associates';
@@ -10,16 +11,17 @@ interface PageSeo {
   type?: 'article';
   language?: GuideLanguage;
   alternates?: Record<GuideLanguage, string>;
+  structuredData?: Record<string, unknown>;
 }
 
 export const publicPages: Record<string, PageSeo> = {
   '/': {
     title: `${firm} | Advocates in New Delhi & Ghaziabad`,
-    description: 'Explore the chambers’ practice areas, office locations, legal notice resources and guides on cheque dishonour, arbitration, digital lending and consumer disputes.',
+    description: 'Bhardwaj & Singh Associates in New Delhi and Ghaziabad. Professional particulars of advocates Mohit Bhardwaj and Akanksha Singh, office details and public legal guides.',
   },
   '/about': {
-    title: `About the Chambers | ${firm}`,
-    description: 'About the advocates at Bhardwaj & Singh Associates and their practice before courts and tribunals in Delhi and Uttar Pradesh.',
+    title: `Mohit Bhardwaj and Akanksha Singh | ${firm}`,
+    description: 'Professional particulars of advocates Mohit Bhardwaj and Akanksha Singh, including their enrolment, qualifications, bar association memberships and areas of practice.',
   },
   '/services': {
     title: `Areas of Practice in Delhi NCR | ${firm}`,
@@ -34,6 +36,26 @@ export const publicPages: Record<string, PageSeo> = {
     description: 'Find contact details and locations for Bhardwaj & Singh Associates at Patiala House Court in New Delhi and at the Ghaziabad Civil Court.',
   },
 };
+
+for (const advocate of advocates) {
+  const path = advocatePath(advocate.slug);
+  const url = siteUrl + path;
+  publicPages[path] = {
+    title: `${advocate.name}, Advocate | ${firm}`,
+    description: `Professional particulars of ${advocate.name}, advocate at ${firm}. Qualifications, Bar Council of Delhi enrolment, bar memberships and areas of practice.`,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url,
+      mainEntity: {
+        '@type': 'Person',
+        '@id': url + '#advocate',
+        name: advocate.name,
+        jobTitle: 'Advocate',
+      },
+    },
+  };
+}
 
 for (const [slug, practice] of Object.entries(DEDICATED_PRACTICES)) {
   publicPages[`/practice/${slug}`] = {

@@ -18,6 +18,8 @@ import { PRACTICE_AREAS } from './data/practiceAreas';
 import { BLOG_POSTS as DETAILED_BLOG_POSTS } from './data/blogPosts';
 import { BLOG_POSTS, BLOG_POST_ID_ALIASES, DEDICATED_PRACTICES } from './data/publicPages';
 import { pageSeo } from './data/pageSeo';
+import { guidePath } from './data/legalGuides';
+import { LegalGuidesView } from './views/LegalGuidesView';
 import { BookingView as ChambersBookingView } from './views/BookingView';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
@@ -42,8 +44,9 @@ function PageMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const { title, description, canonical, type } = pageSeo(pathname);
+    const { title, description, canonical, type, language, alternates } = pageSeo(pathname);
     document.title = title;
+    document.documentElement.lang = language ?? 'en';
     const updateMeta = (selector: string, value: string) =>
       document.head.querySelector(selector)?.setAttribute('content', value);
     updateMeta('meta[name="description"]', description);
@@ -63,6 +66,14 @@ function PageMetadata() {
       if (!link) document.head.append(canonicalLink);
     } else {
       link?.remove();
+    }
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(alternate => alternate.remove());
+    for (const [lang, url] of Object.entries(alternates ?? {})) {
+      const alternate = document.createElement('link');
+      alternate.rel = 'alternate';
+      alternate.hreflang = lang;
+      alternate.href = url;
+      document.head.append(alternate);
     }
   }, [pathname]);
 
@@ -139,7 +150,7 @@ function AppContent() {
           </div>
         </div>
       )}
-      <div className="hidden border-b border-slate-800/90 bg-[#070b12] px-4 py-2 text-[11px] tracking-wide text-slate-300 md:flex md:items-center md:justify-between">
+      <div className="hidden border-b border-slate-800/90 bg-[#070b12] px-4 py-2 text-[11px] tracking-wide text-slate-300 md:flex md:items-center md:justify-between print:hidden">
         <div className="flex items-center space-x-4">
           <span className="flex items-center font-medium"><span className="mr-2 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />Advocates practicing at Delhi High Court, District Courts & RERA</span>
           <span className="text-slate-700">|</span>
@@ -152,7 +163,7 @@ function AppContent() {
         </div>
       </div>
 
-      <nav className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 shadow-sm backdrop-blur-md">
+      <nav className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 shadow-sm backdrop-blur-md print:hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
             <Link to="/" className="flex items-center group" onClick={() => setIsMobileMenuOpen(false)}>
@@ -255,6 +266,8 @@ function AppContent() {
           <Route path="/practice/employment-service-law" element={<PracticeAreaPage slug="employment-service-law" navigateTo={navigateTo} />} />
           <Route path="/blog" element={<BlogView />} />
           <Route path="/blog/:id" element={<BlogPostView />} />
+          <Route path="/guides/:slug?" element={<LegalGuidesView language="en" />} />
+          <Route path="/hi/guides/:slug?" element={<LegalGuidesView language="hi" />} />
           <Route path="/contact" element={<ContactView user={user} />} />
           <Route path="/admin-messages" element={<AdminMessagesView user={user} isAdmin={isAdmin} />} />
           <Route
@@ -281,7 +294,7 @@ function AppContent() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-800 bg-slate-950 py-12 text-slate-300">
+      <footer className="border-t border-slate-800 bg-slate-950 py-12 text-slate-300 print:hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-3">
             <div>
@@ -367,7 +380,10 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               </div>
             </form>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href="/legal-notice#draft" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300">
+              <Link to="/guides" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300">
+                <BookOpen size={16} aria-hidden="true" /> Legal guides
+              </Link>
+              <a href="/legal-notice#draft" className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
                 <FileText size={16} aria-hidden="true" /> Request a legal notice
               </a>
               <a href="/legal-tools" className="rounded-lg border border-slate-600 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Legal documents &amp; tools</a>
@@ -1515,6 +1531,10 @@ function BlogView() {
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Legal Insights & Analysis</h1>
           <p className="text-lg text-slate-600 max-w-2xl">Guides on payday loans, bank and NBFC recovery, cheque dishonour, consumer complaints, property and commercial disputes.</p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-amber-900">
+            <Link className="underline" to="/guides">Public legal checklists</Link>
+            <Link className="underline" to="/hi/guides" hrefLang="hi" lang="hi">हिन्दी में कानूनी जानकारी</Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1626,22 +1646,17 @@ function BlogPostView() {
                 <h2 className="font-semibold text-slate-900">Sources and related information</h2>
                 <ul className="mt-2 space-y-2 text-sm text-amber-800">
                   {post.sources.map(source => <li key={source.href}><a className="underline" href={source.href}>{source.label}</a></li>)}
-                  <li><Link className="underline" to="/practice/digital-lending-nbfc">Digital lending and NBFC disputes</Link></li>
-                  <li><a className="underline" href="/legal-notice">Bank and NBFC legal notice information</a></li>
+                  <li><Link className="underline" to={guidePath('en', 'bank-nbfc-recovery-complaint-checklist')}>Bank and NBFC recovery complaint checklist</Link></li>
                 </ul>
-                <p className="mt-4 text-sm text-slate-600">This article provides general information. It is not legal advice.</p>
               </div>
             )}
             {post.id === 'cheque-bounce-138-legal-guide' && (
               <div className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-amber-800">
-                <a className="underline" href="/legal-notice">Cheque bounce notice information</a>
+                <Link className="underline" to={guidePath('en', 'cheque-bounce-notice-checklist')}>Cheque bounce notice checklist</Link>
                 <a className="underline" href="/legal-tools/cheque-bounce">Cheque bounce timeline calculator</a>
               </div>
             )}
-            <p className="text-slate-600 mb-4">For information about this topic, contact the chambers.</p>
-            <Link to="/dashboard" className="inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 transition-colors">
-              Continue <ChevronRight size={18} className="ml-2" />
-            </Link>
+            <p className="text-sm text-slate-600">This article provides general information. It is not legal advice.</p>
           </div>
         </article>
       </div>

@@ -52,6 +52,7 @@ for (const advocate of advocates) {
         '@id': url + '#advocate',
         name: advocate.name,
         jobTitle: 'Advocate',
+        worksFor: { '@id': siteUrl + '/#chambers', '@type': 'Organization', name: firm, url: siteUrl + '/' },
       },
     },
   };

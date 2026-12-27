@@ -72,6 +72,7 @@ export interface BlogPost {
   excerpt: string;
   content: string[];
   tags: string[];
+  sources?: { label: string; url: string }[];
 }
 
 export interface CaseStudy {

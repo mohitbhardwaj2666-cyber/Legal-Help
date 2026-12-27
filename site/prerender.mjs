@@ -29,10 +29,11 @@ const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapeHtml = value => value.replace(/[&<>"]/g, char => entities[char]);
 
 function renderHead(template, meta, isHome) {
+  if (!isHome) template = template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
   const canonical = escapeHtml(meta.canonical);
-  const html = template
+  return template
     .replace('<html lang="en">', `<html lang="${meta.language ?? 'en'}">`)
     .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/, (_, tag) => tag + description)
@@ -44,10 +45,11 @@ function renderHead(template, meta, isHome) {
     .replace('</head>', () => {
       const alternates = Object.entries(meta.alternates ?? {}).map(([lang, url]) =>
         `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(url)}" />`).join('\n');
-      return `${alternates}\n</head>`;
+      const structuredData = meta.structuredData
+        ? `<script type="application/ld+json">${JSON.stringify(meta.structuredData).replace(/</g, '\\u003c')}</script>`
+        : '';
+      return `${alternates}\n${structuredData}\n</head>`;
     });
-
-  return isHome ? html : html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
 }
 
 try {

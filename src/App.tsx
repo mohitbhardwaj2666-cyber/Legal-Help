@@ -20,6 +20,8 @@ import { BLOG_POSTS, BLOG_POST_ID_ALIASES, DEDICATED_PRACTICES } from './data/pu
 import { pageSeo } from './data/pageSeo';
 import { guidePath, guides } from './data/legalGuides';
 import { LegalGuidesView } from './views/LegalGuidesView';
+import { AdvocateProfileView } from './views/AdvocateProfileView';
+import { advocatePath, advocates } from './data/advocates';
 import { BookingView as ChambersBookingView } from './views/BookingView';
 
 const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
@@ -258,7 +260,8 @@ function AppContent() {
       <main className="flex-grow flex flex-col">
         <Routes>
           <Route path="/" element={<HomeView navigateTo={navigateTo} />} />
-          <Route path="/about" element={<AboutView navigateTo={navigateTo} />} />
+          <Route path="/about" element={<AboutView />} />
+          <Route path="/advocates/:slug" element={<AdvocateProfileView />} />
           <Route path="/services" element={<ServicesView />} />
           <Route path="/practice/digital-lending-nbfc" element={<PracticeAreaPage slug="digital-lending-nbfc" navigateTo={navigateTo} />} />
           <Route path="/practice/consumer-protection" element={<PracticeAreaPage slug="consumer-protection" navigateTo={navigateTo} />} />
@@ -354,6 +357,11 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.
             </p>
+            <ul aria-label="Advocate profiles" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
+              {advocates.map(advocate => (
+                <li key={advocate.slug}><Link to={advocatePath(advocate.slug)} className="underline underline-offset-4 hover:text-amber-300">{advocate.name}</Link></li>
+              ))}
+            </ul>
             <form className="mt-8 max-w-2xl" onSubmit={(event) => {
               event.preventDefault();
               if (searchDestination) window.location.assign(searchDestination);
@@ -476,10 +484,11 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
   );
 }
 
-function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
+function AboutView() {
   return (
     <div className="py-12 bg-slate-50 flex-grow">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 className="mb-6 text-3xl font-bold text-slate-950 sm:text-4xl">Advocates at Bhardwaj &amp; Singh Associates</h1>
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div className="md:flex">
             <div className="md:w-2/5 bg-slate-200 relative min-h-[400px]">
@@ -491,7 +500,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               </div>
             </div>
             <div className="md:w-3/5 p-8 md:p-12 lg:p-16">
-              <h1 className="text-3xl font-bold text-slate-900 mb-6">Profile & Philosophy</h1>
+              <h3 className="text-xl font-bold text-slate-900 mb-6">Professional particulars</h3>
               <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
               <div className="prose prose-slate prose-lg">
                 <p className="text-slate-600 mb-6 leading-relaxed">
@@ -519,12 +528,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                 </ul>
               </div>
               <div className="mt-12 pt-8 border-t border-slate-100">
-                <button
-                  onClick={() => navigateTo('contact')}
-                  className="bg-slate-900 text-white px-6 py-3 rounded font-medium hover:bg-slate-800 transition-colors inline-flex items-center"
-                >
-                  Get in Touch <ChevronRight size={18} className="ml-2" />
-                </button>
+                <Link to={advocatePath('mohit-bhardwaj')} className="font-semibold text-slate-900 underline underline-offset-4">Mohit Bhardwaj’s profile</Link>
               </div>
             </div>
           </div>
@@ -540,7 +544,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
       </div>
     </div>
     <div className="md:w-3/5 p-8 md:p-12 lg:p-16">
-      <h1 className="text-3xl font-bold text-slate-900 mb-6">Profile & Philosophy</h1>
+      <h3 className="text-xl font-bold text-slate-900 mb-6">Professional particulars</h3>
       <div className="w-12 h-1 bg-blue-700 rounded mb-8"></div>
       <div className="prose prose-slate prose-lg">
         <p className="text-slate-600 mb-6 leading-relaxed">
@@ -564,12 +568,7 @@ function AboutView({ navigateTo }: { navigateTo: (page: Page) => void }) {
         </ul>
       </div>
       <div className="mt-12 pt-8 border-t border-slate-100">
-        <button
-          onClick={() => navigateTo('contact')}
-          className="bg-slate-900 text-white px-6 py-3 rounded font-medium hover:bg-slate-800 transition-colors inline-flex items-center"
-        >
-          Get in Touch <ChevronRight size={18} className="ml-2" />
-        </button>
+        <Link to={advocatePath('akanksha-singh')} className="font-semibold text-slate-900 underline underline-offset-4">Akanksha Singh’s profile</Link>
       </div>
     </div>
   </div>

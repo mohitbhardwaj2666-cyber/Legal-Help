@@ -142,7 +142,7 @@ function AppContent() {
       {!disclaimerAccepted && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4" role="dialog" aria-modal="true" aria-labelledby="entry-disclaimer-title">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
-            <div className="mb-5 flex items-center gap-3"><Scale className="text-amber-700" size={28} /><h1 id="entry-disclaimer-title" className="text-xl font-bold text-slate-950">Website Disclaimer</h1></div>
+            <div className="mb-5 flex items-center gap-3"><Scale className="text-amber-700" size={28} /><h2 id="entry-disclaimer-title" className="text-xl font-bold text-slate-950">Website Disclaimer</h2></div>
             <p className="text-sm leading-6 text-slate-700">The information on this website is provided at your request for general informational purposes. It is not an advertisement, solicitation, invitation, inducement, or legal advice, and use of this website does not create an advocate–client relationship.</p>
             <p className="mt-3 text-sm leading-6 text-slate-700">You are visiting voluntarily and should obtain independent legal advice before acting on any information. The chambers does not make any representation about the outcome of a matter through this website.</p>
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
@@ -352,10 +352,10 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
               <span>Delhi High Court • District Courts • RERA • CAT • Tribunals</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Civil and Criminal Matters.
+              Bhardwaj &amp; Singh Associates
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Bhardwaj & Singh Associates is a legal practice with information on appearances before the Delhi High Court, District Courts, UP RERA, CAT, NCLT, and other tribunals, together with listed areas of practice.
+              Advocates in New Delhi and Ghaziabad. Find professional particulars, chambers information, and public legal guides.
             </p>
             <ul aria-label="Advocate profiles" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
               {advocates.map(advocate => (

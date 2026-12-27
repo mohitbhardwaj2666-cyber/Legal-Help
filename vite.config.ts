@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
-import { legalToolPages, renderLegalToolPage, toolsDisclaimer } from './site/legalTools.ts'
+import { legalToolPages, renderChambersPaymentQr, renderLegalToolPage, toolsDisclaimer } from './site/legalTools.ts'
 
 export default defineConfig({
   plugins: [
@@ -15,7 +15,9 @@ export default defineConfig({
         handler(html) {
           const page = html.match(/<!-- legal-tools-page: ([a-z-]+) -->/)
           if (page) return renderLegalToolPage(page[1])
-          return html.replace('<!-- legal-tools-disclaimer -->', toolsDisclaimer)
+          return html
+            .replace('<!-- legal-tools-disclaimer -->', toolsDisclaimer)
+            .replace('<!-- legal-notice-payment-qr -->', () => renderChambersPaymentQr('₹1,000'))
         },
       },
     },

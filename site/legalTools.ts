@@ -4,7 +4,7 @@ type Field = { label: string; hint: string; kind?: 'textarea' | 'date' | 'number
 type DocumentTool = {
   title: string; price: string; description: string; fields: Field[];
   choices?: string[]; sample?: string; checklist: string[]; guide?: [string, string];
-  paymentQr?: { image: string; payee: string; upiId: string }
+  paymentQr?: boolean
 }
 
 const origin = 'https://www.bhardwajandsinghassociates.in'
@@ -25,7 +25,7 @@ const documents: Record<string, DocumentTool> = {
   },
   affidavit: {
     title: 'Affidavit', price: '₹100',
-    paymentQr: { image: '/affidavit-payment-qr.png', payee: 'Mohit Bhardwaj', upiId: '8527200481@yescred' },
+    paymentQr: true,
     description: 'Organise the facts and supporting records for a sworn declaration.',
     choices: ['General affidavit', 'Name change', 'Income declaration', 'Address proof', 'One and the same person', 'Date of birth'],
     fields: [
@@ -107,26 +107,29 @@ function renderField(definition: Field, index: number) {
   return `<label for="${id}" class="${labelClass}${definition.kind === 'textarea' ? ' sm:col-span-2' : ''}">${escapeHtml(definition.label)}${definition.optional ? ' <span class="font-normal text-slate-600">(optional)</span>' : ''}${input}</label>`
 }
 
+export function renderChambersPaymentQr(fee: string) {
+  const amount = escapeHtml(fee)
+  return `
+    <figure class="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="upi-payment-caption">
+      <div class="w-full max-w-56 rounded-lg border border-slate-200 bg-white p-4">
+        <div class="relative aspect-square overflow-hidden">
+          <img src="/affidavit-payment-qr.png" alt="UPI payment QR code for Mohit Bhardwaj" width="695" height="1280" class="absolute -left-[48.58%] -top-[180.4%] h-auto w-[197.44%] max-w-none" />
+        </div>
+      </div>
+      <figcaption id="upi-payment-caption" class="min-w-0 flex-1 basis-48 space-y-2 text-sm text-slate-700">
+        <p class="text-base font-semibold text-slate-950">Scan to pay ${amount}</p>
+        <p>Open your UPI app, scan the QR code and enter ${amount}.</p>
+        <p><strong>Payee</strong> Mohit Bhardwaj<br /><strong>UPI ID</strong> <span class="break-all">8527200481@yescred</span></p>
+        <p>After paying, share your UPI transaction reference with the chambers for manual confirmation.</p>
+      </figcaption>
+    </figure>`
+}
+
 function documentPage(tool: DocumentTool) {
   const choices = tool.choices
     ? `<fieldset class="sm:col-span-2 grid gap-2 sm:grid-cols-2"><legend class="mb-2 text-sm font-semibold text-slate-800">Choose a type</legend>${tool.choices.map((choice, index) => `<label class="flex gap-2 rounded-lg border border-slate-200 px-3 py-2.5 text-sm has-checked:border-amber-500 has-checked:bg-amber-50"><input type="radio" name="document-type" data-label="Type" value="${escapeHtml(choice)}" ${index === 0 ? 'checked' : ''} />${escapeHtml(choice)}</label>`).join('')}</fieldset>`
     : ''
   const feeQuestion = encodeURIComponent(`Hello, please share the payment instructions for the ${tool.price} ${tool.title} preparation fee.`)
-  const paymentQr = tool.paymentQr
-  const qrPanel = paymentQr ? `
-    <figure class="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="upi-payment-caption">
-      <div class="w-full max-w-56 rounded-lg border border-slate-200 bg-white p-4">
-        <div class="relative aspect-square overflow-hidden">
-          <img src="${paymentQr.image}" alt="UPI payment QR code for ${escapeHtml(paymentQr.payee)}" width="695" height="1280" class="absolute -left-[48.58%] -top-[180.4%] h-auto w-[197.44%] max-w-none" />
-        </div>
-      </div>
-      <figcaption id="upi-payment-caption" class="min-w-0 flex-1 basis-48 space-y-2 text-sm text-slate-700">
-        <p class="text-base font-semibold text-slate-950">Scan to pay ${tool.price}</p>
-        <p>Open your UPI app, scan the QR code and enter ${tool.price}.</p>
-        <p><strong>Payee</strong> ${escapeHtml(paymentQr.payee)}<br /><strong>UPI ID</strong> <span class="break-all">${escapeHtml(paymentQr.upiId)}</span></p>
-        <p>After paying, share your UPI transaction reference with the chambers for manual confirmation.</p>
-      </figcaption>
-    </figure>` : ''
   return `<div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_290px]">
     <div class="${panelClass}">
       <h2 class="mb-2 text-2xl font-semibold">Prepare your request</h2>
@@ -140,7 +143,7 @@ function documentPage(tool: DocumentTool) {
       <section id="document-review" hidden aria-labelledby="review-heading" class="mt-6 space-y-3 border-t border-slate-200 pt-5">
         <h3 id="review-heading" tabindex="-1" class="text-xl font-semibold">Confirm payment with the chambers</h3>
         <p class="text-sm text-slate-700">The chambers will confirm the ${tool.price} fee before preparing the document. Share the intake details only when you choose.</p>
-        ${qrPanel}
+        ${tool.paymentQr ? renderChambersPaymentQr(tool.price) : ''}
         <div class="flex flex-wrap gap-3">
           <a href="tel:+918527200481" class="rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold">Call 8527200481</a>
           <a href="https://wa.me/918527200481?text=${feeQuestion}" target="_blank" rel="noopener noreferrer" class="${actionClass}">WhatsApp the chambers</a>

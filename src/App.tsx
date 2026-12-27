@@ -18,7 +18,7 @@ import { PRACTICE_AREAS } from './data/practiceAreas';
 import { BLOG_POSTS as DETAILED_BLOG_POSTS } from './data/blogPosts';
 import { BLOG_POSTS, BLOG_POST_ID_ALIASES, DEDICATED_PRACTICES } from './data/publicPages';
 import { pageSeo } from './data/pageSeo';
-import { guidePath } from './data/legalGuides';
+import { guidePath, guides } from './data/legalGuides';
 import { LegalGuidesView } from './views/LegalGuidesView';
 import { BookingView as ChambersBookingView } from './views/BookingView';
 
@@ -592,8 +592,8 @@ function ServicesView() {
     <div className="py-12 bg-slate-50 flex-grow">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-slate-900 mb-4">Areas of Expertise</h1>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">Areas of practice in the Delhi High Court and District Courts jurisdiction.</p>
+          <h1 className="text-4xl font-bold text-slate-900 mb-4">Areas of Practice</h1>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">Areas of practice before courts and tribunals in Delhi and Uttar Pradesh.</p>
         </div>
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Dedicated practice pages">
           {dedicatedPages.map((page) => (
@@ -603,6 +603,14 @@ function ServicesView() {
               <span className="mt-3 inline-block text-xs font-bold text-amber-700">View page →</span>
             </Link>
           ))}
+        </section>
+        <section className="my-8 rounded-xl border border-slate-200 bg-white p-5 sm:p-6" aria-labelledby="practice-guides">
+          <h2 id="practice-guides" className="text-xl font-semibold text-slate-950">Public legal checklists</h2>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-amber-900">
+            {Object.entries(guides).map(([slug, guide]) => (
+              <li key={slug}><Link to={guidePath('en', slug)} className="underline underline-offset-4">{guide.copy.en.title}</Link></li>
+            ))}
+          </ul>
         </section>
         <div className="space-y-12">
           {services.map((service, index) => {
@@ -764,9 +772,9 @@ function ContactView({ user }: { user: User | null }) {
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">Reach out for general inquiries or locate our offices.</p>
         </div>
         <div className="flex flex-col lg:flex-row gap-8">
-          <div id="offices" className="lg:w-1/3 space-y-6">
+          <div id="offices" className="min-w-0 scroll-mt-24 lg:w-1/3 space-y-6">
             <div className="bg-slate-900 text-white rounded-xl p-8 shadow-lg">
-              <h3 className="text-xl font-bold mb-6">Office Details</h3>
+              <h2 className="text-xl font-bold mb-6">Office Details</h2>
               <div className="space-y-6">
                 <div className="flex">
                   <MapPin className="text-slate-400 mr-4 flex-shrink-0" size={24} />
@@ -786,7 +794,11 @@ function ContactView({ user }: { user: User | null }) {
                   <Mail className="text-slate-400 mr-4 flex-shrink-0" size={24} />
                   <div>
                     <h4 className="font-semibold text-slate-200 mb-1">Email</h4>
-                    <p className="text-slate-400 text-sm"><a href="mailto:bhardwajandsinghassociates@gmail.com" className="hover:text-white">bhardwajandsinghassociates@gmail.com</a><br />adv.mohit.bhardwaj1@gmail.com<br />akanksha.my21@gmail.com</p>
+                    <ul className="space-y-1 break-all text-sm text-slate-300">
+                      {['bhardwajandsinghassociates@gmail.com', 'adv.mohit.bhardwaj1@gmail.com', 'akanksha.my21@gmail.com'].map(email => (
+                        <li key={email}><a href={`mailto:${email}`} className="underline underline-offset-2 hover:text-white">{email}</a></li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
                 <div className="flex">

@@ -184,15 +184,19 @@ function catalog() {
 function chequePage() {
   return `<div class="${panelClass} max-w-3xl">
     <h2 class="mb-2 text-2xl font-semibold">Estimate your timeline</h2>
-    <p class="mb-5 text-sm text-slate-700">Use the date you received information from the bank. If you know when the drawer received the notice, add that date to estimate the payment window and when the cause of action may arise.</p>
+    <p class="mb-5 text-sm text-slate-700">Start with the day your bank told you that the cheque was returned unpaid. This may be different from the date printed on the return memo.</p>
     <form id="cheque-timeline" class="grid gap-4 sm:grid-cols-2" hidden>
-      <label class="${labelClass}">Date you received dishonour information from the bank<input id="bank-information-date" class="${controlClass}" type="date" required /></label>
-      <label class="${labelClass}">Date the drawer received the notice (optional)<input id="notice-received-date" class="${controlClass}" type="date" /></label>
+      <label class="${labelClass} min-w-0">Date the bank informed you<input id="bank-information-date" class="${controlClass} min-w-0" type="date" required /></label>
+      <label class="${labelClass} min-w-0">Date the drawer received the notice (optional)<input id="notice-received-date" class="${controlClass} min-w-0" type="date" aria-describedby="notice-received-date-help" /><span id="notice-received-date-help" class="mt-1 block text-xs font-normal text-slate-600">Enter the delivery date if you know it. Leave blank to estimate only the notice deadline.</span></label>
       <div class="sm:col-span-2"><button class="${actionClass}" type="submit">Estimate timeline</button></div>
     </form>
     <noscript><p class="text-sm">Enable JavaScript to estimate the dates.</p></noscript>
     <div id="cheque-timeline-result" aria-live="polite" class="mt-4 space-y-2 text-sm text-slate-800"></div>
     <div class="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-700">
+      <details class="mb-4">
+        <summary class="cursor-pointer font-semibold text-slate-900">See a worked example</summary>
+        <p class="mt-2 leading-6">If the bank informed you on 1 June, the 30-day notice estimate is 1 July. If the drawer received the notice on 8 June, the 15-day payment window in this example ends on 23 June.</p>
+      </details>
       <p>Section 142 ordinarily uses one calendar month from when the cause of action arises to file a complaint. Check service, court holidays and any exception with an advocate before relying on any date.</p>
       <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a class="underline" href="https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28">Negotiable Instruments Act, Sections 138 and 142</a><a class="underline" href="/guides/cheque-bounce-notice-checklist">Cheque bounce notice checklist</a></div>
     </div>

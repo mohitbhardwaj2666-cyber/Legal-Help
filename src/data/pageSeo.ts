@@ -1,4 +1,5 @@
 import { BLOG_POSTS, DEDICATED_PRACTICES } from './publicPages';
+import { guideIndex, guidePath, guides, type GuideLanguage } from './legalGuides';
 
 export const siteUrl = 'https://www.bhardwajandsinghassociates.in';
 const firm = 'Bhardwaj & Singh Associates';
@@ -7,6 +8,8 @@ interface PageSeo {
   title: string;
   description: string;
   type?: 'article';
+  language?: GuideLanguage;
+  alternates?: Record<GuideLanguage, string>;
 }
 
 export const publicPages: Record<string, PageSeo> = {
@@ -47,6 +50,20 @@ for (const post of BLOG_POSTS) {
   };
 }
 
+for (const slug of ['', ...Object.keys(guides)]) {
+  const alternates = { en: siteUrl + guidePath('en', slug), hi: siteUrl + guidePath('hi', slug) };
+  for (const language of ['en', 'hi'] as const) {
+    const copy = slug ? guides[slug].copy[language] : guideIndex[language];
+    publicPages[guidePath(language, slug)] = {
+      title: copy.title,
+      description: copy.description,
+      type: slug ? 'article' : undefined,
+      language,
+      alternates,
+    };
+  }
+}
+
 const utilityTitles: Record<string, string> = {
   '/dashboard': 'Client Login',
   '/admin-messages': 'Chambers Messages',
@@ -59,5 +76,5 @@ export function pageSeo(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/';
   return Object.hasOwn(publicPages, path)
     ? { ...publicPages[path], canonical: siteUrl + path }
-    : { title: `${utilityTitles[path] ?? 'Page not found'} | ${firm}`, description: '', type: undefined, canonical: '' };
+    : { title: `${utilityTitles[path] ?? 'Page not found'} | ${firm}`, description: '', type: undefined, canonical: '', language: undefined, alternates: undefined };
 }

@@ -33,13 +33,19 @@ function renderHead(template, meta, isHome) {
   const description = escapeHtml(meta.description);
   const canonical = escapeHtml(meta.canonical);
   const html = template
+    .replace('<html lang="en">', `<html lang="${meta.language ?? 'en'}">`)
     .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/, (_, tag) => tag + description)
     .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/, (_, tag) => tag + title)
     .replace(/(<meta property="og:type" content=")[^"]*/, (_, tag) => tag + (meta.type ?? 'website'))
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag) => tag + canonical)
     .replace(/(<meta name="robots" content=")[^"]*/, (_, tag) => tag + (canonical ? 'index, follow' : 'noindex, follow'))
-    .replace(/<link rel="canonical"[^>]+>/, () => canonical ? `<link rel="canonical" href="${canonical}" />` : '');
+    .replace(/<link rel="canonical"[^>]+>/, () => canonical ? `<link rel="canonical" href="${canonical}" />` : '')
+    .replace('</head>', () => {
+      const alternates = Object.entries(meta.alternates ?? {}).map(([lang, url]) =>
+        `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(url)}" />`).join('\n');
+      return `${alternates}\n</head>`;
+    });
 
   return isHome ? html : html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
 }

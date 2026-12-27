@@ -194,7 +194,7 @@ function chequePage() {
     <div id="cheque-timeline-result" aria-live="polite" class="mt-4 space-y-2 text-sm text-slate-800"></div>
     <div class="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-700">
       <p>Section 142 ordinarily uses one calendar month from when the cause of action arises to file a complaint. Check service, court holidays and any exception with an advocate before relying on any date.</p>
-      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a class="underline" href="https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28">Negotiable Instruments Act, Sections 138 and 142</a><a class="underline" href="/legal-notice#draft">Request a cheque dishonour notice</a></div>
+      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a class="underline" href="https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28">Negotiable Instruments Act, Sections 138 and 142</a><a class="underline" href="/guides/cheque-bounce-notice-checklist">Cheque bounce notice checklist</a></div>
     </div>
   </div>`
 }

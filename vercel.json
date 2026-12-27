@@ -1,20 +1,20 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "redirects": [
     {
-      "source": "/legal-notice",
-      "destination": "/legal-notice.html"
+      "source": "/blog/rera-builder-agreement",
+      "destination": "/blog/rera-homebuyer-remedies",
+      "permanent": true
     },
     {
-      "source": "/legal-tools",
-      "destination": "/legal-tools.html"
+      "source": "/blog/mutual-consent-divorce",
+      "destination": "/blog/mutual-consent-divorce-speedy-process",
+      "permanent": true
     },
     {
-      "source": "/legal-tools/:tool([a-z-]+)",
-      "destination": "/legal-tools/:tool.html"
-    },
-    {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|icons\\.svg|legal-notice\\.html$|legal-tools\\.html$|legal-tools/.*\\.html$|.*\\.(?:png|jpg|jpeg|svg|xml|txt|ico)$).*)",
-      "destination": "/index.html"
+      "source": "/blog/contract-drafting-small-business",
+      "destination": "/blog/contract-drafting-commercial-safety",
+      "permanent": true
     }
   ]
 }

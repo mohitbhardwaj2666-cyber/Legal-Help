@@ -1648,6 +1648,19 @@ function BlogPostView() {
                   {paragraph}
                 </p>
               ))}
+              {post.sections?.map(({ heading, paragraphs, checklist }) => (
+                <section key={heading} className="mt-6 space-y-3">
+                  <h2 className="text-xl font-semibold text-slate-900">{heading}</h2>
+                  {paragraphs?.map((paragraph) => (
+                    <p key={paragraph} className="text-slate-700 leading-relaxed">{paragraph}</p>
+                  ))}
+                  {checklist && (
+                    <ul className="list-disc space-y-2 pl-5 text-slate-700">
+                      {checklist.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  )}
+                </section>
+              ))}
             </div>
           </div>
 
@@ -1667,7 +1680,7 @@ function BlogPostView() {
                 <a className="underline" href="/legal-tools/cheque-bounce">Cheque bounce timeline calculator</a>
               </div>
             )}
-            <p className="text-sm text-slate-600">This article provides general information. It is not legal advice.</p>
+            <p className="text-sm text-slate-600">{post.disclaimer ?? 'This article provides general information. It is not legal advice.'}</p>
           </div>
         </article>
       </div>

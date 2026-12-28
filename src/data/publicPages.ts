@@ -38,11 +38,68 @@ interface BlogPost {
   author: string;
   excerpt: string;
   content: string[];
+  sections?: { heading: string; paragraphs?: string[]; checklist?: string[] }[];
+  disclaimer?: string;
   tags: string[];
   sources?: { label: string; href: string }[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'does-your-rwa-or-aoa-need-an-advocate',
+    title: 'Does Your RWA or AOA Need an Advocate? What UP Societies Should Know',
+    category: 'Housing Societies',
+    date: 'December 28, 2026',
+    readTime: '3 min read',
+    author: 'Bhardwaj & Singh Associates',
+    excerpt: 'What Uttar Pradesh housing societies should know about appointing an advocate, POSH obligations, maintenance dues, bye-law amendments and service contracts.',
+    tags: ['Housing Societies', 'RWA', 'AOA', 'Uttar Pradesh'],
+    content: [
+      'No. The Uttar Pradesh Apartment Act, 2010 does not itself require a Residents’ Welfare Association (RWA) or an Association of Apartment Owners (AOA) to appoint an advocate or keep one on retainer. Check the state’s Model Bye-Laws and your association’s adopted bye-laws separately. Whether an advocate’s involvement is useful depends on the matter and, for formal proceedings, the rules of the authority or court hearing it.',
+    ],
+    sections: [
+      {
+        heading: 'POSH obligations',
+        paragraphs: [
+          'Under the law on prevention of sexual harassment at work, commonly called POSH, an employer with 10 or more workers must set up an Internal Committee that includes an external member. That member may come from an organisation or association committed to the cause of women or may be someone familiar with issues relating to sexual harassment. The external member does not have to be a lawyer.',
+          'Whether this requirement applies to a particular housing society depends on its staffing arrangements. Start by listing the people who work for the society, including security and housekeeping staff, and checking how they are engaged. Where an agency supplies workers, review the staffing agreement and how the arrangement operates in practice before deciding whether the society must set up a committee.',
+        ],
+      },
+      {
+        heading: 'Recovery and disputes',
+        paragraphs: [
+          'For unpaid maintenance charges, start with the association’s records. Check the basis for the charge, the period it covers, any payments already credited and the notices sent to the owner. Those records help office bearers explain the balance and identify whether the disagreement concerns the amount, the charge itself or a payment that has yet to be recorded.',
+          'An authorised office bearer may be able to represent the association before an authority, subject to that authority’s rules. Before a filing or hearing, check who can sign documents and who can appear for the association. An advocate can help assess a contested claim, prepare the association’s response or represent it in court where the applicable rules permit.',
+        ],
+      },
+      {
+        heading: 'Bye-law amendments',
+        paragraphs: [
+          'The UP Apartment Act requires the Competent Authority’s prior approval for departures from the Model Bye-Laws. Under the Model Bye-Laws, an amendment must be considered at a properly convened meeting called for that purpose. It takes effect only with approval from owners representing at least two-thirds of all units in the building and prior approval from the Competent Authority.',
+          'Keep the proposed wording, meeting notice, minutes and voting record together. The voting record should show how many units the owners who approved the amendment represent.',
+        ],
+      },
+      {
+        heading: 'Service contracts',
+        paragraphs: [
+          'Contracts for security, housekeeping, lift maintenance and facility management can be drafted without an advocate. Clear terms help the association and the contractor understand what the agreed price covers and who is responsible when a service falls short.',
+          'For lift maintenance, for example, the contract can spell out which parts are covered, how quickly the contractor must respond to a breakdown and who pays for work outside the agreed scope. Check how the contract can be renewed or ended and what happens to any outstanding work when it ends.',
+        ],
+      },
+      {
+        heading: 'Compliance checklist',
+        checklist: [
+          'Keep the association’s adopted bye-laws and amendment approvals accessible.',
+          'Review staffing arrangements to determine whether an Internal Committee is required.',
+          'Reconcile outstanding dues before taking recovery action.',
+          'Check the forum’s rules on who can represent the association.',
+          'Record the unit count supporting any bye-law amendment and obtain prior approval.',
+          'Check the scope, payment terms and termination provisions before signing service contracts.',
+        ],
+      },
+    ],
+    disclaimer: 'This article is general information, not legal advice.',
+  },
   {
     id: 'payday-loans-digital-lending-india',
     title: 'Payday Loans in India: What to Check Before Borrowing',

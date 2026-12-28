@@ -31,13 +31,20 @@ const PRACTICE_AREA_ICONS: Record<string, LucideIcon> = {
 type Page = 'home' | 'about' | 'services' | 'contact' | 'booking' | 'dashboard' | 'blog' | 'admin-messages';
 
 const NAV_PAGES: Page[] = ['home', 'about', 'services', 'blog'];
+const CHAMBERS_EMAIL = 'bhardwajandsinghassociates@gmail.com';
+const CHAMBERS_PHONE = '+918527200481';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+function ScrollToLocation() {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const section = hash && document.getElementById(hash.slice(1));
+    if (section) {
+      section.scrollIntoView();
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -83,7 +90,7 @@ function PageMetadata() {
 }
 
 export default function App({ staticPath }: { staticPath?: string }) {
-  const content = <><PageMetadata /><ScrollToTop /><AppContent /></>;
+  const content = <><PageMetadata /><ScrollToLocation /><AppContent /></>;
   return (
     <I18nProvider>
       {staticPath ? <StaticRouter location={staticPath}>{content}</StaticRouter> : <BrowserRouter>{content}</BrowserRouter>}
@@ -193,10 +200,10 @@ function AppContent() {
               <a href="/legal-tools" className="text-sm font-semibold text-slate-700 hover:text-amber-700">Legal Tools</a>
               <Link to="/dashboard" className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               <div className="relative group">
-                <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Us <ChevronDown size={14} /></button>
+                <button type="button" onClick={() => setIsContactMenuOpen((open) => !open)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-amber-700" aria-haspopup="true" aria-expanded={isContactMenuOpen}>Contact Details <ChevronDown size={14} /></button>
                 <div className={`absolute right-0 top-full z-50 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl transition-all ${isContactMenuOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
-                  <Link to="/contact#write-to-us" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Write to Us</Link>
-                  <Link to="/contact#offices" className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Our Offices</Link>
+                  <Link to="/contact#write-to-us" onClick={() => setIsContactMenuOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Phone and email</Link>
+                  <Link to="/contact#offices" onClick={() => setIsContactMenuOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800">Our Offices</Link>
                 </div>
               </div>              <div className="ml-2 flex items-center space-x-4 border-l border-slate-200 pl-5">
                 <button
@@ -234,8 +241,8 @@ function AppContent() {
           <div className="absolute w-full border-b border-slate-200 bg-white shadow-xl xl:hidden">
             <div className="px-4 pt-2 pb-6 space-y-2">
               <div className="border-b border-slate-100 pb-3">
-                <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Contact Us</p>
-                <Link to="/contact#write-to-us" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Write to Us</Link>
+                <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">Contact Details</p>
+                <Link to="/contact#write-to-us" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Phone and email</Link>
                 <Link to="/contact#offices" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50">Our Offices</Link>
                 <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-50">Client Login</Link>
               </div>
@@ -362,6 +369,7 @@ function HomeView({ navigateTo }: { navigateTo: (page: Page) => void }) {
                 <li key={advocate.slug}><Link to={advocatePath(advocate.slug)} className="underline underline-offset-4 hover:text-amber-300">{advocate.name}</Link></li>
               ))}
             </ul>
+            <Link to="/contact#write-to-us" className="mt-4 inline-block text-sm text-slate-200 underline underline-offset-4 hover:text-amber-300">Chambers contact details</Link>
             <form className="mt-8 max-w-2xl" onSubmit={(event) => {
               event.preventDefault();
               if (searchDestination) window.location.assign(searchDestination);
@@ -752,9 +760,12 @@ function ContactView({ user }: { user: User | null }) {
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', message: '' });
       if (inserted?.id) {
-        supabase.functions
+        void supabase.functions
           .invoke('contact-notify', { body: { message_id: inserted.id } })
-          .catch((notifyError) => console.error('Contact notification failed (message is still saved):', notifyError));
+          .then(({ error: notificationError }) => {
+            if (notificationError) console.error('Contact notification failed (message is still saved):', notificationError);
+          })
+          .catch((notificationError) => console.error('Contact notification failed (message is still saved):', notificationError));
       }
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
@@ -770,6 +781,14 @@ function ContactView({ user }: { user: User | null }) {
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Contact Our Chambers</h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">Reach out for general inquiries or locate our offices.</p>
         </div>
+        <section id="write-to-us" className="mb-8 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5 sm:p-8" aria-labelledby="contact-details-heading">
+          <h2 id="contact-details-heading" className="text-xl font-bold text-slate-900">Phone and email</h2>
+          <p className="mt-2 text-sm text-slate-600">No account is needed to call or email the chambers.</p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-800">
+            <a href={`tel:${CHAMBERS_PHONE}`} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4 hover:text-amber-800"><Phone size={16} aria-hidden="true" />+91 8527200481</a>
+            <a href={`mailto:${CHAMBERS_EMAIL}`} className="inline-flex min-h-11 min-w-0 items-center gap-2 underline underline-offset-4 hover:text-amber-800"><Mail size={16} className="shrink-0" aria-hidden="true" /><span className="break-all">{CHAMBERS_EMAIL}</span></a>
+          </div>
+        </section>
         <div className="flex flex-col lg:flex-row gap-8">
           <div id="offices" className="min-w-0 scroll-mt-24 lg:w-1/3 space-y-6">
             <div className="bg-slate-900 text-white rounded-xl p-8 shadow-lg">
@@ -794,7 +813,7 @@ function ContactView({ user }: { user: User | null }) {
                   <div>
                     <h4 className="font-semibold text-slate-200 mb-1">Email</h4>
                     <ul className="space-y-1 break-all text-sm text-slate-300">
-                      {['bhardwajandsinghassociates@gmail.com', 'adv.mohit.bhardwaj1@gmail.com', 'akanksha.my21@gmail.com'].map(email => (
+                      {[CHAMBERS_EMAIL, 'adv.mohit.bhardwaj1@gmail.com', 'akanksha.my21@gmail.com'].map(email => (
                         <li key={email}><a href={`mailto:${email}`} className="underline underline-offset-2 hover:text-white">{email}</a></li>
                       ))}
                     </ul>
@@ -810,23 +829,23 @@ function ContactView({ user }: { user: User | null }) {
               </div>
             </div>
           </div>
-          <div id="write-to-us" className="lg:w-2/3 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6">Send a Message</h3>
+          <div className="lg:w-2/3 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">Client portal messages</h2>
             {!user && (
               <div className="mb-6 bg-blue-50 text-blue-800 border border-blue-200 rounded-md p-4">
-                <p className="font-medium">Please log in to your client portal to send a message. This ensures we can respond to your inquiry securely.</p>
+                <p className="font-medium">Sign in to send a message through the client portal.</p>
                 <Link to="/dashboard" className="mt-3 inline-flex rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Client Login</Link>
               </div>
             )}
             {status === 'success' && (
               <div className="mb-6 bg-green-50 text-green-800 border border-green-200 rounded-md p-4 flex items-center">
                 <CheckCircle size={20} className="mr-3 text-green-500" />
-                <p className="font-medium">Message sent successfully. Our team will contact you shortly.</p>
+                <p className="font-medium">Your message was saved in the client portal.</p>
               </div>
             )}
             {status === 'error' && user && (
               <div className="mb-6 bg-red-50 text-red-800 border border-red-200 rounded-md p-4">
-                <p className="font-medium">Failed to send message. Please try again later.</p>
+                <p className="font-medium">Your message could not be saved. Try again or use the phone or email details above.</p>
               </div>
             )}
             {status === 'error' && !user && (
@@ -834,7 +853,7 @@ function ContactView({ user }: { user: User | null }) {
                 <p className="font-medium">Authentication required. Please log in to send a message.</p>
               </div>
             )}
-            <form onSubmit={handleSubmit} className="space-y-6" style={{ opacity: user ? 1 : 0.5, pointerEvents: user ? 'auto' : 'none' }}>
+            {user && <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
@@ -857,7 +876,7 @@ function ContactView({ user }: { user: User | null }) {
                 {status === 'loading' ? <span className="animate-pulse">Sending...</span> : 'Send Message'}
               </button>
               <p className="text-xs text-slate-500 text-center mt-4">* Please do not share highly sensitive or confidential information through this form.</p>
-            </form>
+            </form>}
           </div>
         </div>
       </div>

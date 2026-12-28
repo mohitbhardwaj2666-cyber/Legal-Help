@@ -10,6 +10,7 @@ export const advocates = [
   {
     slug: 'akanksha-singh',
     name: 'Akanksha Singh',
+    chambersLocation: 'New Delhi and Ghaziabad',
     qualifications: 'BA LLB, Chaudhary Charan Singh University.',
     enrolment: 'D/16811/2025 · 18 September 2025 · Bar Council of Delhi',
     memberships: ['New Delhi Bar Association (Patiala House Court) · 13806'],

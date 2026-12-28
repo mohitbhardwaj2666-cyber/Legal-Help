@@ -42,7 +42,9 @@ for (const advocate of advocates) {
   const url = siteUrl + path;
   publicPages[path] = {
     title: `${advocate.name}, Advocate | ${firm}`,
-    description: `Professional particulars of ${advocate.name}, advocate at ${firm}. Qualifications, Bar Council of Delhi enrolment, bar memberships and areas of practice.`,
+    description: advocate.chambersLocation
+      ? `${advocate.name}, advocate at ${firm}, with chambers in ${advocate.chambersLocation}. Bar Council of Delhi enrolment and professional particulars.`
+      : `Professional particulars of ${advocate.name}, advocate at ${firm}. Qualifications, Bar Council of Delhi enrolment, bar memberships and areas of practice.`,
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'ProfilePage',

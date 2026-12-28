@@ -15,6 +15,9 @@ export function AdvocateProfileView() {
         <header className="bg-slate-950 px-6 py-8 text-white sm:px-9">
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">{advocate.name}</h1>
           <p className="mt-2 text-slate-200">Advocate at Bhardwaj &amp; Singh Associates</p>
+          {advocate.chambersLocation && (
+            <p className="mt-1 text-sm text-slate-300">Chambers in {advocate.chambersLocation}</p>
+          )}
         </header>
         <dl className="divide-y divide-slate-200 px-6 sm:px-9">
           <div className="py-5">
